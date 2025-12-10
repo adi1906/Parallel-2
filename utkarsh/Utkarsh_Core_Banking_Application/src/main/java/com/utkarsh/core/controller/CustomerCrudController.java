@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.utkarsh.core.dto.CustomerCreateDTO;
+import com.utkarsh.core.dto.CustomerDTO;
 import com.utkarsh.core.service.CustomerCrudService;
-import com.utkarsh.core.model.Customer;
 @RestController
 @RequestMapping("/customers/v1")
 public class CustomerCrudController {
@@ -38,9 +38,9 @@ public class CustomerCrudController {
 	}
 	
 	@GetMapping("/customerfirstname/{firstname}")
-	public ResponseEntity<List<Customer>> getCustomerFirstName(@PathVariable String firstname){
-		List<Customer> customers = customercrudsevice.getCustomerFirstName(firstname);
+	public ResponseEntity<List<CustomerDTO>> getCustomerFirstName(@PathVariable String firstname){
+		List<CustomerDTO> customers = customercrudsevice.getCustomerFirstName(firstname);
 		if(customers.isEmpty()) return ResponseEntity.noContent().build();
-		
+		return ResponseEntity.ok(customers);
 	}
 }

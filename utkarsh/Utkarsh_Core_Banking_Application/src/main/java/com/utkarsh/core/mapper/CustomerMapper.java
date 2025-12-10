@@ -27,4 +27,25 @@ public class CustomerMapper {
 		
 		return c;
 	}
+
+	
+	public static CustomerDTO toDTO(Customer c) {
+        CustomerDTO dto = new CustomerDTO();
+        dto.setCustomerId(c.getCustomerId());
+        dto.setCustomerType(c.getCustomerType());
+        dto.setOpeningDate(c.getOpeningDate());
+        dto.setTitle(c.getTitle());
+        dto.setFirstName(c.getFirstName());
+        dto.setMiddleName(c.getMiddleName());
+        dto.setLastName(c.getLastName());
+        dto.setFatherOrHusbandName(c.getFatherOrHusbandName());
+        dto.setGender(c.getGender().name());
+        dto.setBirthDate(c.getBirthDate());
+        dto.setMaritalStatus(c.getMaritalStatus().name());
+        dto.setBloodGroup(c.getBloodGroup().name());
+        dto.setReligionCode(c.getReligionCode());
+        dto.setCastCode(c.getCastCode());
+        return dto;
+    }
+
 }

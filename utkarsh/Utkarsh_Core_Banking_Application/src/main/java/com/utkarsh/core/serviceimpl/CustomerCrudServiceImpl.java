@@ -2,6 +2,8 @@ package com.utkarsh.core.serviceimpl;
 
 import java.time.LocalDateTime;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -96,6 +98,14 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 			return true;
 			}
 		return false;
+	}
+
+
+	@Override
+	public List<CustomerDTO> getCustomerFirstName(String firstname) {
+		List<Customer> customers = customerdao.findByFirstName(firstname);
+		
+		return customers.stream().map(CustomerMapper::toDTO).toList();
 	}
 
 }
