@@ -48,9 +48,9 @@ public class UserCrudServiceImpl implements UserCrudService{
 	}
 
 	@Override
-	public UserDTO updateUser(int userid, UpdateUserDTO dto) {
+	public UserDTO updateUser(UpdateUserDTO dto) {
 		
-	    User user = usercruddao.getByUserId(userid);
+	    User user = usercruddao.getByUserId(dto.getCuserid());
 
 	    if (user == null) {
 	        return null;   

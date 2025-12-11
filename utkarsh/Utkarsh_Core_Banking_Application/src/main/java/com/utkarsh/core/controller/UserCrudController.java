@@ -53,9 +53,9 @@ public class UserCrudController {
 		return ResponseEntity.ok(user);
 	}
 	
-	@PatchMapping("/update/{userid}")
-	public String updateUser(@PathVariable int userid, @RequestBody UpdateUserDTO dto) {
-		 UserDTO updated = usercrudservice.updateUser(userid, dto);
+	@PatchMapping("/update")
+	public String updateUser(@RequestBody UpdateUserDTO dto) {
+		 UserDTO updated = usercrudservice.updateUser( dto);
 		 if(updated!=null)
 		    return "User updated successfully";
 		 else 

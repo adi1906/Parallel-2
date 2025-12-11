@@ -7,10 +7,34 @@ public class CustomerKycMapper {
 
 	public static CustomerKyc toEntity(CustomerKycDTO dto) {
 		CustomerKyc k = new CustomerKyc();
-		  k.setPanNo(dto.getPanNo());
-	        k.setAadhaarNo(dto.getAadhaarNo());
-	        k.setPhoto(dto.getPhoto());
-	        k.setSignature(dto.getSignature());
+		if (dto.getPanNo() != null)
+		    k.setPanNo(dto.getPanNo());
+
+		if (dto.getAadhaarNo() != null)
+		    k.setAadhaarNo(dto.getAadhaarNo());
+
+		if (dto.getPhoto() != null)
+		    k.setPhoto(dto.getPhoto());
+
+		if (dto.getSignature() != null)
+		    k.setSignature(dto.getSignature());
+
 		return k;
 	}
+	
+	public static void updateKycFields(CustomerKyc existing, CustomerKyc incoming) {
+
+	    if (incoming.getPanNo() != null)
+	        existing.setPanNo(incoming.getPanNo());
+
+	    if (incoming.getAadhaarNo() != null)
+	        existing.setAadhaarNo(incoming.getAadhaarNo());
+
+	    if (incoming.getPhoto() != null)
+	        existing.setPhoto(incoming.getPhoto());
+
+	    if (incoming.getSignature() != null)
+	        existing.setSignature(incoming.getSignature());
+	}
+
 }

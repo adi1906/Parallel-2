@@ -17,4 +17,6 @@ public interface CustomerDao extends JpaRepository<Customer, String>  {
 	Customer findCustomer(@Param("customerid") String customerid);
 
 	 List<Customer> findByFirstName(String firstname);
+
+	 List<Customer> findByLastName(String lastname);
 }

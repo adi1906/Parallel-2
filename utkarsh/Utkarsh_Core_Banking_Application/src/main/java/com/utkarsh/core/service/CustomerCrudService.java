@@ -16,5 +16,13 @@ public interface CustomerCrudService {
 
 	List<CustomerDTO> getCustomerFirstName(String firstname);
 
+	List<CustomerDTO> getCustomerLastName(String lastname);
+
+	CustomerDTO getCustomerId(String customerid);
+
+	List<CustomerDTO> getCustomers();
+
+	boolean updateCustomer(CustomerCreateDTO dto);
+
 
 }
