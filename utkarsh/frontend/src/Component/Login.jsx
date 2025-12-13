@@ -4,6 +4,7 @@ const Login = () => {
   return (
     <div>
       <h1> hiii</h1>
+      <input type='text'></input>
     </div>
   )
 }

@@ -39,6 +39,14 @@ public class AuthServiceImpl implements AuthService {
 	        return false;
 	    }
 
+//	    if (user.getFingerprint() == null || login.getFingerprint() == null) {
+//	        return false;
+//	    }
+//
+//	    if (!user.getFingerprint().equals(login.getFingerprint())) {
+//	        return false;
+//	    }
+	    
 	    UserLoginDetails log = new UserLoginDetails();
 	    log.setUserId(user.getCuserId().toString());
 	    log.setUserName(user.getCuserName());

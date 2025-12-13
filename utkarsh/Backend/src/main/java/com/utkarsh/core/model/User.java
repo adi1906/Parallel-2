@@ -2,9 +2,7 @@ package com.utkarsh.core.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
 import com.utkarsh.core.modelseralizable.UserId;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -54,6 +52,9 @@ public class User {
     @Column(name = "mpassword", length = 55, nullable = false)
     private String mpassword;
 
+    @Column(name = "fingerprint", length = 500, nullable = true)
+    private String fingerprint;
+    
     @Column(name = "fr_date")
     private LocalDate frDate;
 
@@ -85,11 +86,10 @@ public class User {
 	public User() {
 		super();
 	}
-
 	public User(String cbankId, String cbranId, Integer cuserId, String cuserInit, String cuserStat, String cuserName,
 			BigDecimal nuserDrC, String ccashier, String cteller, String cpassword, String mpassword, LocalDate frDate,
 			LocalDate toDate, String frTime, String toTime, String etime, String mobno, byte[] photo, String pass,
-			String logOn) {
+			String logOn, String fingerprint) {
 		super();
 		this.cbankId = cbankId;
 		this.cbranId = cbranId;
@@ -111,6 +111,7 @@ public class User {
 		this.photo = photo;
 		this.pass = pass;
 		this.logOn = logOn;
+		this.fingerprint = fingerprint;
 	}
 
 	public String getCbankId() {
@@ -253,6 +254,12 @@ public class User {
 		this.toTime = toTime;
 	}
 
+	public String getFingerprint() {
+		return fingerprint;
+	}
+	public void setFingerprint(String fingerprint) {
+		this.fingerprint = fingerprint;
+	}
 	public void setEtime(String etime) {
 		this.etime = etime;
 	}
@@ -271,7 +278,5 @@ public class User {
 
 	public void setLogOn(String logOn) {
 		this.logOn = logOn;
-	}
-    
-    
+	} 
 }
