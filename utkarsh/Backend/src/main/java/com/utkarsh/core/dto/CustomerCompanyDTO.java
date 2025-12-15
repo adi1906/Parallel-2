@@ -17,7 +17,7 @@ public class CustomerCompanyDTO {
     private String exciseNo;
     private String salesTaxNo;
     private String tanNo;
-    private String numDirectors;
+    private String numDirectors;   
 	public CustomerCompanyDTO(String constitution, String natureOfBusiness, LocalDate incorporationDate, String address,
 			String phone1, String phone2, String fax, String email, String website, String panNo, String exciseNo,
 			String salesTaxNo, String tanNo, String numDirectors) {
