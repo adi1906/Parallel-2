@@ -1,0 +1,351 @@
+ /* ====== Layout ======
+.login-container {
+  /* background-image: linear-gradient(
+      to right,
+      rgba(244, 166, 1, 0.6),
+      rgba(10, 82, 118, 0.6)
+    ); */
+    /* url("/src/Images/UtkarshLogo.jpeg"); */
+  /* background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem;
+} */
+
+/* ====== Header ====== */
+/* .login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0a2a6b;
+  margin-bottom: 0.4rem;
+}
+
+.login-subtitle {
+  color: #444;
+  margin-bottom: 0.25rem;
+}
+
+.login-society {
+  font-size: 0.9rem;
+  color: #666;
+} */
+
+/* ====== Card ====== */
+/* .login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+} */
+
+/* ====== Form ====== */
+/* .form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 0.4rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+} */
+
+/* ====== Buttons ====== */
+/* .button-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.btn {
+  padding: 0.55rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease, opacity 0.2s ease;
+} */
+
+/* Login button */
+ /* .btn-login {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-login:hover:not(:disabled) {
+  background: #1e4fc7;
+} */
+
+/* Cancel button */
+/* .btn-cancel {
+  background: #e5e5e5;
+  color: #333;
+}
+
+.btn-cancel:hover {
+  background: #d4d4d4;
+}  */
+
+/* Fingerprint button */
+/* .btn-fingerprint {
+  width: 100%;
+  margin-top: 1rem;
+  background: #0a2a6b;
+  color: white;
+}
+
+.btn-fingerprint:hover:not(:disabled) {
+  background: #08306b;
+} */
+
+/* Disabled state */
+/* button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+} */
+
+/* ====== Layout ====== */
+.login-container {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem;
+}
+
+/* ====== Header ====== */
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0a2a6b;
+  margin-bottom: 0.4rem;
+}
+
+.login-subtitle {
+  color: #444;
+  margin-bottom: 0.25rem;
+}
+
+.login-society {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ====== Card ====== */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* ====== Status Message ====== */
+.status-message {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  text-align: center;
+  background: #f0f9ff;
+  border: 1px solid #0ea5e9;
+  color: #0c4a6e;
+}
+
+/* ====== Form ====== */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 0.4rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+.form-input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+/* ====== Buttons ====== */
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  padding: 0.65rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease, opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Login button */
+.btn-login {
+  flex: 1;
+  background: #2563eb;
+  color: white;
+}
+
+.btn-login:hover:not(:disabled) {
+  background: #1e4fc7;
+}
+
+/* Cancel button */
+.btn-cancel {
+  flex: 1;
+  background: #e5e5e5;
+  color: #333;
+}
+
+.btn-cancel:hover {
+  background: #d4d4d4;
+}
+
+/* Fingerprint button */
+.btn-fingerprint {
+  width: 100%;
+  margin-top: 1rem;
+  background: #0a2a6b;
+  color: white;
+}
+
+.btn-fingerprint:hover:not(:disabled) {
+  background: #08306b;
+}
+
+/* Final login button */
+.btn-final-login {
+  width: 100%;
+  margin-top: 1rem;
+  background: #16a34a;
+}
+
+.btn-final-login:hover:not(:disabled) {
+  background: #15803d;
+}
+
+/* Disabled state */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ====== Login Steps Indicator ====== */
+.login-steps {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.step {
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-align: center;
+  background: #f5f5f5;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.step.active {
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.step.completed {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 500;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 480px) {
+  .login-title {
+    font-size: 1.8rem;
+  }
+
+  .login-card {
+    padding: 1.5rem;
+  }
+
+  .button-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
