@@ -14,6 +14,8 @@ import com.utkarsh.core.model.User;
 import com.utkarsh.core.model.UserLoginDetails;
 import com.utkarsh.core.service.AuthService;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class AuthServiceImpl implements AuthService {
 	
@@ -27,16 +29,16 @@ public class AuthServiceImpl implements AuthService {
 	UserLoginDetailsDao userlogindetailsdao;
 	
 	@Override
-	public boolean getUserDetails(LoginRequestDto login) {
+	public User getUserDetails(LoginRequestDto login) {
 		
 		User user = authdao.getUserDetails(login.getCuserId());
-	    if (user == null) {
-	        return false;
-	    }
+//	    if (user == null) {
+//	        return null;
+//	    }
 
 	    boolean status = passwordEncoder.matches(login.getCpassword(), user.getCpassword());
 	    if (!status) {
-	        return false;
+	        return null;
 	    }
 
 //	    if (user.getFingerprint() == null || login.getFingerprint() == null) {
@@ -60,7 +62,7 @@ public class AuthServiceImpl implements AuthService {
 
 	    userlogindetailsdao.save(log);
 
-	    return true;
+	    return user;
 	}
 	@Override
 	public boolean registerUser(User user) {
@@ -85,8 +87,12 @@ public class AuthServiceImpl implements AuthService {
 
 		    String hashed = passwordEncoder.encode(user.getCpassword());
 		    user.setCpassword(hashed);
-
 		    return authdao.save(user) != null;
+	}
+	@Override
+	@Transactional
+	public void updateDeviceId(Integer cuserId, String deviceId) {
+		authdao.updateDeviceId(cuserId, deviceId);
 	}
 
 }

@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
 import '../ComponentCss/Login.css';
 import { useNavigate } from "react-router-dom";
-
+import { useDispatch } from 'react-redux';
+import { loginSuccess } from '../SessionManagement/authSlice';
+import { getDeviceId } from '../Utils/deviceId.js';
 const Login = () => {
+  const deviceId = getDeviceId();
   const [formData, setFormData] = useState({ username: '', password: '' });
   const [statusMessage, setStatusMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
-  
+  const dispatch = useDispatch();
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -18,63 +22,55 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    // Validate input fields
     if (!formData.username || !formData.password) {
       setStatusMessage("❌ Please enter username and password");
       return;
     }
 
     setIsLoading(true);
-    setStatusMessage('🔄 Logging in...');
+    setStatusMessage("🔄 Logging in...");
 
     try {
-      const response = await fetch('http://localhost:8181/auth/v1/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("http://localhost:8181/auth/v1/login", {
+        method: "POST",
+        credentials: "include",   // ✅ IMPORTANT: allow cookies
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           cuserId: formData.username,
           cpassword: formData.password,
-        })
+          deviceId: deviceId,
+        }),
       });
 
-      // Check if response is OK
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        setStatusMessage("❌ Invalid username or password");
+        setIsLoading(false);
+        return;
       }
 
       const data = await response.json();
-      
-      // ✅ Check if user data is not null
-      if (data != null && data !== undefined) {
-        console.log("Login successful:", data);
-        
-        // Store user data in localStorage (optional)
-        localStorage.setItem('user', JSON.stringify(data));
-        localStorage.setItem('username', data.cuserName || formData.username);
-        
+
+      // ✅ Backend no longer returns token (cookie stores it)
+      if (data && data.userId) {
+        dispatch(loginSuccess(data));   // ✅ store only user info
         setStatusMessage("✅ Login successful! Redirecting...");
-        
-        // Redirect to dashboard after short delay
-        setTimeout(() => {
-            navigate("/navbar"); 
-          
-        }, 0);
+
+        setTimeout(() => navigate("/navbar"), 500);
       } else {
-        // User data is null - login failed
-        setStatusMessage("❌ Invalid credentials. Please try again.");
+        setStatusMessage("❌ Login failed. Please try again.");
       }
 
     } catch (error) {
-      console.error('Login error:', error);
-      setStatusMessage("❌ Login failed. Please check your credentials and try again.");
+      console.error("Login error:", error);
+      setStatusMessage("❌ Server error. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setFormData({ username: '', password: '' });
-    setStatusMessage('');
+    setFormData({ username: "", password: "" });
+    setStatusMessage("");
   };
 
   return (
@@ -90,18 +86,11 @@ const Login = () => {
       </header>
 
       <section className="login-card">
-        {/* Status Message */}
-        {statusMessage && (
-          <div className="status-message">
-            {statusMessage}
-          </div>
-        )}
+        {statusMessage && <div className="status-message">{statusMessage}</div>}
 
         <form onSubmit={handleLogin} noValidate>
           <div className="form-group">
-            <label htmlFor="username" className="form-label">
-              Username
-            </label>
+            <label htmlFor="username" className="form-label">Username</label>
             <input
               type="text"
               id="username"
@@ -116,9 +105,7 @@ const Login = () => {
           </div>
 
           <div className="form-group">
-            <label htmlFor="password" className="form-label">
-              Password
-            </label>
+            <label htmlFor="password" className="form-label">Password</label>
             <input
               type="password"
               id="password"
@@ -133,17 +120,13 @@ const Login = () => {
           </div>
 
           <div className="button-row">
-            <button 
-              type="submit" 
-              className="btn btn-login"
-              disabled={isLoading}
-            >
-              {isLoading ? 'Logging in...' : 'Login'}
+            <button type="submit" className="btn btn-login" disabled={isLoading}>
+              {isLoading ? "Logging in..." : "Login"}
             </button>
 
-            <button 
-              type="button" 
-              className="btn btn-cancel" 
+            <button
+              type="button"
+              className="btn btn-cancel"
               onClick={handleCancel}
               disabled={isLoading}
             >

@@ -83,13 +83,22 @@ public class User {
     @Column(name = "Log_on", length = 45)
     private String logOn;
 
+    @Column(name = "device_id", length = 255 , nullable = true)
+    private String deviceId;
+	public String getDeviceId() {
+		return deviceId;
+	}
+	public void setDeviceId(String deviceId) {
+		this.deviceId = deviceId;
+	}
 	public User() {
 		super();
 	}
+ 
 	public User(String cbankId, String cbranId, Integer cuserId, String cuserInit, String cuserStat, String cuserName,
-			BigDecimal nuserDrC, String ccashier, String cteller, String cpassword, String mpassword, LocalDate frDate,
-			LocalDate toDate, String frTime, String toTime, String etime, String mobno, byte[] photo, String pass,
-			String logOn, String fingerprint) {
+			BigDecimal nuserDrC, String ccashier, String cteller, String cpassword, String mpassword,
+			String fingerprint, LocalDate frDate, LocalDate toDate, String frTime, String toTime, String etime,
+			String mobno, byte[] photo, String pass, String logOn, String deviceId) {
 		super();
 		this.cbankId = cbankId;
 		this.cbranId = cbranId;
@@ -102,6 +111,7 @@ public class User {
 		this.cteller = cteller;
 		this.cpassword = cpassword;
 		this.mpassword = mpassword;
+		this.fingerprint = fingerprint;
 		this.frDate = frDate;
 		this.toDate = toDate;
 		this.frTime = frTime;
@@ -111,9 +121,8 @@ public class User {
 		this.photo = photo;
 		this.pass = pass;
 		this.logOn = logOn;
-		this.fingerprint = fingerprint;
+		this.deviceId = deviceId;
 	}
-
 	public String getCbankId() {
 		return cbankId;
 	}

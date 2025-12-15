@@ -10,6 +10,6 @@ import com.utkarsh.core.service.DepositeService;
 @RequestMapping("/deposite/v1")
 public class DepositeController {
 
-	@Autowired
-	DepositeService depositeservice;
+//	@Autowired
+//	DepositeService depositeservice;
 }

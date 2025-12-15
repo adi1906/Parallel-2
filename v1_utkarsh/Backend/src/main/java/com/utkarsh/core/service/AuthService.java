@@ -5,8 +5,10 @@ import com.utkarsh.core.model.User;
 
 public interface AuthService {
 
-	boolean getUserDetails(LoginRequestDto login);
+	User getUserDetails(LoginRequestDto login);
 
 	boolean registerUser(User user);
+
+	void updateDeviceId(Integer cuserId, String deviceId);
 
 }
