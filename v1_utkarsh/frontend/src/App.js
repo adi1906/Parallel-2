@@ -95,7 +95,7 @@ const App = () => {
     loadUser();
   }, [dispatch]);
 
-  // ⛔ Block UI until auth check finishes
+  //  Block UI until auth check finishes
   if (!authLoaded) {
     return <div style={{ padding: 20 }}>Loading...</div>;
   }

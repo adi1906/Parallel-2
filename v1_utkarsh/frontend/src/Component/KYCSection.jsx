@@ -76,6 +76,7 @@
 import React, { useState } from "react";
 import { kycSchema } from "../validation/schemas";
 import { validateObject } from "../validation/validator";
+import "../ComponentCss/onboarding.css";
 
 const KYCSection = ({ data, onChange }) => {
   const [entry, setEntry] = useState({
