@@ -1,0 +1,244 @@
+/* ------------------------------
+   GLOBAL FORM LAYOUT
+--------------------------------*/
+/* .onboarding-form {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 25px;
+  font-family: "Inter", sans-serif;
+  background: #f5f7fa;
+} */
+
+.onboarding-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.onboarding-form {
+  flex: 1;
+  overflow-y: auto; /* scrollable form */
+  padding-bottom: 80px; /* space for bottom bar */
+}
+
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fdfdfd;
+  border-top: 1px solid #e2e8f0;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+
+/* ------------------------------
+   SECTION CARD
+--------------------------------*/
+.section {
+  background: #ffffff;
+  padding: 28px;
+  margin-bottom: 28px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.section:hover {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.section h3 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1e293b;
+  border-left: 4px solid #007bff;
+  padding-left: 10px;
+}
+
+/* ------------------------------
+   LABEL + INPUT STYLING
+--------------------------------*/
+.section label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.section input,
+.section select,
+.section textarea {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.section input:focus,
+.section select:focus,
+.section textarea:focus {
+  border-color: #007bff;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+}
+
+.section textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* ------------------------------
+   GRID / ROW LAYOUT
+--------------------------------*/
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+/* ------------------------------
+   BUTTONS
+--------------------------------*/
+button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button[type="button"] {
+  background: #007bff;
+  color: white;
+  margin-top: 10px;
+}
+
+button[type="button"]:hover {
+  background: #0064d6;
+}
+
+.submit-btn {
+  background: #28a745;
+  color: white;
+  width: 220px;
+  margin: 30px auto 0;
+  display: block;
+}
+
+.submit-btn:hover {
+  background: #218838;
+}
+
+/* ------------------------------
+   ADDRESS BLOCKS
+--------------------------------*/
+/* .address-block {
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  background: #fdfdfd;
+}
+
+.address-block h4 {
+  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1e293b;
+} */
+
+
+.address-container {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;   /* ✅ make all children equal height */
+}
+
+.address-block {
+  flex: 1;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fdfdfd;
+}
+
+.copy-button {
+  display: flex;
+  flex-direction: column;   /* stack buttons vertically */
+  justify-content: center;  /* ✅ center vertically between blocks */
+  align-items: center;      /* center horizontally */
+  gap: 10px;                /* space between buttons */
+}
+
+
+/* ------------------------------
+   TABLES (KYC, ASSETS, PARTNERS)
+--------------------------------*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table th,
+table td {
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* ------------------------------
+   ERROR TEXT
+--------------------------------*/
+.error-text {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ------------------------------
+   UTILITY CLASSES
+--------------------------------*/
+.flex {
+  display: flex;
+  gap: 15px;
+}
+
+.row > label {
+  flex: 1;
+  min-width: 220px;
+}

@@ -32,9 +32,9 @@ public class AuthServiceImpl implements AuthService {
 	public User getUserDetails(LoginRequestDto login) {
 		
 		User user = authdao.getUserDetails(login.getCuserId());
-//	    if (user == null) {
-//	        return null;
-//	    }
+	    if (user == null) {
+	        return null;
+	    }
 
 	    boolean status = passwordEncoder.matches(login.getCpassword(), user.getCpassword());
 	    if (!status) {
@@ -54,7 +54,7 @@ public class AuthServiceImpl implements AuthService {
 	    log.setUserName(user.getCuserName());
 	    log.setBankId(user.getCbankId());
 	    log.setBranchId(user.getCbranId());
-        log.setPassword(user.getCpassword());
+//        log.setPassword(user.getCpassword());
 	    log.setLoginDate(LocalDate.now());
 	    log.setLoginTime(LocalTime.now().toString());
 	    log.setLoginFlag("Y");
@@ -64,6 +64,13 @@ public class AuthServiceImpl implements AuthService {
 
 	    return user;
 	}
+	
+	@Override
+	public User findByUserId(String userId) {
+	    return authdao.getUserDetails(Integer.parseInt(userId));
+	}
+
+	
 	@Override
 	public boolean registerUser(User user) {
 		    String branchId = user.getCbranId();  

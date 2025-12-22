@@ -11,4 +11,6 @@ public interface AuthService {
 
 	void updateDeviceId(Integer cuserId, String deviceId);
 
+	User findByUserId(String userId);
+	
 }
