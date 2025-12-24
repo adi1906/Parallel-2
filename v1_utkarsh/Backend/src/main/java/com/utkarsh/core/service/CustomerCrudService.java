@@ -1,28 +1,32 @@
 package com.utkarsh.core.service;
 
+import org.jspecify.annotations.Nullable;
 
-import java.util.List;
-
-import com.utkarsh.core.dto.CustomerCreateDTO;
-import com.utkarsh.core.dto.CustomerDTO;
-
+import com.utkarsh.core.dto.CompanyCreateRequestDTO;
+import com.utkarsh.core.dto.CustomerCreateRequest;
+import com.utkarsh.core.dto.CustomerUpdateRequest;
 
 public interface CustomerCrudService {
 
-	boolean createCustomer(CustomerCreateDTO dto);
+	@Nullable
+	Object createIndividualCustomer(CustomerCreateRequest request);
 
-	boolean deleteCustomer(String customerid);
+	@Nullable
+	Object updateCustomer(String customerId, CustomerUpdateRequest request);
 
+	@Nullable
+	Object getCustomer(String customerId);
 
-	List<CustomerDTO> getCustomerFirstName(String firstname);
+	@Nullable
+	Object getAllCustomers();
 
-	List<CustomerDTO> getCustomerLastName(String lastname);
+	@Nullable
+	Object searchByFirstName(String firstName);
 
-	CustomerDTO getCustomerId(String customerid);
+	@Nullable
+	Object searchByLastName(String lastName);
 
-	List<CustomerDTO> getCustomers();
-
-	boolean updateCustomer(CustomerCreateDTO dto);
-
+	@Nullable
+	Object createCompanyCustomer(CompanyCreateRequestDTO request);
 
 }

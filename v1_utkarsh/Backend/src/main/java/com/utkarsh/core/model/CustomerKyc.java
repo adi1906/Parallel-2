@@ -5,8 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 @Entity
@@ -15,87 +14,71 @@ public class CustomerKyc {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "kyc_id")
-    private Integer kycId;
+    @Column(name = "doc_id")
+    private Integer docId;
 
-    @ManyToOne
-    @JoinColumn(name = "customer_id")
-    private Customer customer;
+    @Column(name = "customer_id", length = 12, nullable = false)
+    private String customerId;
 
-    @Column(name = "pan_no", length = 10)
-    private String panNo;
+    @Column(name = "doc_name", length = 100, nullable = false)
+    private String docName;
 
-    @Column(name = "aadhaar_no", length = 25)
-    private String aadhaarNo;
+    @Column(name = "doc_number", length = 50)
+    private String docNumber;
 
-    @Column(name = "photo", length = 50)
-    private String photo;
+    @Lob
+    @Column(name = "doc_photo")
+    private byte[] docPhoto;
 
-    @Column(name = "signature", length = 50)
-    private String signature;
+    public CustomerKyc() {
+        super();
+    }
 
-	public CustomerKyc() {
-		super();
-	}
+    public CustomerKyc(Integer docId, String customerId, String docName, String docNumber, byte[] docPhoto) {
+        this.docId = docId;
+        this.customerId = customerId;
+        this.docName = docName;
+        this.docNumber = docNumber;
+        this.docPhoto = docPhoto;
+    }
 
-	public CustomerKyc(Integer kycId, Customer customer, String panNo, String aadhaarNo, String photo,
-			String signature) {
-		super();
-		this.kycId = kycId;
-		this.customer = customer;
-		this.panNo = panNo;
-		this.aadhaarNo = aadhaarNo;
-		this.photo = photo;
-		this.signature = signature;
-	}
+    public Integer getDocId() {
+        return docId;
+    }
 
-	public Integer getKycId() {
-		return kycId;
-	}
+    public void setDocId(Integer docId) {
+        this.docId = docId;
+    }
 
-	public void setKycId(Integer kycId) {
-		this.kycId = kycId;
-	}
+    public String getCustomerId() {
+        return customerId;
+    }
 
-	public Customer getCustomer() {
-		return customer;
-	}
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
 
-	public void setCustomer(Customer customer) {
-		this.customer = customer;
-	}
+    public String getDocName() {
+        return docName;
+    }
 
-	public String getPanNo() {
-		return panNo;
-	}
+    public void setDocName(String docName) {
+        this.docName = docName;
+    }
 
-	public void setPanNo(String panNo) {
-		this.panNo = panNo;
-	}
+    public String getDocNumber() {
+        return docNumber;
+    }
 
-	public String getAadhaarNo() {
-		return aadhaarNo;
-	}
+    public void setDocNumber(String docNumber) {
+        this.docNumber = docNumber;
+    }
 
-	public void setAadhaarNo(String aadhaarNo) {
-		this.aadhaarNo = aadhaarNo;
-	}
+    public byte[] getDocPhoto() {
+        return docPhoto;
+    }
 
-	public String getPhoto() {
-		return photo;
-	}
-
-	public void setPhoto(String photo) {
-		this.photo = photo;
-	}
-
-	public String getSignature() {
-		return signature;
-	}
-
-	public void setSignature(String signature) {
-		this.signature = signature;
-	}
-    
-    
+    public void setDocPhoto(byte[] docPhoto) {
+        this.docPhoto = docPhoto;
+    }
 }

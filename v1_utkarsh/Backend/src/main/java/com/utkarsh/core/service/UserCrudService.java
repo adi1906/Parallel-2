@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.utkarsh.core.dto.UpdateUserDTO;
 import com.utkarsh.core.dto.UserDTO;
+import com.utkarsh.core.model.User;
 
 public interface UserCrudService {
 
@@ -16,5 +17,7 @@ public interface UserCrudService {
 	UserDTO updateUser( UpdateUserDTO dto);
 
 	boolean deleteUser(int userid);
+	
+	boolean registerUser(User user);
 
 }

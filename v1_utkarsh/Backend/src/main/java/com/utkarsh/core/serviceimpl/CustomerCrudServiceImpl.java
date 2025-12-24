@@ -1,241 +1,261 @@
 package com.utkarsh.core.serviceimpl;
 
 import java.time.LocalDateTime;
-
 import java.util.List;
+import java.util.stream.Collectors;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.utkarsh.core.dao.*;
-import com.utkarsh.core.mapper.*;
-import com.utkarsh.core.model.*;
-import com.utkarsh.core.dto.*;
+import com.utkarsh.core.dao.CompanyContactKycDao;
+import com.utkarsh.core.dao.CompanyCustomerDetailsDao;
+import com.utkarsh.core.dao.CompanyPartnersDao;
+import com.utkarsh.core.dao.CustomerAddressDao;
+import com.utkarsh.core.dao.CustomerAssetsDao;
+import com.utkarsh.core.dao.CustomerAuditLogDao;
+import com.utkarsh.core.dao.CustomerKycDao;
+import com.utkarsh.core.dao.CustomerMasterDao;
+import com.utkarsh.core.dto.CompanyCreateRequestDTO;
+import com.utkarsh.core.dto.CustomerCreateRequest;
+import com.utkarsh.core.dto.CustomerUpdateRequest;
+import com.utkarsh.core.mapper.CompanyContactKycMapper;
+import com.utkarsh.core.mapper.CompanyCustomerDetailsMapper;
+import com.utkarsh.core.mapper.CompanyPartnersMapper;
+import com.utkarsh.core.mapper.CustomerAddressMapper;
+import com.utkarsh.core.mapper.CustomerAssetsMapper;
+import com.utkarsh.core.mapper.CustomerKycMapper;
+import com.utkarsh.core.mapper.CustomerMasterMapper;
+import com.utkarsh.core.model.CompanyContactKyc;
+import com.utkarsh.core.model.CompanyCustomerDetails;
+import com.utkarsh.core.model.CompanyPartners;
+import com.utkarsh.core.model.CustomerAddress;
+import com.utkarsh.core.model.CustomerAssets;
+import com.utkarsh.core.model.CustomerAuditLog;
+import com.utkarsh.core.model.CustomerKyc;
+import com.utkarsh.core.model.CustomerMaster;
 import com.utkarsh.core.service.CustomerCrudService;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class CustomerCrudServiceImpl implements CustomerCrudService {
 
-	@Autowired CustomerDao customerdao;
-	@Autowired CustomerKycDao customerkycdao;
-	@Autowired CustomerContactDao customercontactdao;
-	@Autowired CustomerGuardianDao customerguardiandao;
-	@Autowired CustomerOccupationDao customeroccupationdao;
-	@Autowired CustomerPropertyDao customerpropertydao;
-	@Autowired CustomerCompanyDao customercompanydao;
-	@Autowired CustomerAuditDao customerauditdao;
-	
+	 @Autowired private CustomerMasterDao customerMasterDao;
+	    @Autowired private CustomerAddressDao customerAddressDao;
+	    @Autowired private CustomerKycDao customerKycDao;
+	    @Autowired private CustomerAssetsDao customerAssetsDao;
+	    @Autowired private CompanyCustomerDetailsDao companyCustomerDetailsDao;
+	    @Autowired private CompanyContactKycDao companyContactKycDao;
+	    @Autowired private CompanyPartnersDao companyPartnersDao;
+	    @Autowired private CustomerAuditLogDao customerAuditLogDao;
+
+	    @Autowired private CustomerMasterMapper masterMapper;
+	    @Autowired private CustomerAddressMapper addressMapper;
+	    @Autowired private CustomerKycMapper kycMapper;
+	    @Autowired private CustomerAssetsMapper assetsMapper;
+	    @Autowired private CompanyCustomerDetailsMapper companyDetailsMapper;
+	    @Autowired private CompanyContactKycMapper companyContactMapper;
+	    @Autowired private CompanyPartnersMapper partnersMapper;
+	    
 	@Override
-	public boolean createCustomer(CustomerCreateDTO dto) {
-		try {
-            // ✅ 1. Save main customer
-            Customer customer = CustomerMapper.toEntity(dto.getCustomer());
-            customerdao.save(customer);
+	@Transactional
+	public @Nullable Object createIndividualCustomer(CustomerCreateRequest request) {
+		CustomerMaster lastCustomer =
+		        customerMasterDao.findTopByOrderByCustomerIdDesc();
 
-            // ✅ 2. Save KYC
-            if (dto.getKyc() != null) {
-                CustomerKyc kyc = CustomerKycMapper.toEntity(dto.getKyc());
-                kyc.setCustomer(customer);
-                customerkycdao.save(kyc);
-            }
-            
-            // ✅ 3. Save Guardian
-            if (dto.getGuardian() != null) {
-                CustomerGuardian guardian = CustomerGuardianMapper.toEntity(dto.getGuardian());
-                guardian.setCustomer(customer);
-                customerguardiandao.save(guardian);
-            }
-            
-            // ✅ 4. Save Property
-            if (dto.getProperty() != null) {
-                CustomerProperty property = CustomerPropertyMapper.toEntity(dto.getProperty());
-                property.setCustomer(customer);
-                customerpropertydao.save(property);
-            }
-            
-            // ✅ 5. Save Company
-            if (dto.getCompany() != null) {
-                CustomerCompany company = CustomerCompanyMapper.toEntity(dto.getCompany());
-                company.setCustomer(customer);
-                customercompanydao.save(company);
-            }
-            
-            // ✅ 6. Save Occupation
-            if (dto.getOccupation() != null) {
-                CustomerOccupation occupation = CustomerOccupationMapper.toEntity(dto.getOccupation());
-                occupation.setCustomer(customer);
-                customeroccupationdao.save(occupation);
-            }
-            
-            // ✅ 7. Save Contact
-            if (dto.getContact() != null) {
-                CustomerContact contact = CustomerContactMapper.toEntity(dto.getContact());
-                contact.setCustomer(customer);
-                customercontactdao.save(contact);
-            }
-            
-            // ✅ 8. Save Audit
-            CustomerAudit audit = new CustomerAudit();
-            audit.setCustomer(customer);
-            audit.setUserId(1); // logged-in user
-            audit.setUserDateTime(LocalDateTime.now().toString());
-            customerauditdao.save(audit);
+		CompanyCustomerDetails lastCompanyCustomer =
+		        companyCustomerDetailsDao.findTopByOrderByCustomerIdDesc();
 
-            return true;
-
-        } catch (Exception e) {
-            return false;
-        }
-	}
-
-	@Override
-	public boolean deleteCustomer(String customerid) {
-		Customer customer = customerdao.findCustomer(customerid);
-		if(customer != null) 
-			{
-			customerdao.delete(customer);
-			return true;
-			}
-		return false;
-	}
-
-
-	@Override
-	public List<CustomerDTO> getCustomerFirstName(String firstname) {
-		List<Customer> customers = customerdao.findByFirstName(firstname);
-		
-		return customers.stream().map(CustomerMapper::toDTO).toList();
-	}
-
-	@Override
-	public List<CustomerDTO> getCustomerLastName(String lastname) {
-		List<Customer> customers = customerdao.findByLastName(lastname);
-		return customers.stream().map(CustomerMapper::toDTO).toList();
-	}
-
-	@Override
-	public CustomerDTO getCustomerId(String customerid) {
-		Customer customer = customerdao.findCustomer(customerid);
-		if(customer !=null)
-		{
-		return CustomerMapper.toDTO(customer);
+		long lastIdMaster = 0L;
+		long lastIdCompany = 0L;
+		if (lastCustomer != null && lastCustomer.getCustomerId() != null) {
+		    lastIdMaster = Long.parseLong(lastCustomer.getCustomerId());
 		}
+		if (lastCompanyCustomer != null && lastCompanyCustomer.getCustomerId() != null) {
+		    lastIdCompany = Long.parseLong(lastCompanyCustomer.getCustomerId());
+		}
+		long maxLastId = Math.max(lastIdMaster, lastIdCompany);
+		String nextCustomerId = String.format("%012d", maxLastId + 1);
+
+		// 1. Save Customer Master
+        CustomerMaster master = masterMapper.toEntity(request.getMaster());
+        master.setCustomerId(nextCustomerId);
+        customerMasterDao.save(master);
+
+        // 2. Save Address
+        CustomerAddress address = addressMapper.toEntity(request.getAddress());
+        customerAddressDao.save(address);
+
+        // 3. Save KYC List
+        if (request.getKyc() != null) {
+            List<CustomerKyc> kycList = request.getKyc().stream()
+                    .map(kycMapper::toEntity)
+                    .collect(Collectors.toList());
+            customerKycDao.saveAll(kycList);
+        }
+
+        // 4. Save Assets List
+        if (request.getAssets() != null) {
+            List<CustomerAssets> assetsList = request.getAssets().stream()
+                    .map(assetsMapper::toEntity)
+                    .collect(Collectors.toList());
+            customerAssetsDao.saveAll(assetsList);
+        }
+
+      
+
+        // 8. Create Audit Log
+        CustomerAuditLog log = new CustomerAuditLog();
+        log.setCustomerId(master.getCustomerId());
+        log.setActionType("CREATE");
+        log.setOfficerId(1); // or dynamic
+        log.setUserId(1);    // or dynamic
+        log.setCreatedAt(LocalDateTime.now());
+        log.setUpdatedAt(LocalDateTime.now());
+        customerAuditLogDao.save(log);
+
+        return "Customer created successfully";
+	}
+
+	@Override
+	@Transactional
+	public @Nullable Object updateCustomer(String customerId, CustomerUpdateRequest request) {
+	    // Update Master
+        CustomerMaster master = masterMapper.toEntity(request.getMaster());
+        customerMasterDao.save(master);
+
+        // Update Address
+        CustomerAddress address = addressMapper.toEntity(request.getAddress());
+        customerAddressDao.save(address);
+
+        // Replace KYC
+        customerKycDao.deleteByCustomerId(customerId);
+        if (request.getKyc() != null) {
+            List<CustomerKyc> kycList = request.getKyc().stream()
+                    .map(kycMapper::toEntity)
+                    .collect(Collectors.toList());
+            customerKycDao.saveAll(kycList);
+        }
+
+        // Replace Assets
+        customerAssetsDao.deleteByCustomerId(customerId);
+        if (request.getAssets() != null) {
+            List<CustomerAssets> assetsList = request.getAssets().stream()
+                    .map(assetsMapper::toEntity)
+                    .collect(Collectors.toList());
+            customerAssetsDao.saveAll(assetsList);
+        }
+
+        // Update Company Details
+        if (request.getCompanyDetails() != null) {
+            CompanyCustomerDetails details = companyDetailsMapper.toEntity(request.getCompanyDetails());
+            companyCustomerDetailsDao.save(details);
+        }
+
+        // Update Company Contact
+        if (request.getCompanyContact() != null) {
+            CompanyContactKyc contact = companyContactMapper.toEntity(request.getCompanyContact());
+            companyContactKycDao.save(contact);
+        }
+
+        // Replace Partners
+        companyPartnersDao.deleteByCustomerId(customerId);
+        if (request.getPartners() != null) {
+            List<CompanyPartners> partners = request.getPartners().stream()
+                    .map(partnersMapper::toEntity)
+                    .collect(Collectors.toList());
+            companyPartnersDao.saveAll(partners);
+        }
+
+        // Audit Log
+        CustomerAuditLog log = new CustomerAuditLog();
+        log.setCustomerId(customerId);
+        log.setActionType("UPDATE");
+        log.setOfficerId(1); // or dynamic
+        log.setUserId(1);    // or dynamic
+        log.setCreatedAt(LocalDateTime.now());
+        log.setUpdatedAt(LocalDateTime.now());
+        customerAuditLogDao.save(log);
+
+        return "Customer updated successfully";
+	}
+
+	@Override
+	@Transactional 	
+	public @Nullable Object getCustomer(String customerId) {
+		return customerMasterDao.findById(customerId);
+	}
+
+	@Override
+	@Transactional
+	public @Nullable Object getAllCustomers() {
+		return customerMasterDao.findAll();
+	}
+
+	@Override
+	@Transactional
+	public @Nullable Object searchByFirstName(String firstName) {
+		 List<CustomerMaster> list = customerMasterDao.findByFirstNameContainingIgnoreCase(firstName);
+		    return list;
+	}
+
+	@Override
+	@Transactional
+	public @Nullable Object searchByLastName(String lastName) {
+		 List<CustomerMaster> list = customerMasterDao.findByLastNameContainingIgnoreCase(lastName);
+		    return list;
+	}
+
+	@Override
+	public @Nullable Object createCompanyCustomer(CompanyCreateRequestDTO request) {
+		CustomerMaster lastCustomer =
+		        customerMasterDao.findTopByOrderByCustomerIdDesc();
+
+		CompanyCustomerDetails lastCompanyCustomer =
+		        companyCustomerDetailsDao.findTopByOrderByCustomerIdDesc();
+
+		long lastIdMaster = 0L;
+		long lastIdCompany = 0L;
+		if (lastCustomer != null && lastCustomer.getCustomerId() != null) {
+		    lastIdMaster = Long.parseLong(lastCustomer.getCustomerId());
+		}
+		if (lastCompanyCustomer != null && lastCompanyCustomer.getCustomerId() != null) {
+		    lastIdCompany = Long.parseLong(lastCompanyCustomer.getCustomerId());
+		}
+		long maxLastId = Math.max(lastIdMaster, lastIdCompany);
+		String nextCustomerId = String.format("%012d", maxLastId + 1);
+		
+		  // 5. Save Company Customer Details
+        if (request.getCompanyDetails() != null) {
+            CompanyCustomerDetails details = companyDetailsMapper.toEntity(request.getCompanyDetails());
+            companyCustomerDetailsDao.save(details);
+        }
+
+        // 6. Save Company Contact KYC
+        if (request.getCompanyContact() != null) {
+            CompanyContactKyc contact = companyContactMapper.toEntity(request.getCompanyContact());
+            companyContactKycDao.save(contact);
+        }
+
+        // 7. Save Company Partners
+        if (request.getPartners() != null) {
+            List<CompanyPartners> partners = request.getPartners().stream()
+                    .map(partnersMapper::toEntity)
+                    .collect(Collectors.toList());
+            companyPartnersDao.saveAll(partners);
+        }
+        
+        // 8. Create Audit Log
+        CustomerAuditLog log = new CustomerAuditLog();
+        log.setCustomerId(nextCustomerId);
+        log.setActionType("CREATE");
+        log.setOfficerId(1); // or dynamic
+        log.setUserId(1);    // or dynamic
+        log.setCreatedAt(LocalDateTime.now());
+        log.setUpdatedAt(LocalDateTime.now());
+        customerAuditLogDao.save(log);
 		return null;
-	}
-
-	@Override
-	public List<CustomerDTO> getCustomers() {
-		return customerdao.findAll()
-	            .stream()
-	            .map(CustomerMapper::toDTO)
-	            .toList();
-	}
-
-	@Override
-	public boolean updateCustomer(CustomerCreateDTO dto) {
-
-	    Customer customer = customerdao.findCustomer(dto.getCustomer().getCustomerId());
-	    if (customer == null) {
-	        return false;
-	    }
-
-	    // ✅ Update main customer
-	    Customer incomingCustomer = CustomerMapper.toEntity(dto.getCustomer());
-	    CustomerMapper.updateCustomerFields(customer, incomingCustomer);
-	    customerdao.save(customer);
-
-	    // ✅ Update KYC
-	    if (dto.getKyc() != null) {
-	        CustomerKyc existing = customerkycdao.findByCustomer(customer);
-	        if (existing == null) {
-	            CustomerKyc kyc = CustomerKycMapper.toEntity(dto.getKyc());
-	            kyc.setCustomer(customer);
-	            customerkycdao.save(kyc);
-	        } else {
-	            CustomerKyc incoming = CustomerKycMapper.toEntity(dto.getKyc());
-	           CustomerKycMapper.updateKycFields(existing, incoming);
-	            customerkycdao.save(existing);
-	        }
-	    }
-
-	    // ✅ Update Guardian
-	    if (dto.getGuardian() != null) {
-	        CustomerGuardian existing = customerguardiandao.findByCustomer(customer);
-	        if (existing == null) {
-	            CustomerGuardian guardian = CustomerGuardianMapper.toEntity(dto.getGuardian());
-	            guardian.setCustomer(customer);
-	            customerguardiandao.save(guardian);
-	        } else {
-	            CustomerGuardian incoming = CustomerGuardianMapper.toEntity(dto.getGuardian());
-	           CustomerGuardianMapper.updateGuardianFields(existing, incoming);
-	            customerguardiandao.save(existing);
-	        }
-	    }
-
-	    // ✅ Update Property
-	    if (dto.getProperty() != null) {
-	        CustomerProperty existing = customerpropertydao.findByCustomer(customer);
-	        if (existing == null) {
-	            CustomerProperty property = CustomerPropertyMapper.toEntity(dto.getProperty());
-	            property.setCustomer(customer);
-	            customerpropertydao.save(property);
-	        } else {
-	            CustomerProperty incoming = CustomerPropertyMapper.toEntity(dto.getProperty());
-	           CustomerPropertyMapper.updatePropertyFields(existing, incoming);
-	            customerpropertydao.save(existing);
-	        }
-	    }
-
-	    // ✅ Update Company (THIS FIXES YOUR ERROR)
-	    if (dto.getCompany() != null) {
-	        CustomerCompany existing = customercompanydao.findByCustomer(customer);
-	        if (existing == null) {
-	            CustomerCompany company = CustomerCompanyMapper.toEntity(dto.getCompany());
-	            company.setCustomer(customer);
-	            customercompanydao.save(company);
-	        } else {
-	            CustomerCompany incoming = CustomerCompanyMapper.toEntity(dto.getCompany());
-	           CustomerCompanyMapper.updateCompanyFields(existing, incoming);
-	            customercompanydao.save(existing);
-	        }
-	    }
-
-	    // ✅ Update Occupation
-	    if (dto.getOccupation() != null) {
-	        CustomerOccupation existing = customeroccupationdao.findByCustomer(customer);
-	        if (existing == null) {
-	            CustomerOccupation occupation = CustomerOccupationMapper.toEntity(dto.getOccupation());
-	            occupation.setCustomer(customer);
-	            customeroccupationdao.save(occupation);
-	        } else {
-	            CustomerOccupation incoming = CustomerOccupationMapper.toEntity(dto.getOccupation());
-	           CustomerOccupationMapper.updateOccupationFields(existing, incoming);
-	            customeroccupationdao.save(existing);
-	        }
-	    }
-
-	    // ✅ Update Contact
-	    if (dto.getContact() != null) {
-	        CustomerContact existing = customercontactdao.findByCustomer(customer);
-	        if (existing == null) {
-	            CustomerContact contact = CustomerContactMapper.toEntity(dto.getContact());
-	            contact.setCustomer(customer);
-	            customercontactdao.save(contact);
-	        } else {
-	            CustomerContact incoming = CustomerContactMapper.toEntity(dto.getContact());
-	           CustomerContactMapper.updateContactFields(existing, incoming);
-	            customercontactdao.save(existing);
-	        }
-	    }
-
-	    // ✅ Audit
-//	    CustomerAudit audit = new CustomerAudit();
-//	    audit.setCustomer(customer);
-//	    audit.setUserId(1);
-//	    audit.setUserDateTime(LocalDateTime.now().toString());
-//	    customerauditdao.save(audit);
-
-	    return true;
 	}
 
 }

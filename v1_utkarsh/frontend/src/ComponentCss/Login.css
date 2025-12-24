@@ -226,6 +226,21 @@
   font-weight: 500;
 }
 
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu > .dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-left: 0.1rem;
+  display: none;
+}
+
+.dropdown-submenu:hover > .dropdown-menu {
+  display: block;
+}
+
 /* ================== Mobile ================== */
 @media (max-width: 480px) {
   .login-title {

@@ -3,6 +3,7 @@ package com.utkarsh.core.serviceimpl;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.utkarsh.core.dao.UserCrudDao;
@@ -18,6 +19,9 @@ public class UserCrudServiceImpl implements UserCrudService{
 
 	@Autowired
 	UserCrudDao usercruddao;
+	
+	@Autowired
+	PasswordEncoder passwordEncoder;
 
 	@Override
 	public List<UserDTO> getAllUsers() {
@@ -25,6 +29,32 @@ public class UserCrudServiceImpl implements UserCrudService{
 	            .stream()
 	            .map(UserDTOMapper::mapToUserDTO)
 	            .toList();
+	}
+	
+	@Override
+	public boolean registerUser(User user) {
+		    String branchId = user.getCbranId();  
+		    User sameUser = usercruddao.findSameUser(user.getCuserName(),user.getMobno());
+		    User lastUser = usercruddao.findLastUserInBranch(branchId);
+		    if(sameUser!=null) return false;
+		    int nextEmpNumber = 1;
+
+		    if (lastUser != null) {
+		        String lastIdStr = String.valueOf(lastUser.getCuserId()); 
+		        int lastEmpNum = Integer.parseInt(lastIdStr.substring(branchId.length()));
+
+		        nextEmpNumber = lastEmpNum + 1;
+		    }
+
+		    String newIdStr = branchId + String.format("%02d", nextEmpNumber);
+
+		    int newUserId = Integer.parseInt(newIdStr);
+
+		    user.setCuserId(newUserId);
+
+		    String hashed = passwordEncoder.encode(user.getCpassword());
+		    user.setCpassword(hashed);
+		    return usercruddao.save(user) != null;
 	}
 
 	@Override

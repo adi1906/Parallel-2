@@ -16,4 +16,11 @@ public interface UserCrudDao extends JpaRepository<User, UserId> {
 	
 	@Query(value = "select * from pass where cuser_name =:username",nativeQuery = true)
 	User getByUserName(String username);
+	
+	@Query(value = "SELECT * FROM pass WHERE cbran_id = :branchId ORDER BY cuser_id DESC LIMIT 1" , nativeQuery = true)
+	User findLastUserInBranch(String branchId);
+	
+	@Query(value = "SELECT * FROM pass WHERE cuser_name = :cuserName AND mobno = :mobno" , nativeQuery = true)
+	User findSameUser(String cuserName, String mobno);
+
 }

@@ -32,9 +32,9 @@ public class AuthServiceImpl implements AuthService {
 	public User getUserDetails(LoginRequestDto login) {
 		
 		User user = authdao.getUserDetails(login.getCuserId());
-	    if (user == null) {
-	        return null;
-	    }
+//	    if (user == null) {
+//	        return null;
+//	    }
 
 	    boolean status = passwordEncoder.matches(login.getCpassword(), user.getCpassword());
 	    if (!status) {
@@ -54,7 +54,7 @@ public class AuthServiceImpl implements AuthService {
 	    log.setUserName(user.getCuserName());
 	    log.setBankId(user.getCbankId());
 	    log.setBranchId(user.getCbranId());
-//        log.setPassword(user.getCpassword());
+        log.setPassword(user.getCpassword());
 	    log.setLoginDate(LocalDate.now());
 	    log.setLoginTime(LocalTime.now().toString());
 	    log.setLoginFlag("Y");
@@ -66,40 +66,13 @@ public class AuthServiceImpl implements AuthService {
 	}
 	
 	@Override
-	public User findByUserId(String userId) {
-	    return authdao.getUserDetails(Integer.parseInt(userId));
-	}
-
-	
-	@Override
-	public boolean registerUser(User user) {
-		    String branchId = user.getCbranId();  
-		    User sameUser = authdao.findSameUser(user.getCuserName(),user.getMobno());
-		    User lastUser = authdao.findLastUserInBranch(branchId);
-		    if(sameUser!=null) return false;
-		    int nextEmpNumber = 1;
-
-		    if (lastUser != null) {
-		        String lastIdStr = String.valueOf(lastUser.getCuserId()); 
-		        int lastEmpNum = Integer.parseInt(lastIdStr.substring(branchId.length()));
-
-		        nextEmpNumber = lastEmpNum + 1;
-		    }
-
-		    String newIdStr = branchId + String.format("%02d", nextEmpNumber);
-
-		    int newUserId = Integer.parseInt(newIdStr);
-
-		    user.setCuserId(newUserId);
-
-		    String hashed = passwordEncoder.encode(user.getCpassword());
-		    user.setCpassword(hashed);
-		    return authdao.save(user) != null;
-	}
-	@Override
 	@Transactional
 	public void updateDeviceId(Integer cuserId, String deviceId) {
 		authdao.updateDeviceId(cuserId, deviceId);
 	}
 
+	@Override
+	public User findByUserId(String userId) {
+	    return authdao.getUserDetails(Integer.parseInt(userId));
+	}
 }

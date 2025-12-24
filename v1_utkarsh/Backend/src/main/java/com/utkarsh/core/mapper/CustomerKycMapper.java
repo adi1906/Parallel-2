@@ -1,40 +1,38 @@
 package com.utkarsh.core.mapper;
 
+import org.springframework.stereotype.Service;
+
 import com.utkarsh.core.dto.CustomerKycDTO;
 import com.utkarsh.core.model.CustomerKyc;
 
+@Service
 public class CustomerKycMapper {
 
-	public static CustomerKyc toEntity(CustomerKycDTO dto) {
-		CustomerKyc k = new CustomerKyc();
-		if (dto.getPanNo() != null)
-		    k.setPanNo(dto.getPanNo());
+	public CustomerKyc toEntity(CustomerKycDTO dto) {
+        if (dto == null) return null;
 
-		if (dto.getAadhaarNo() != null)
-		    k.setAadhaarNo(dto.getAadhaarNo());
+        CustomerKyc entity = new CustomerKyc();
 
-		if (dto.getPhoto() != null)
-		    k.setPhoto(dto.getPhoto());
+        entity.setDocId(dto.getDocId());
+        entity.setCustomerId(dto.getCustomerId());
+        entity.setDocName(dto.getDocName());
+        entity.setDocNumber(dto.getDocNumber());
+        entity.setDocPhoto(dto.getDocPhoto());
 
-		if (dto.getSignature() != null)
-		    k.setSignature(dto.getSignature());
+        return entity;
+    }
 
-		return k;
-	}
-	
-	public static void updateKycFields(CustomerKyc existing, CustomerKyc incoming) {
+    public CustomerKycDTO toDto(CustomerKyc entity) {
+        if (entity == null) return null;
 
-	    if (incoming.getPanNo() != null)
-	        existing.setPanNo(incoming.getPanNo());
+        CustomerKycDTO dto = new CustomerKycDTO();
 
-	    if (incoming.getAadhaarNo() != null)
-	        existing.setAadhaarNo(incoming.getAadhaarNo());
+        dto.setDocId(entity.getDocId());
+        dto.setCustomerId(entity.getCustomerId());
+        dto.setDocName(entity.getDocName());
+        dto.setDocNumber(entity.getDocNumber());
+        dto.setDocPhoto(entity.getDocPhoto());
 
-	    if (incoming.getPhoto() != null)
-	        existing.setPhoto(incoming.getPhoto());
-
-	    if (incoming.getSignature() != null)
-	        existing.setSignature(incoming.getSignature());
-	}
-
+        return dto;
+    }
 }
