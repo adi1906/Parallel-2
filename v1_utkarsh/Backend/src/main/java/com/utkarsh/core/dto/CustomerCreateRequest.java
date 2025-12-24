@@ -8,8 +8,6 @@ public class CustomerCreateRequest {
 	    private CustomerAddressDto address;
 	    private List<CustomerKycDTO> kyc;
 	    private List<CustomerAssetsDto> assets;
-	  
-
 	    public CustomerCreateRequest() {}
 
 		public CustomerCreateRequest(CustomerMasterDto master, CustomerAddressDto address, List<CustomerKycDTO> kyc,
