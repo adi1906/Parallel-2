@@ -49,7 +49,10 @@ public class User {
     @Column(name = "cpassword", length = 100, nullable = false)
     private String cpassword;
 
-    @Column(name = "mpassword", length = 55, nullable = false)
+//    @Column(name = "mpassword", length = 55, nullable = false)
+//    private String mpassword;
+    
+    @Column(name = "mpassword", length = 55)
     private String mpassword;
 
     @Column(name = "fingerprint", length = 500, nullable = true)

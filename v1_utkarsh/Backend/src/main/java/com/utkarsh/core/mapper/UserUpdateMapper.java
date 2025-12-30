@@ -13,6 +13,9 @@ public class UserUpdateMapper {
         if (dto.getMobno() != null && !dto.getMobno().trim().isEmpty())
             user.setMobno(dto.getMobno().trim());
 
+        if (dto.getCuserInit() != null && !dto.getCuserInit().trim().isEmpty())
+        	user.setCuserInit(dto.getCuserInit().trim());
+        	
         if (dto.getCuserStat() != null && !dto.getCuserStat().trim().isEmpty())
             user.setCuserStat(dto.getCuserStat().trim());
 

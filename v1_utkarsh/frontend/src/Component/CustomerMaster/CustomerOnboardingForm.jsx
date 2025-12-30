@@ -184,7 +184,7 @@ const CustomerOnboardingForm = () => {
             <button type="button" onClick={handleNew}>New</button>
             <button type="button">Search</button>
             <button type="button">Update</button>
-            <button type="button" className="exit-btn" onClick={handleExit}>Prev</button>
+            <button type="button" className="exit-btn" onClick={handleExit}>Close</button>
           </>
         ) : (
           <>

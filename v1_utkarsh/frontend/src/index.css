@@ -11,3 +11,20 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* @font-face {
+  font-family: "Shivaji01";
+  src: url("./assets/fonts/SHIV01_2.TTF") format("truetype");
+   font-weight: normal;
+  font-style: normal;
+} */
+@font-face {
+  font-family: "Mangal";
+  src: url("./assets/fonts/MANGAL.TTF") format("truetype");
+   font-weight: normal;
+  font-style: normal;
+}
+.shivaji-font {
+   font-family: "Shivaji01", "Shivaji 01";
+    font-size: 16px; 
+  }

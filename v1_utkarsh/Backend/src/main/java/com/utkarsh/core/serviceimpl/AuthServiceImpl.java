@@ -8,8 +8,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.utkarsh.core.dao.AuthDao;
+import com.utkarsh.core.dao.SysCtrlDao;
 import com.utkarsh.core.dao.UserLoginDetailsDao;
 import com.utkarsh.core.dto.LoginRequestDto;
+import com.utkarsh.core.model.SysCtrl;
 import com.utkarsh.core.model.User;
 import com.utkarsh.core.model.UserLoginDetails;
 import com.utkarsh.core.service.AuthService;
@@ -19,14 +21,10 @@ import jakarta.transaction.Transactional;
 @Service
 public class AuthServiceImpl implements AuthService {
 	
-	@Autowired
-	AuthDao authdao;
-	
-	@Autowired
-	PasswordEncoder passwordEncoder;
-	
-	@Autowired
-	UserLoginDetailsDao userlogindetailsdao;
+	@Autowired AuthDao authdao;
+	@Autowired PasswordEncoder passwordEncoder;
+	@Autowired UserLoginDetailsDao userlogindetailsdao;
+	@Autowired SysCtrlDao sysctrldao;
 	
 	@Override
 	public User getUserDetails(LoginRequestDto login) {
@@ -74,5 +72,12 @@ public class AuthServiceImpl implements AuthService {
 	@Override
 	public User findByUserId(String userId) {
 	    return authdao.getUserDetails(Integer.parseInt(userId));
+	}
+
+	@Override
+	public String getLanguage() {
+		String  lang  = sysctrldao.getLanguage();
+		System.out.println(lang);
+		return lang;
 	}
 }

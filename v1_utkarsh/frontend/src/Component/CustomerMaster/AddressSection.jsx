@@ -198,59 +198,6 @@ const AddressSection = ({ data = {}, onChange }) => {
   );
 
   return (
-    // <div className="section">
-    //   <h3>Address Details</h3>
-
-    //   {renderAddressBlock("Local Address", "local")}
-
-    //   <button type="button" onClick={copyLocalToPermanent}>
-    //     &gt;&gt;
-    //   </button>
-
-    //   {renderAddressBlock("Permanent Address", "permanent")}
-    // </div>
-
-    // <div className="section">
-    //   <h3>Address Details</h3>
-
-    //   {/* ✅ New flex container */}
-    //   <div className="address-container">
-    //     {renderAddressBlock("Local Address", "local")}
-
-    //     {/* ✅ Copy button moved into its own flex div */}
-    //     <div className="copy-button">
-    //       <button type="button" onClick={copyLocalToPermanent}>
-    //         &gt;&gt;
-    //       </button>
-    //     </div>
-
-    //     {renderAddressBlock("Permanent Address", "permanent")}
-    //   </div>
-    // </div>
-
-    // <div className="section">
-    //   <h3>Address Details</h3>
-
-    //   {/* ✅ Flex container for side-by-side layout */}
-    //   <div className="address-container">
-    //     {/* Local Address */}
-    //     {renderAddressBlock("Local Address", "local")}
-
-    //     {/* Copy buttons in the middle */}
-    //     <div className="copy-button">
-    //       <button type="button" onClick={copyLocalToPermanent}>
-    //         &gt;&gt; 
-    //       </button>
-    //       <button type="button" onClick={copyPermanentToLocal}>
-    //         &lt;&lt; 
-    //       </button>
-    //     </div>
-
-    //     {/* Permanent Address */}
-    //     {renderAddressBlock("Permanent Address", "permanent")}
-    //   </div>
-    // </div>
-
     <div className="section">
   <h3>Address Details</h3>
 

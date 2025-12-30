@@ -4,9 +4,10 @@ import java.time.LocalDate;
 
 public class UpdateUserDTO {
 
-	    private int cuserid;
+	    private Integer cuserId;
 	    private String cuserName;
 	    private String mobno;
+	    private String cuserInit;
 	    private String cuserStat;
 	    private String ccashier;
 	    private String cteller;
@@ -14,18 +15,24 @@ public class UpdateUserDTO {
 	    private LocalDate toDate;
 	    private String frTime;
 	    private String toTime;
+	    
+//	    private LocalTime frTime;       
+//	    private LocalTime toTime;
+	    
 	    private String etime;
 	    private byte[] photo;
 		public UpdateUserDTO() {
 			super();
 		}
-		public UpdateUserDTO(int cuserid, String cuserName, String mobno, String cuserStat, String ccashier,
-				String cteller, LocalDate frDate, LocalDate toDate, String frTime, String toTime, String etime,
-				byte[] photo) {
+		
+		public UpdateUserDTO(Integer cuserId, String cuserName, String mobno, String cuserInit, String cuserStat,
+				String ccashier, String cteller, LocalDate frDate, LocalDate toDate, String frTime, String toTime,
+				String etime, byte[] photo) {
 			super();
-			this.cuserid = cuserid;
+			this.cuserId = cuserId;
 			this.cuserName = cuserName;
 			this.mobno = mobno;
+			this.cuserInit = cuserInit;
 			this.cuserStat = cuserStat;
 			this.ccashier = ccashier;
 			this.cteller = cteller;
@@ -36,11 +43,21 @@ public class UpdateUserDTO {
 			this.etime = etime;
 			this.photo = photo;
 		}
-		public int getCuserid() {
-			return cuserid;
+ 
+		
+		public String getCuserInit() {
+			return cuserInit;
 		}
-		public void setCuserid(int cuserid) {
-			this.cuserid = cuserid;
+
+		public void setCuserInit(String cuserInit) {
+			this.cuserInit = cuserInit;
+		}
+
+		public Integer getCuserId() {
+			return cuserId;
+		}
+		public void setCuserId(Integer cuserid) {
+			this.cuserId = cuserid;
 		}
 		public String getCuserName() {
 			return cuserName;

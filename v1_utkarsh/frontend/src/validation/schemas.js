@@ -7,6 +7,8 @@ import {
   pattern,
   dateNotFuture,
   ageValidator
+ 
+ 
 } from "./validator";
 
 //  Customer Master
@@ -38,18 +40,6 @@ export const addressSchema = {
   pincode: [required(), numberOnly(), minLength(6), maxLength(6)]
 };
 
-//  Company
-// export const companySchema = {
-//   companyName: [required()],
-//   registrationNo: [required()],
-//   gst: [
-//     pattern(
-//       /\d{2}[A-Z]{5}\d{4}[A-Z]{1}[A-Z\d]{1}[Z]{1}[A-Z\d]{1}/,
-//       "Invalid GST number"
-//     )
-//   ]
-// };
-
 export const companySchema = {
   name: [required()],
   constitution: [required()],
@@ -57,11 +47,6 @@ export const companySchema = {
   estDate: [required()],
 };
 
-//  Partner
-// export const partnerSchema = {
-//   partnerName: [required()],
-//   sharePercent: [required(), numberOnly()]
-// };
 export const partnerSchema = {
   customerId: [required()],
   name: [required()],
@@ -94,3 +79,31 @@ export const assetsSummarySchema = {
   totalGuntha: [numberOnly()],
   eAgreementDate: []
 };
+
+export const userRegisterSchema = (t) => ({
+  bankName: [required(t("invalidBankName"))],
+  branchName: [required(t("invalidBranchName"))],
+  shortName: [
+    required(t("invalidShortName")),
+    minLength(2, t("invalidShortNameLength")),
+    maxLength(2, t("invalidShortNameLength")),
+  ],
+  designation: [required(t("invalidDesignation"))],
+  userName: [required(t("invalidUserName"))],
+  mobile: [
+    required(t("invalidMobile")),
+    numberOnly(t("invalidMobileDigits")),
+    minLength(10, t("invalidMobileDigits")),
+    maxLength(10, t("invalidMobileDigits")),
+    
+  ],
+  debitLimit: [numberOnly(t("invalidDebitLimit"))],
+  password: [
+    required(t("invalidPassword")),
+    minLength(6, t("invalidPasswordLength")),
+  ],
+  fromDate: [required(t("invalidFromDate"))],
+  toDate: [required(t("invalidToDate"))],
+  fromTime: [required(t("invalidFromTime"))],
+  toTime: [required(t("invalidToTime"))],
+});

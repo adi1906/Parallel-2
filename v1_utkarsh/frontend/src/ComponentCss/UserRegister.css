@@ -1,77 +1,3 @@
-/* AddUserMaster.css
-
-.user-master-wrapper {
-  max-width: 600px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background: #f9f9f9;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  font-family: Arial, sans-serif;
-}
-
-.user-master-wrapper h2 {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  color: #333;
-}
-
-.user-master-wrapper form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.user-master-wrapper label {
-  display: flex;
-  flex-direction: column;
-  font-weight: 500;
-  color: #444;
-}
-
-.user-master-wrapper input,
-.user-master-wrapper select {
-  margin-top: 0.3rem;
-  padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-.user-master-wrapper input[type="checkbox"] {
-  margin-top: 0.6rem;
-  width: auto;
-}
-
-.button-row {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1.5rem;
-}
-
-.button-row button {
-  flex: 1;
-  margin: 0 0.3rem;
-  padding: 0.6rem 1rem;
-  border: none;
-  border-radius: 4px;
-  background-color: #1976d2;
-  color: #fff;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.button-row button:hover {
-  background-color: #125a9c;
-}
-
-.button-row .exit-btn {
-  background-color: #d32f2f;
-}
-
-.button-row .exit-btn:hover {
-  background-color: #a32020;
-} */
 .user-master-wrapper {
   max-width: 900px;   /* controls how wide the form can grow */
   margin: 2rem auto;  /* centers it horizontally with space left/right */
@@ -154,3 +80,51 @@
   color: red;
   margin-left: 4px;
 }
+
+
+/* =========================================================
+   SUBMIT BUTTON (Save)
+========================================================= */
+.submit-btn {
+  background: linear-gradient(135deg, #28a745, #1f8f3a);
+  color: #ffffff;
+  min-width: 220px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #23923d, #187c32);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+}
+
+/* .error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+} */
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.shivaji-font {
+   font-family: "Shivaji01", "Shivaji 01"; 
+   font-size: 16px;
+   }

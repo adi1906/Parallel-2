@@ -10,14 +10,16 @@ public interface UserCrudService {
 
 	List<UserDTO> getAllUsers();
 
-	UserDTO getByUserId(int userid);
+	User getByUserId(int userid);
 
-	UserDTO getByUserName(String username);
+//	UserDTO getByUserName(String username);
 
 	UserDTO updateUser( UpdateUserDTO dto);
 
 	boolean deleteUser(int userid);
 	
 	boolean registerUser(User user);
+
+	List<User> getByUserName(String username);
 
 }

@@ -11,4 +11,6 @@ public interface AuthService {
 
 	User findByUserId(String userId);
 
+	String getLanguage();
+
 }

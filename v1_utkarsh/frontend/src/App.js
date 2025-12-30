@@ -11,6 +11,7 @@ import { loginSuccess, authChecked } from "./SessionManagement/authSlice";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import UserRegister from "./Component/UserMaster/UserRegister";
+import i18n from "./i18n";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -36,6 +37,26 @@ const App = () => {
     loadUser();
   }, [dispatch]);
 
+  // For Fetching The Lang
+
+  useEffect(() => {
+    const fetchLang = async () => {
+      try {
+        const res = await fetch("http://localhost:8181/auth/v1/lang", { credentials: "include" });
+        if (res.ok) {
+          const lang = await res.text(); // backend returns plain string
+          if (lang) {
+            const mappedLang = lang.trim().toUpperCase() === "M" ? "mr" : "en";
+            i18n.changeLanguage(mappedLang);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to fetch language:", err);
+      }
+    };
+    fetchLang();
+  }, []);
+
   //  Block UI until auth check finishes
   if (!authLoaded) {
     return <div style={{ padding: 20 }}>Loading...</div>;
@@ -49,8 +70,8 @@ const App = () => {
       {/* PROTECTED ROUTES */}
       <Route element={<ProtectedRoute><Navbar /></ProtectedRoute>}>
         <Route path="/navbar" element={<div />} />
-        <Route path="/customer-master" element={<CustomerOnboardingForm />} />
-        <Route path="/add-user" element={<UserRegister/>}/>
+        {/* <Route path="/customer-master" element={<CustomerOnboardingForm />} /> */}
+        <Route path="/add-user" element={<UserRegister />} />
       </Route>
 
       {/* Optional unauthorized page */}

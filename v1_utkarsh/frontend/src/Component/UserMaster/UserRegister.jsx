@@ -1,5 +1,12 @@
-import React, { useState } from "react";
+//============== Adding the update functionality ==================================
+
+import React, { useState, useEffect } from "react";
 import "../../ComponentCss/UserRegister.css";
+import UserSearch from "./UserSearch";
+import { useValidation } from "../../hooks/useValidation";
+import { userRegisterSchema } from "../../validation/schemas";
+import { useTranslation } from "react-i18next";
+import { allowNumberOnly, allowTextOnly } from "../../validation/validator";
 
 const initialUser = {
   photo: null,
@@ -21,71 +28,263 @@ const initialUser = {
   allowExtraTime: false,
 };
 
-const ADMIN_SECRET = "admin123"; // replace with your real password
+const ADMIN_SECRET = "admin123";
 
 const UserRegister = () => {
   const [user, setUser] = useState(initialUser);
   const [step, setStep] = useState("locked"); // locked | admin | form
   const [adminPassword, setAdminPassword] = useState("");
+  const [banks, setBanks] = useState([]);
+  const [branches, setBranches] = useState([]);
+  const [showSearch, setShowSearch] = useState(false);
+  const [touched, setTouched] = useState({}); // tracks which fields user interacted with
+  const [selectedUserId, setSelectedUserId] = useState(null); // track user for update
+  const { i18n, t } = useTranslation();
+  const isMarathi = i18n.language === "mr";
+  const { errors, validate, isValid } = useValidation(userRegisterSchema(t));
 
+  // Fetch banks on mount
+  useEffect(() => {
+    fetch("http://localhost:8181/bank/v1/banks")
+      .then(res => res.json())
+      .then(data => setBanks(data))
+      .catch(err => console.error("Error fetching banks", err));
+  }, []);
+
+  // Fetch branches when bank changes
+  useEffect(() => {
+    if (user.bankName) {
+      fetch(`http://localhost:8181/bank/v1/${user.bankName}`)
+        .then(res => res.json())
+        .then(data => setBranches(data))
+        .catch(err => console.error("Error fetching branches", err));
+    } else {
+      setBranches([]);
+    }
+  }, [user.bankName]);
+
+  // Generic form update
   const update = (field, value) => {
-    setUser(prev => ({ ...prev, [field]: value }));
+    const updatedUser = { ...user, [field]: value };
+    setUser(updatedUser);
+    setTouched(prev => ({ ...prev, [field]: true }));
+
+    if (step === "form") validate(updatedUser);
   };
 
-  const handleSubmit = () => {
-    console.log("Submitting user:", user);
-    // TODO: send to backend
-  };
-
-  const handleNew = () => {
-    setUser(initialUser);
-    setStep("admin"); // enable admin password input
-    setAdminPassword("");
-  };
-
-  const handleExit = () => window.location.href = "/navbar";
-
+  // Admin password check
   const checkAdminPassword = () => {
     if (adminPassword === ADMIN_SECRET) {
-      setStep("form"); // unlock full form
+      setStep("form");
     } else {
       alert("Invalid administrative password");
     }
   };
 
+  // Reset form for new user
+  const handleNew = () => {
+    setUser(initialUser);
+    setTouched({});
+    setSelectedUserId(null);
+    setStep("admin");
+    setAdminPassword("");
+  };
+
+  // Close form
+  const handleExit = () => (window.location.href = "/navbar");
+
+  // ================= SUBMIT NEW USER =================
+  const handleSubmit = async () => {
+    const validationErrors = validate(user);
+
+    if (user.fromDate && user.toDate && new Date(user.toDate) < new Date(user.fromDate)) {
+      alert("To Date must be after From Date");
+      return;
+    }
+
+    if (!isValid(validationErrors)) {
+      const allTouched = Object.keys(user).reduce((acc, key) => ({ ...acc, [key]: true }), {});
+      setTouched(allTouched);
+      alert("Please fix validation errors");
+      return;
+    }
+
+    try {
+      const response = await fetch("http://localhost:8181/users/v1/register", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cbankId: user.bankName,
+          cbranId: user.branchName,
+          cuserId: user.userNumber,
+          cuserName: user.userName,
+          cuserInit: user.shortName,
+          nuserDrC: user.debitLimit,
+          ccashier: user.cashier === "Yes" ? "Y" : "N",
+          cteller: user.teller === "Yes" ? "Y" : "N",
+          cpassword: user.password,
+          mobno: user.mobile,
+          frDate: user.fromDate,
+          toDate: user.toDate,
+          frTime: user.fromTime,
+          toTime: user.toTime,
+          etime: user.allowExtraTime ? "Y" : "N",
+          photo: user.photo,
+        }),
+      });
+
+      if (response.ok) {
+        alert(await response.text());
+        handleNew();
+      } else {
+        alert("Server error during registration");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Network error during registration");
+    }
+  };
+
+  // ================= UPDATE EXISTING USER =================
+  const handleUpdate = async () => {
+    if (!selectedUserId) return;
+
+    const validationErrors = validate(user);
+
+    if (!isValid(validationErrors)) {
+      const allTouched = Object.keys(user).reduce((acc, key) => ({ ...acc, [key]: true }), {});
+      setTouched(allTouched);
+      alert("Please fix validation errors before updating");
+      return;
+    }
+
+    try {
+      const response = await fetch(`http://localhost:8181/users/v1/update`, {
+        method: "PATCH",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cbankId: user.bankName,
+          cbranId: user.branchName,
+          cuserId: user.userNumber,
+          cuserName: user.userName,
+          cuserInit: user.shortName,
+          nuserDrC: user.debitLimit,
+          ccashier: user.cashier === "Yes" ? "Y" : "N",
+          cteller: user.teller === "Yes" ? "Y" : "N",
+          cpassword: user.password,
+          mobno: user.mobile,
+          frDate: user.fromDate,
+          toDate: user.toDate,
+          frTime: user.fromTime,
+          toTime: user.toTime,
+          etime: user.allowExtraTime ? "Y" : "N",
+          photo: user.photo,
+        }),
+      });
+
+      if (response.ok) {
+        alert("User updated successfully");
+        setSelectedUserId(null);
+        handleNew(); // reset form after update
+      } else {
+        const errorMsg = await response.text();
+        alert(`Update failed: ${errorMsg}`);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Network error during update");
+    }
+  };
+
+  // ================= SEARCH USER SCREEN =================
+  if (showSearch) {
+    return (
+      <UserSearch
+        onBack={() => setShowSearch(false)}
+        onUserSelect={(u) => {
+          console.log("select user data : ", u);
+          setUser({
+            ...initialUser,
+            bankName: u.cbankId || "",
+            branchName: u.cbranId || "",
+            userNumber: u.cuserId || "",
+            shortName: u.cuserInit || "",
+            // designation: u.cuserStat || "",
+            designation: u.cuserStat ? u.cuserStat.toUpperCase() : "",
+            userName: u.cuserName || "",
+            mobile: u.mobno || "",
+            debitLimit: u.nuserDrC || "",
+            cashier: u.ccashier === "Y" ? "Yes" : "No",
+            teller: u.cteller === "Y" ? "Yes" : "No",
+            password: u.cpassword,
+            fromDate: u.frDate || "",
+            toDate: u.toDate || "",
+            fromTime: u.frTime || "",
+            toTime: u.toTime || "",
+            allowExtraTime: u.etime === "Y",
+            // photo: u.photo ? `data:image/jpeg;base64,${u.photo}` : null,
+            photo: u.photo || null,
+          });
+          setSelectedUserId(u.cuserId); // track selected user for update
+          setStep("form");
+          setShowSearch(false);
+          setTouched({});
+        }}
+      />
+    );
+  }
+
+  // ================= MAIN FORM =================
+
   return (
     <div className="user-master-wrapper">
-      <h2>ADD NEW USER</h2>
+      <h2>
+        {selectedUserId
+          ? `${t("editUser")} : ${selectedUserId}`
+          : t("addNewUser")}
+      </h2>
 
-      <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          selectedUserId ? handleUpdate() : handleSubmit();
+        }}
+      >
         {step === "admin" && (
           <div className="form-row">
             <label>
-              Administrative Password:
+              {t("adminPassword")}:
               <input
                 type="password"
                 value={adminPassword}
-                onChange={e => setAdminPassword(e.target.value)}
+                onChange={(e) => setAdminPassword(e.target.value)}
               />
             </label>
-            <button type="button" onClick={checkAdminPassword}>Confirm</button>
+            <button type="button" onClick={checkAdminPassword}>
+              {t("confirm")}
+            </button>
           </div>
         )}
 
         {step === "form" && (
           <>
+            {/* Photo Upload Section */}
             <div className="form-row">
               <div className="photo-upload-section">
-                <div className="photo-box" onClick={() => document.getElementById("photoInput").click()}>
+                <div
+                  className="photo-box"
+                  onClick={() => document.getElementById("photoInput").click()}
+                >
                   {user.photo ? (
                     <img
-                      src={user.photo}
+                      src={`data:image/jpeg;base64,${user.photo}`}
                       alt="Passport"
                       className="photo-preview"
                       onClick={(e) => {
                         e.stopPropagation();
-                        const confirmDownload = window.confirm("Do you want to download this photo?");
-                        if (confirmDownload) {
+                        if (window.confirm(t("downloadPhotoConfirm"))) {
                           const link = document.createElement("a");
                           link.href = user.photo;
                           link.download = "passport_photo.jpg";
@@ -94,9 +293,10 @@ const UserRegister = () => {
                       }}
                     />
                   ) : (
-                    <span className="photo-placeholder">Click to select photo</span>
+                    <span className="photo-placeholder">{t("photo")}</span>
                   )}
                 </div>
+
                 <input
                   type="file"
                   id="photoInput"
@@ -106,130 +306,285 @@ const UserRegister = () => {
                     const file = e.target.files[0];
                     if (file) {
                       const reader = new FileReader();
-                      reader.onload = () => update("photo", reader.result);
+                      reader.onload = () => {
+                        const result = reader.result;
+                        if (typeof result === "string" && result.includes(",")) {
+                          const base64Only = result.substring(result.indexOf(",") + 1);
+                          update("photo", base64Only);
+                        }
+                      };
                       reader.readAsDataURL(file);
                     }
                   }}
                 />
-                <button type="button" className="photo-button" onClick={() => document.getElementById("photoInput").click()}>
-                  Photo <span className="required">*</span>
+
+                <button
+                  type="button"
+                  className="photo-button"
+                  onClick={() => document.getElementById("photoInput").click()}
+                >
+                  {t("photo")} <span className="required">*</span>
                 </button>
               </div>
             </div>
 
+            {/* Bank and Branch Selection */}
             <div className="form-row">
               <label>
-                Bank Name:
-                <input value={user.bankName} onChange={e => update("bankName", e.target.value)} />
+                {t("bankName")}:
+                <select
+                  value={user.bankName}
+                  onChange={(e) => update("bankName", e.target.value)}
+                >
+                  <option value="">{t("selectBank")}</option>
+                  {banks.map((b) => (
+                    <option key={b.cbankCode} value={b.cbankCode}>
+                      {b.cbankName}
+                    </option>
+                  ))}
+                </select>
+                {errors.bankName && touched.bankName && (
+                  <span className="error">{t(errors.bankName)}</span>
+                )}
               </label>
+
               <label>
-                Branch Name:
-                <input value={user.branchName} onChange={e => update("branchName", e.target.value)} />
+                {t("branchName")}:
+                <select
+                  value={user.branchName}
+                  onChange={(e) => update("branchName", e.target.value)}
+                  disabled={!user.bankName}
+                >
+                  <option value="">{t("selectBranch")}</option>
+                  {branches.map((br) => (
+                    <option key={br.cbranCode} value={br.cbranCode}>
+                      {br.cbranName}
+                    </option>
+                  ))}
+                </select>
+                {errors.branchName && touched.branchName && (
+                  <span className="error">{t(errors.branchName)}</span>
+                )}
               </label>
             </div>
 
             <div className="form-row">
               <label>
-                User Number:
-                <input value={user.userNumber} onChange={e => update("userNumber", e.target.value)} />
+                {t("userNumber")}:
+                <input value={user.userNumber} disabled />
               </label>
+
               <label>
-                Short Name:
-                <input value={user.shortName} onChange={e => update("shortName", e.target.value)} />
+                {t("shortName")}:
+                <input
+                // className={isMarathi ? "shivaji-font" : ""}
+                  value={user.shortName}
+                  onKeyDown={(e) => allowTextOnly( isMarathi)}
+                  onChange={(e) => update("shortName", e.target.value.toUpperCase())}
+                />
+                {errors.shortName && touched.shortName && (
+                  <span className="error">{t(errors.shortName)}</span>
+                )}
               </label>
             </div>
 
             <div className="form-row">
               <label>
-                User Designation:
-                <select value={user.designation} onChange={e => update("designation", e.target.value)}>
-                  <option value="">Select</option>
+                {t("designation")}:
+                <select
+                  value={user.designation}
+                  onChange={(e) => update("designation", e.target.value)}
+                >
+                  <option value="">{t("select")}</option>
                   <option value="A">SuperUser</option>
                   <option value="L">Clerk</option>
                   <option value="M">Manager</option>
                   <option value="C">Cashier</option>
                   <option value="O">Officer</option>
                 </select>
+                {errors.designation && touched.designation && (
+                  <span className="error">{t(errors.designation)}</span>
+                )}
               </label>
+
               <label>
-                User Name:
-                <input value={user.userName} onChange={e => update("userName", e.target.value)} />
+                {t("userName")}:
+                <input
+                  className={isMarathi ? "shivaji-font" : ""}
+                  value={user.userName}
+                  onKeyDown={(e) => allowTextOnly( isMarathi)}
+                  onChange={(e) => update("userName", e.target.value)}
+                />
+                {errors.userName && touched.userName && (
+                  <span className="error">{t(errors.userName)}</span>
+                )}
               </label>
             </div>
 
             <div className="form-row">
               <label>
-                Mobile Number:
-                <input value={user.mobile} onChange={e => update("mobile", e.target.value)} />
+                {t("mobile")}:
+                <input
+                className={isMarathi ? "shivaji-font" : ""}
+                  value={user.mobile}
+                  onKeyDown={allowNumberOnly}
+                  onChange={(e) => update("mobile", e.target.value)}
+                />
+                {errors.mobile && touched.mobile && (
+                  <span className="error">{t(errors.mobile)}</span>
+                )}
               </label>
+
               <label>
-                Debit Amount Limit:
-                <input value={user.debitLimit} onChange={e => update("debitLimit", e.target.value)} />
+                {t("debitLimit")}:
+                <input
+                className={isMarathi ? "shivaji-font" : ""}
+                  value={user.debitLimit}
+                  onKeyDown={allowNumberOnly}
+                  onChange={(e) => update("debitLimit", e.target.value)}
+                />
+                {errors.debitLimit && touched.debitLimit && (
+                  <span className="error">{t(errors.debitLimit)}</span>
+                )}
               </label>
             </div>
 
             <div className="form-row">
               <label>
-                Cashier:
-                <select value={user.cashier} onChange={e => update("cashier", e.target.value)}>
-                  <option value="Yes">Yes</option>
-                  <option value="No">No</option>
+                {t("cashier")}:
+                <select
+                  value={user.cashier}
+                  onChange={(e) => update("cashier", e.target.value)}
+                >
+                  <option value="Yes">{t("yes")}</option>
+                  <option value="No">{t("no")}</option>
                 </select>
+                {errors.cashier && touched.cashier && (
+                  <span className="error">{t(errors.cashier)}</span>
+                )}
               </label>
+
               <label>
-                Teller:
-                <select value={user.teller} onChange={e => update("teller", e.target.value)}>
-                  <option value="Yes">Yes</option>
-                  <option value="No">No</option>
+                {t("teller")}:
+                <select
+                  value={user.teller}
+                  onChange={(e) => update("teller", e.target.value)}
+                >
+                  <option value="Yes">{t("yes")}</option>
+                  <option value="No">{t("no")}</option>
                 </select>
+                {errors.teller && touched.teller && (
+                  <span className="error">{t(errors.teller)}</span>
+                )}
               </label>
             </div>
 
             <div className="form-row">
               <label>
-                Password:
-                <input type="password" value={user.password} onChange={e => update("password", e.target.value)} />
+                {t("passwordField")}:
+                <input
+                  type="password"
+                  value={user.password}
+                  onChange={(e) => update("password", e.target.value)}
+                />
+                {errors.password && touched.password && (
+                  <span className="error">{t(errors.password)}</span>
+                )}
               </label>
+
               <label>
-                From Date:
-                <input type="date" value={user.fromDate} onChange={e => update("fromDate", e.target.value)} />
+                {t("fromDate")}:
+                <input
+                // className={isMarathi ? "shivaji-font" : ""}
+                  type="date"
+                  value={user.fromDate}
+                  onChange={(e) => update("fromDate", e.target.value)}
+                />
+                {errors.fromDate && touched.fromDate && (
+                  <span className="error">{t(errors.fromDate)}</span>
+                )}
               </label>
             </div>
 
             <div className="form-row">
               <label>
-                To Date:
-                <input type="date" value={user.toDate} onChange={e => update("toDate", e.target.value)} />
+                {t("toDate")}:
+                <input
+                  type="date"
+                  value={user.toDate}
+                  onChange={(e) => update("toDate", e.target.value)}
+                />
+                {errors.toDate && touched.toDate && (
+                  <span className="error">{t(errors.toDate)}</span>
+                )}
               </label>
+
               <label>
-                From Time:
-                <input type="time" value={user.fromTime} onChange={e => update("fromTime", e.target.value)} />
+                {t("fromTime")}:
+                <input
+                  type="time"
+                  value={user.fromTime}
+                  onChange={(e) => update("fromTime", e.target.value)}
+                />
+                {errors.fromTime && touched.fromTime && (
+                  <span className="error">{t(errors.fromTime)}</span>
+                )}
               </label>
             </div>
 
             <div className="form-row">
               <label>
-                To Time:
-                <input type="time" value={user.toTime} onChange={e => update("toTime", e.target.value)} />
+                {t("toTime")}:
+                <input
+                  type="time"
+                  value={user.toTime}
+                  onChange={(e) => update("toTime", e.target.value)}
+                />
+                {errors.toTime && touched.toTime && (
+                  <span className="error">{t(errors.toTime)}</span>
+                )}
               </label>
+
               <label>
-                Allow for Extra Time:
-                <input type="checkbox" checked={user.allowExtraTime} onChange={e => update("allowExtraTime", e.target.checked)} />
+                {t("allowExtraTime")}:
+                <input
+                  type="checkbox"
+                  checked={user.allowExtraTime}
+                  onChange={(e) => update("allowExtraTime", e.target.checked)}
+                />
               </label>
             </div>
           </>
         )}
 
         <div className="button-row">
-          <button type="button" onClick={handleNew}>New</button>
-          <button type="button">Search</button>
-          <button type="submit" disabled={step !== "form"}>Update</button>
-          <button type="button">Delete</button>
-          <button type="button" onClick={handleExit}>Exit</button>
+          <button type="button" onClick={handleNew}>
+            {t("new")}
+          </button>
+          <button type="button" onClick={() => setShowSearch(true)}>
+            {t("search")}
+          </button>
+          <button
+            type="submit"
+            className="submit-btn"
+            disabled={step !== "form" || !!selectedUserId}
+          >
+            {t("submit")}
+          </button>
+          <button
+            type="button"
+            onClick={handleUpdate}
+            disabled={!selectedUserId}
+          >
+            {t("update")}
+          </button>
+          {/* <button type="button">{t("delete")}</button> */}
+          <button type="button" onClick={handleExit}>
+            {t("close")}
+          </button>
         </div>
       </form>
     </div>
   );
 };
-
 export default UserRegister;

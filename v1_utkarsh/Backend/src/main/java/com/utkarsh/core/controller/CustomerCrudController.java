@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.utkarsh.core.config.TranslationService;
+
 import com.utkarsh.core.dto.CompanyCreateRequestDTO;
 import com.utkarsh.core.dto.CustomerCreateRequest;
 import com.utkarsh.core.dto.CustomerUpdateRequest;
@@ -24,7 +24,7 @@ public class CustomerCrudController {
 	@Autowired 
 	CustomerCrudService customercrudsevice;
 	
-	@Autowired private TranslationService translationService;
+
 
 	   // CREATE CUSTOMER
     @PostMapping("/create/individual")

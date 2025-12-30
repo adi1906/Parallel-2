@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.utkarsh.core.config.TranslationService;
+
 import com.utkarsh.core.dto.UpdateUserDTO;
 import com.utkarsh.core.dto.UserDTO;
 import com.utkarsh.core.model.User;
@@ -26,13 +26,16 @@ public class UserCrudController {
 	@Autowired
 	UserCrudService usercrudservice;
 	
-	@Autowired private TranslationService translationService;
+	
 	
 	@PostMapping("/register")
-	public String registerUser(@RequestBody User user) {
+	public ResponseEntity<String> registerUser(@RequestBody User user) {
+		
+
+		
 		boolean status = usercrudservice.registerUser(user);
-		if(status) return "user register successfully";
-		else return "user register failed";
+		if(status) return ResponseEntity.ok("user register successfully") ;
+		else return ResponseEntity.ok("user register failed");
 	}
 	
 	@GetMapping("")
@@ -47,23 +50,35 @@ public class UserCrudController {
 	}
 	
 	@GetMapping("/userid/{userid}")
-	public ResponseEntity<UserDTO> getByUserId(@PathVariable int userid){
+	public ResponseEntity<User> getByUserId(@PathVariable int userid){
 		
-		UserDTO user = usercrudservice.getByUserId(userid);
+		User user = usercrudservice.getByUserId(userid);
 		if(user == null) {
 			 return ResponseEntity.noContent().build();
 		}
 		return ResponseEntity.ok(user);
 	}
 	
+//	@GetMapping("/username/{username}")
+//	public ResponseEntity<UserDTO> getByUserName(@PathVariable String username){
+//		UserDTO user = usercrudservice.getByUserName(username);
+//		if(user == null) {
+//			 return ResponseEntity.noContent().build();
+//		}
+//		return ResponseEntity.ok(user);
+//	}
+	
 	@GetMapping("/username/{username}")
-	public ResponseEntity<UserDTO> getByUserName(@PathVariable String username){
-		UserDTO user = usercrudservice.getByUserName(username);
-		if(user == null) {
-			 return ResponseEntity.noContent().build();
-		}
-		return ResponseEntity.ok(user);
+	public ResponseEntity<List<User>> getByUserName(@PathVariable String username) {
+	    List<User> users = usercrudservice.getByUserName(username);
+
+	    if (users.isEmpty()) {
+	        return ResponseEntity.noContent().build();
+	    }
+
+	    return ResponseEntity.ok(users);
 	}
+
 	
 	@PatchMapping("/update")
 	public String updateUser(@RequestBody UpdateUserDTO dto) {
@@ -80,6 +95,4 @@ public class UserCrudController {
 		if(status) return "User deleted successfully";
 		else return "user deletion failed";
 	}
-	
-	
 }

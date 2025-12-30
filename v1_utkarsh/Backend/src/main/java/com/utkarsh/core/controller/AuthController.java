@@ -75,6 +75,14 @@ public class AuthController {
         return ResponseEntity.ok(dto);
     }
 
+    
+    @GetMapping("/lang")
+    public ResponseEntity<String> getLanguage()
+    {
+    	String lang = authservice.getLanguage();
+    	return ResponseEntity.ok(lang);
+    }
+    
     @PostMapping("/logout")
     public ResponseEntity<?> logoutUser(HttpServletResponse response,
                                         HttpServletRequest request) {

@@ -7,6 +7,7 @@ export const validateField = (value, rules = []) => {
   return "";
 };
 
+
 // ✅ Common reusable rules
 export const required = (msg = "This field is required") => (value) =>
   !value ? msg : "";
@@ -31,6 +32,12 @@ export const dateNotFuture = (msg = "Date cannot be in the future") => (value) =
   return new Date(value) > new Date() ? msg : "";
 };
 
+export const dateAfter = (fromField, msg) => (value, data) => {
+  if (!value || !data[fromField]) return "";
+  return new Date(value) < new Date(data[fromField]) ? msg : "";
+};
+
+
 export const ageValidator = (minAge, msg) => (dob) => {
   if (!dob) return "";
   const birth = new Date(dob);
@@ -43,7 +50,29 @@ export const ageValidator = (minAge, msg) => (dob) => {
   return age < minAge ? msg : "";
 };
 
-// ✅ Validate an entire object (supports nested objects)
+export const allowTextOnly = (e, isMarathi = false) => {
+  const allowedKeys = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab", "Enter"];
+  if (allowedKeys.includes(e.key)) return;
+if (isMarathi) {
+  if (/^[0-9]$/.test(e.key)) {
+    e.preventDefault();
+  }else {
+  if (!/^[a-zA-Z\s]$/.test(e.key)) e.preventDefault();
+}
+  }
+};
+
+export const allowNumberOnly = (e) => {
+  const allowedKeys = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab"];
+  if (allowedKeys.includes(e.key)) return;
+
+  if (!/^\d$/.test(e.key)) {
+    e.preventDefault();
+  }
+};
+
+
+//  Validate an entire object (supports nested objects)
 export const validateObject = (data, schema) => {
   const errors = {};
 
