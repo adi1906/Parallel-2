@@ -7,6 +7,14 @@ public class LoginResponseDto {
 	    private String bankId;
 	    private String branchId;
 	    private byte[] photo;
+	    private String cuserStat;
+	    
+		public String getCuserStat() {
+			return cuserStat;
+		}
+		public void setCuserStat(String cuserStat) {
+			this.cuserStat = cuserStat;
+		}
 		public Integer getUserId() {
 			return userId;
 		}

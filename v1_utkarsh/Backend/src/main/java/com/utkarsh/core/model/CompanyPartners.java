@@ -14,7 +14,7 @@ public class CompanyPartners {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "partner_id")
-    private Integer partnerId;
+    private String partnerId;
 
     @Column(name = "customer_id", length = 12, nullable = false)
     private String customerId;
@@ -28,28 +28,28 @@ public class CompanyPartners {
     @Column(name = "mobile_no", length = 15)
     private String mobileNo;
 
-    @Column(name = "has_individual_account")
-    private Boolean hasIndividualAccount;
+//    @Column(name = "has_individual_account")
+//    private Boolean hasIndividualAccount;
 
     public CompanyPartners() {
         super();
     }
 
-    public CompanyPartners(Integer partnerId, String customerId, String partnerName,
+    public CompanyPartners(String partnerId, String customerId, String partnerName,
                            String panNo, String mobileNo, Boolean hasIndividualAccount) {
         this.partnerId = partnerId;
         this.customerId = customerId;
         this.partnerName = partnerName;
         this.panNo = panNo;
         this.mobileNo = mobileNo;
-        this.hasIndividualAccount = hasIndividualAccount;
+//        this.hasIndividualAccount = hasIndividualAccount;
     }
 
-    public Integer getPartnerId() {
+    public String getPartnerId() {
         return partnerId;
     }
 
-    public void setPartnerId(Integer partnerId) {
+    public void setPartnerId(String partnerId) {
         this.partnerId = partnerId;
     }
 
@@ -85,11 +85,11 @@ public class CompanyPartners {
         this.mobileNo = mobileNo;
     }
 
-    public Boolean getHasIndividualAccount() {
-        return hasIndividualAccount;
-    }
-
-    public void setHasIndividualAccount(Boolean hasIndividualAccount) {
-        this.hasIndividualAccount = hasIndividualAccount;
-    }
+//    public Boolean getHasIndividualAccount() {
+//        return hasIndividualAccount;
+//    }
+//
+//    public void setHasIndividualAccount(Boolean hasIndividualAccount) {
+//        this.hasIndividualAccount = hasIndividualAccount;
+//    }
 }

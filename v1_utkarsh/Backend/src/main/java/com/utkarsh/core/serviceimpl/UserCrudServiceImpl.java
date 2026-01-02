@@ -2,7 +2,6 @@ package com.utkarsh.core.serviceimpl;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,48 +25,11 @@ public class UserCrudServiceImpl implements UserCrudService{
 	PasswordEncoder passwordEncoder;
 
 	@Override
-	public List<UserDTO> getAllUsers() {
-		return usercruddao.findAll()
-	            .stream()
-	            .map(UserDTOMapper::mapToUserDTO)
-	            .toList();
+	public List<User> getAllUsers() {
+		return usercruddao.findAll();
+	           
 	}
 	
-	//=================Failing To Generate User Id Correctly  =====================
-
-	//	@Override
-//	public boolean registerUser(User user) {
-//		    String branchId = user.getCbranId();  
-//		    User sameUser = usercruddao.findSameUser(user.getCuserName(),user.getMobno());
-//		    User lastUser = usercruddao.findLastUserInBranch(branchId);
-//		    if(sameUser!=null) return false;
-//		    int nextEmpNumber = 1;
-//
-//		    System.out.println("UserCrudController ---> bran id :"+branchId+"lastUser :"+lastUser.getCuserId());
-//		    
-//		    // DEFAULT USER STATUS
-//		    if (user.getCuserStat() == null || user.getCuserStat().isBlank()) {
-//		        user.setCuserStat("A"); // Active
-//		    }
-//		    
-//		    if (lastUser != null) {
-//		        String lastIdStr = String.valueOf(lastUser.getCuserId()); 
-//		        int lastEmpNum = Integer.parseInt(lastIdStr.substring(branchId.length()));
-//
-//		        nextEmpNumber = lastEmpNum + 1;
-//		    }
-//
-//		    String newIdStr = branchId + String.format("%02d", nextEmpNumber);
-//
-//		    int newUserId = Integer.parseInt(newIdStr);
-//
-//		    user.setCuserId(newUserId);
-//
-//		    String hashed = passwordEncoder.encode(user.getCpassword());
-//		    user.setCpassword(hashed);
-//		    return usercruddao.save(user) != null;
-//	}
-
 	@Override
 	public boolean registerUser(User user) {
 	    String branchId = user.getCbranId();  
@@ -156,6 +118,9 @@ public class UserCrudServiceImpl implements UserCrudService{
 	    if (user == null) {
 	        return null;   
 	    }
+	    if(dto.getCpassword()!=null) {
+	    String hashed = passwordEncoder.encode(dto.getCpassword());
+	    user.setCpassword(hashed);}
 	    UserUpdateMapper.applyUpdates(user, dto);
 
 	    User savedUser = usercruddao.save(user);

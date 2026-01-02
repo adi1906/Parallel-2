@@ -1,6 +1,6 @@
 //============== Adding the update functionality ==================================
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "../../ComponentCss/UserRegister.css";
 import UserSearch from "./UserSearch";
 import { useValidation } from "../../hooks/useValidation";
@@ -42,6 +42,7 @@ const UserRegister = () => {
   const { i18n, t } = useTranslation();
   const isMarathi = i18n.language === "mr";
   const { errors, validate, isValid } = useValidation(userRegisterSchema(t));
+  const adminInputRef = useRef(null);
 
   // Fetch banks on mount
   useEffect(() => {
@@ -81,6 +82,14 @@ const UserRegister = () => {
     }
   };
 
+ 
+  // Focus the admin password input whenever step becomes "admin"
+  useEffect(() => {
+    if (step === "admin" && adminInputRef.current) {
+      adminInputRef.current.focus();
+    }
+  }, [step]);
+
   // Reset form for new user
   const handleNew = () => {
     setUser(initialUser);
@@ -88,6 +97,7 @@ const UserRegister = () => {
     setSelectedUserId(null);
     setStep("admin");
     setAdminPassword("");
+    setStep("admin"); // enable admin step
   };
 
   // Close form
@@ -204,7 +214,7 @@ const UserRegister = () => {
       <UserSearch
         onBack={() => setShowSearch(false)}
         onUserSelect={(u) => {
-          console.log("select user data : ", u);
+          // console.log("select user data : ", u);
           setUser({
             ...initialUser,
             bankName: u.cbankId || "",
@@ -258,6 +268,7 @@ const UserRegister = () => {
               {t("adminPassword")}:
               <input
                 type="password"
+                ref={adminInputRef}
                 value={adminPassword}
                 onChange={(e) => setAdminPassword(e.target.value)}
               />
@@ -335,6 +346,7 @@ const UserRegister = () => {
                 <select
                   value={user.bankName}
                   onChange={(e) => update("bankName", e.target.value)}
+                  className={isMarathi ? "shivaji-font" : ""}
                 >
                   <option value="">{t("selectBank")}</option>
                   {banks.map((b) => (
@@ -354,6 +366,7 @@ const UserRegister = () => {
                   value={user.branchName}
                   onChange={(e) => update("branchName", e.target.value)}
                   disabled={!user.bankName}
+                  className={isMarathi ? "shivaji-font" : ""}
                 >
                   <option value="">{t("selectBranch")}</option>
                   {branches.map((br) => (
@@ -377,14 +390,21 @@ const UserRegister = () => {
               <label>
                 {t("shortName")}:
                 <input
-                // className={isMarathi ? "shivaji-font" : ""}
+                  // className={isMarathi ? "shivaji-font" : ""}
                   value={user.shortName}
-                  onKeyDown={(e) => allowTextOnly( isMarathi)}
-                  onChange={(e) => update("shortName", e.target.value.toUpperCase())}
+                  onKeyDown={(e) => allowTextOnly(isMarathi)}
+                  onChange={(e) => {
+                    // Only allow up to 2 characters
+                    if (e.target.value.length <= 2) {
+                      update("shortName", e.target.value.toUpperCase());
+                    }
+                  }}
                 />
-                {errors.shortName && touched.shortName && (
-                  <span className="error">{t(errors.shortName)}</span>
-                )}
+                {
+                  errors.shortName && touched.shortName && (
+                    <span className="error">{t(errors.shortName)}</span>
+                  )
+                }
               </label>
             </div>
 
@@ -412,7 +432,7 @@ const UserRegister = () => {
                 <input
                   className={isMarathi ? "shivaji-font" : ""}
                   value={user.userName}
-                  onKeyDown={(e) => allowTextOnly( isMarathi)}
+                  onKeyDown={(e) => allowTextOnly(isMarathi)}
                   onChange={(e) => update("userName", e.target.value)}
                 />
                 {errors.userName && touched.userName && (
@@ -425,10 +445,10 @@ const UserRegister = () => {
               <label>
                 {t("mobile")}:
                 <input
-                className={isMarathi ? "shivaji-font" : ""}
+                  className={isMarathi ? "shivaji-font" : ""}
                   value={user.mobile}
                   onKeyDown={allowNumberOnly}
-                  onChange={(e) => update("mobile", e.target.value)}
+                  onChange={(e) => { if (e.target.value.length < 11) { update("mobile", e.target.value) } }}
                 />
                 {errors.mobile && touched.mobile && (
                   <span className="error">{t(errors.mobile)}</span>
@@ -438,10 +458,11 @@ const UserRegister = () => {
               <label>
                 {t("debitLimit")}:
                 <input
-                className={isMarathi ? "shivaji-font" : ""}
+                  className={isMarathi ? "shivaji-font" : ""}
                   value={user.debitLimit}
                   onKeyDown={allowNumberOnly}
-                  onChange={(e) => update("debitLimit", e.target.value)}
+                  onChange={(e) => { if (e.target.value.length < 9) { update("debitLimit", e.target.value) } }}
+                  placeholder="0.00"
                 />
                 {errors.debitLimit && touched.debitLimit && (
                   <span className="error">{t(errors.debitLimit)}</span>
@@ -495,7 +516,7 @@ const UserRegister = () => {
               <label>
                 {t("fromDate")}:
                 <input
-                // className={isMarathi ? "shivaji-font" : ""}
+                  // className={isMarathi ? "shivaji-font" : ""}
                   type="date"
                   value={user.fromDate}
                   onChange={(e) => update("fromDate", e.target.value)}
@@ -557,7 +578,7 @@ const UserRegister = () => {
           </>
         )}
 
-        <div className="button-row">
+        <div className="bottom-actions">
           <button type="button" onClick={handleNew}>
             {t("new")}
           </button>

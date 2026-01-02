@@ -2,6 +2,7 @@ package com.utkarsh.core.serviceimpl;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.jspecify.annotations.Nullable;
@@ -85,12 +86,17 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
         // 2. Save Address
         CustomerAddress address = addressMapper.toEntity(request.getAddress());
+        address.setCustomerId(nextCustomerId);
         customerAddressDao.save(address);
 
         // 3. Save KYC List
         if (request.getKyc() != null) {
             List<CustomerKyc> kycList = request.getKyc().stream()
-                    .map(kycMapper::toEntity)
+                    .map(dto -> {
+                        CustomerKyc entity = kycMapper.toEntity(dto);
+                        entity.setCustomerId(nextCustomerId);   
+                        return entity;
+                    })
                     .collect(Collectors.toList());
             customerKycDao.saveAll(kycList);
         }
@@ -98,7 +104,11 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
         // 4. Save Assets List
         if (request.getAssets() != null) {
             List<CustomerAssets> assetsList = request.getAssets().stream()
-                    .map(assetsMapper::toEntity)
+                    .map(dto->{
+                    	CustomerAssets entity = assetsMapper.toEntity(dto);
+                    	entity.setCustomerId(nextCustomerId);
+                    	return entity;
+                    })
                     .collect(Collectors.toList());
             customerAssetsDao.saveAll(assetsList);
         }
@@ -107,7 +117,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
         // 8. Create Audit Log
         CustomerAuditLog log = new CustomerAuditLog();
-        log.setCustomerId(master.getCustomerId());
+        log.setCustomerId(nextCustomerId);
         log.setActionType("CREATE");
         log.setOfficerId(1); // or dynamic
         log.setUserId(1);    // or dynamic
@@ -229,21 +239,33 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 		  // 5. Save Company Customer Details
         if (request.getCompanyDetails() != null) {
             CompanyCustomerDetails details = companyDetailsMapper.toEntity(request.getCompanyDetails());
+            details.setCustomerId(nextCustomerId);
             companyCustomerDetailsDao.save(details);
         }
 
         // 6. Save Company Contact KYC
         if (request.getCompanyContact() != null) {
-            CompanyContactKyc contact = companyContactMapper.toEntity(request.getCompanyContact());
-            companyContactKycDao.save(contact);
+            request.getCompanyContact().forEach(dto -> {
+                companyContactKycDao.insertCompanyContactKyc(
+                    nextCustomerId,
+                    dto.getKycDocName(),
+                    dto.getKycDocNumber(),
+                    dto.getKycDocImage()
+                );
+            });
         }
 
         // 7. Save Company Partners
         if (request.getPartners() != null) {
-            List<CompanyPartners> partners = request.getPartners().stream()
-                    .map(partnersMapper::toEntity)
-                    .collect(Collectors.toList());
-            companyPartnersDao.saveAll(partners);
+           request.getPartners().forEach(dto->{
+        	   companyPartnersDao.insertPartners(
+        			   dto.getPartnerId(),        
+        	            nextCustomerId,          
+        	            dto.getPartnerName(),
+        	            dto.getPanNo(),
+        	            dto.getMobileNo()
+        			   );
+           });
         }
         
         // 8. Create Audit Log
@@ -255,7 +277,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
         log.setCreatedAt(LocalDateTime.now());
         log.setUpdatedAt(LocalDateTime.now());
         customerAuditLogDao.save(log);
-		return null;
+		return Map.of("success", true, "customerId", nextCustomerId);
 	}
 
 }

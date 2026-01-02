@@ -11,7 +11,6 @@ import com.utkarsh.core.dao.AuthDao;
 import com.utkarsh.core.dao.SysCtrlDao;
 import com.utkarsh.core.dao.UserLoginDetailsDao;
 import com.utkarsh.core.dto.LoginRequestDto;
-import com.utkarsh.core.model.SysCtrl;
 import com.utkarsh.core.model.User;
 import com.utkarsh.core.model.UserLoginDetails;
 import com.utkarsh.core.service.AuthService;

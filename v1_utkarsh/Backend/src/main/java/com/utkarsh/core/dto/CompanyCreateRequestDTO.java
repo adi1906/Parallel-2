@@ -5,9 +5,9 @@ import java.util.List;
 public class CompanyCreateRequestDTO {
 
 	  private CompanyCustomerDetailsDto companyDetails;
-	    private CompanyContactKycDto companyContact;
+	    private List<CompanyContactKycDto> companyContact;
 	    private List<CompanyPartnersDto> partners;
-		public CompanyCreateRequestDTO(CompanyCustomerDetailsDto companyDetails, CompanyContactKycDto companyContact,
+		public CompanyCreateRequestDTO(CompanyCustomerDetailsDto companyDetails, List<CompanyContactKycDto> companyContact,
 				List<CompanyPartnersDto> partners) {
 			super();
 			this.companyDetails = companyDetails;
@@ -23,10 +23,10 @@ public class CompanyCreateRequestDTO {
 		public void setCompanyDetails(CompanyCustomerDetailsDto companyDetails) {
 			this.companyDetails = companyDetails;
 		}
-		public CompanyContactKycDto getCompanyContact() {
+		public List<CompanyContactKycDto> getCompanyContact() {
 			return companyContact;
 		}
-		public void setCompanyContact(CompanyContactKycDto companyContact) {
+		public void setCompanyContact(List<CompanyContactKycDto> companyContact) {
 			this.companyContact = companyContact;
 		}
 		public List<CompanyPartnersDto> getPartners() {

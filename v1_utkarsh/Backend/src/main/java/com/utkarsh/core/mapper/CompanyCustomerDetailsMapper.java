@@ -30,7 +30,11 @@ public class CompanyCustomerDetailsMapper {
 	        entity.setPhoneNo2(dto.getPhoneNo2());
 	        entity.setEmail(dto.getEmail());
 	        entity.setWebsite(dto.getWebsite());
-
+            entity.setFaxNo(dto.getFaxNo());
+            entity.setPanCardNo(dto.getPanCardNo());
+            entity.setExciseNo(dto.getExciseNo());
+            entity.setTanNo(dto.getTanNo());
+            entity.setSalesNo(dto.getSalesNo());
 	        return entity;
 	    }
 
@@ -56,6 +60,11 @@ public class CompanyCustomerDetailsMapper {
 	        dto.setPhoneNo2(entity.getPhoneNo2());
 	        dto.setEmail(entity.getEmail());
 	        dto.setWebsite(entity.getWebsite());
+	        dto.setFaxNo(entity.getFaxNo());
+	        dto.setPanCardNo(entity.getPanCardNo());
+	        dto.setExciseNo(entity.getExciseNo());
+	        dto.setTanNo(entity.getTanNo());
+	        dto.setSalesNo(entity.getSalesNo());
 
 	        return dto;
 	    }

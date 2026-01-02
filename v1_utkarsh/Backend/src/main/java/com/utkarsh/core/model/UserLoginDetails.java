@@ -18,13 +18,13 @@ public class UserLoginDetails {
     @Column(name = "pasword", length = 45, nullable = false)
     private String password;
 
-    @Column(name = "login_date_d", nullable = false)
+    @Column(name = "login_date_d", nullable = true)//, nullable = false
     private LocalDate loginDate;
 
     @Column(name = "login_time", length = 45, nullable = false)
     private String loginTime;
 
-    @Column(name = "logout_date_d", nullable = false)
+    @Column(name = "logout_date_d", nullable = true) //, nullable = false
     private LocalDate logoutDate;
 
     @Column(name = "logout_time", length = 45, nullable = false)

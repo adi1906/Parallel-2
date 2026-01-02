@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { kycSchema } from "../../validation/schemas";
 import { validateObject } from "../../validation/validator";
 import "../../ComponentCss/onboarding.css";
+import { useTranslation } from "react-i18next";
 
 const KYCSection = ({ data, onChange }) => {
   const [entry, setEntry] = useState({
@@ -11,7 +12,7 @@ const KYCSection = ({ data, onChange }) => {
   });
 
   const [errors, setErrors] = useState({});
-
+  const { t } = useTranslation();
   const updateEntry = (field, value) => {
     const updated = { ...entry, [field]: value };
     setEntry(updated);
@@ -30,12 +31,29 @@ const KYCSection = ({ data, onChange }) => {
     setEntry({ name: "", number: "", image: null });
   };
 
+  const handleImage = async (file) => {
+    if (!file) return;
+    const base64 = await toBase64(file); // Converts file to Base64
+    updateEntry("image", base64);   // Save actual Base64, not filename
+  };
+  const toBase64 = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        const result = reader.result.split(",")[1]; // remove "data:image/...;base64,"
+        resolve(result);
+      };
+      reader.onerror = reject;
+    });
+
+
   return (
     <div className="section">
-      <h3>KYC Documents</h3>
+      <h3>{t("kycDocuments")}</h3>
 
       <label>
-        Document Name:
+        {t("documentName")} :
         <input
           value={entry.name}
           onChange={(e) => updateEntry("name", e.target.value)}
@@ -44,7 +62,7 @@ const KYCSection = ({ data, onChange }) => {
       </label>
 
       <label>
-        Document Number:
+        {t("documentNumber")} :
         <input
           value={entry.number}
           onChange={(e) => updateEntry("number", e.target.value)}
@@ -52,24 +70,34 @@ const KYCSection = ({ data, onChange }) => {
         {errors.number && <span className="error-text">{errors.number}</span>}
       </label>
 
-      <label>
-        Upload Image:
+      {/* <label>
+       {t("uploadImage")} :
         <input
           type="file"
           accept="image/*"
           onChange={(e) => updateEntry("image", e.target.files[0])}
         />
+      </label> */}
+
+      <label>
+        {t("uploadImage")} :
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => handleImage(e.target.files[0])}
+        />
+
       </label>
 
       <button type="button" onClick={addKyc}>
-        Save
+        {t("save")}
       </button>
 
       <table className="kyc-table">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Number</th>
+            <th>{t("name")}</th>
+            <th>{t("number")}</th>
           </tr>
         </thead>
         <tbody>

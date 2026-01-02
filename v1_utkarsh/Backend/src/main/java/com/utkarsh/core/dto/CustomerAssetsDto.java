@@ -6,7 +6,7 @@ import java.time.LocalDate;
 public class CustomerAssetsDto {
 
 	 private Integer assetId;
-	    private String customerId;
+//	    private String customerId;
 	    private String assetName;
 	    private BigDecimal assetValue;
 	    private byte[] assetPhoto;
@@ -26,7 +26,7 @@ public class CustomerAssetsDto {
 				LocalDate eAgreementEndDate) {
 			super();
 			this.assetId = assetId;
-			this.customerId = customerId;
+//			this.customerId = customerId;
 			this.assetName = assetName;
 			this.assetValue = assetValue;
 			this.assetPhoto = assetPhoto;
@@ -47,13 +47,13 @@ public class CustomerAssetsDto {
 			this.assetId = assetId;
 		}
 
-		public String getCustomerId() {
-			return customerId;
-		}
-
-		public void setCustomerId(String customerId) {
-			this.customerId = customerId;
-		}
+//		public String getCustomerId() {
+//			return customerId;
+//		}
+//
+//		public void setCustomerId(String customerId) {
+//			this.customerId = customerId;
+//		}
 
 		public String getAssetName() {
 			return assetName;

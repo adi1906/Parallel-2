@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { partnerSchema } from "../../validation/schemas";
 import { validateObject } from "../../validation/validator";
+import { useTranslation } from "react-i18next";
 
 const PartnerSection = ({ data = [], onChange }) => {
   const [partner, setPartner] = useState({
@@ -9,6 +10,7 @@ const PartnerSection = ({ data = [], onChange }) => {
     pan: "",
     mobile: ""
   });
+  const { t } = useTranslation();
 
   const [errors, setErrors] = useState({});
 
@@ -32,10 +34,10 @@ const PartnerSection = ({ data = [], onChange }) => {
 
   return (
     <div className="section">
-      <h3>Partners</h3>
+      <h3>{t("partnersSection")}</h3>
 
       <label>
-        Customer ID:
+        {t("customerId")} :
         <input
           value={partner.customerId}
           onChange={(e) => updatePartner("customerId", e.target.value)}
@@ -44,7 +46,7 @@ const PartnerSection = ({ data = [], onChange }) => {
       </label>
 
       <label>
-        Name:
+        {t("name")} :
         <input
           value={partner.name}
           onChange={(e) => updatePartner("name", e.target.value)}
@@ -53,7 +55,7 @@ const PartnerSection = ({ data = [], onChange }) => {
       </label>
 
       <label>
-        PAN:
+        {t("pan")} :
         <input
           value={partner.pan}
           onChange={(e) => updatePartner("pan", e.target.value)}
@@ -61,7 +63,7 @@ const PartnerSection = ({ data = [], onChange }) => {
       </label>
 
       <label>
-        Mobile:
+        {t("mobile")} :
         <input
           value={partner.mobile}
           onChange={(e) => updatePartner("mobile", e.target.value)}
@@ -70,16 +72,16 @@ const PartnerSection = ({ data = [], onChange }) => {
       </label>
 
       <button type="button" onClick={addPartner}>
-        Add Partner
+        {t("addPartner")}
       </button>
 
       <table>
         <thead>
           <tr>
-            <th>Customer ID</th>
-            <th>Name</th>
-            <th>PAN</th>
-            <th>Mobile</th>
+            <th>{t("customerId")}</th>
+            <th>{t("name")}</th>
+            <th>{t("pan")}</th>
+            <th>{t("mobile")}</th>
           </tr>
         </thead>
         <tbody>

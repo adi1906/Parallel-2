@@ -121,7 +121,9 @@ public class JwtFilter extends OncePerRequestFilter {
         return request.getMethod().equalsIgnoreCase("OPTIONS")
                 || path.startsWith("/auth/v1/") // login/logout public
                 || (path.equals("/users/v1/register") && request.getMethod().equals("POST"))
-                || (path.equals("/users/v1/update") && request.getMethod().equals("PATCH"));
+                || (path.equals("/users/v1/update") && request.getMethod().equals("PATCH"))
+                || (path.equals("/customers/v1/create/company")&& request.getMethod().equals("POST"))
+                || (path.equals("/customers/v1/create/individual")&& request.getMethod().equals("POST"));
     }
 
     @Override

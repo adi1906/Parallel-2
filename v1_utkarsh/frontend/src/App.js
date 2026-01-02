@@ -27,6 +27,7 @@ const App = () => {
         if (res.ok) {
           const data = await res.json();
           dispatch(loginSuccess(data));
+          // console.log("app me :",data);
         } else {
           dispatch(authChecked());
         }
@@ -70,7 +71,7 @@ const App = () => {
       {/* PROTECTED ROUTES */}
       <Route element={<ProtectedRoute><Navbar /></ProtectedRoute>}>
         <Route path="/navbar" element={<div />} />
-        {/* <Route path="/customer-master" element={<CustomerOnboardingForm />} /> */}
+        <Route path="/customer-master" element={<CustomerOnboardingForm />} />
         <Route path="/add-user" element={<UserRegister />} />
       </Route>
 

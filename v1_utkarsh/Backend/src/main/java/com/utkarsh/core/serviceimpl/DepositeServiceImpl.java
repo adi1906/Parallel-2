@@ -9,6 +9,6 @@ import com.utkarsh.core.service.DepositeService;
 @Service
 public class DepositeServiceImpl implements DepositeService{
 
-//	@Autowired
-//	DepositeDao depositedao;
+	@Autowired
+	DepositeDao depositedao;
 }

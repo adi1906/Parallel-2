@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { companySchema } from "../../validation/schemas";
 import { validateObject } from "../../validation/validator";
+import { useTranslation } from "react-i18next";
 
 const CompanyDetailsSection = ({ data, onChange }) => {
   const [errors, setErrors] = useState({});
-
+  const { t } = useTranslation();
   const safe = {
     name: data.name || "",
     constitution: data.constitution || "",
@@ -20,10 +21,10 @@ const CompanyDetailsSection = ({ data, onChange }) => {
 
   return (
     <div className="section">
-      <h3>Company / Firm Details</h3>
+      <h3>{t("companyFirmDetails")}</h3>
 
       <label>
-        Company/Firm Name:
+        {t("companyFirmName")} :
         <input
           value={safe.name}
           onChange={(e) => update("name", e.target.value)}
@@ -31,20 +32,20 @@ const CompanyDetailsSection = ({ data, onChange }) => {
       </label>
 
       <label>
-        Constitution:
+       {t("constitution")} :
         <select
           value={safe.constitution}
           onChange={(e) => update("constitution", e.target.value)}
         >
-          <option value="">Select</option>
-          <option>Sole Proprietorship</option>
-          <option>Partnership</option>
-          <option>Pvt Ltd</option>
+          <option value="">{t("select")}</option>
+          <option>{t("soleProprietorship")}</option>
+          <option>{t("partnership")}</option>
+          <option>{t("pvtLtd")}</option>
         </select>
       </label>
 
       <label>
-        Nature of Business:
+        {t("natureOfBusiness")} :
         <input
           value={safe.nature}
           onChange={(e) => update("nature", e.target.value)}
@@ -52,7 +53,7 @@ const CompanyDetailsSection = ({ data, onChange }) => {
       </label>
 
       <label>
-        Date of Establishment:
+        {t("dateOfEstablishment")} :
         <input
           type="date"
           value={safe.estDate}

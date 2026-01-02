@@ -63,16 +63,31 @@ public class CompanyCustomerDetails {
     @Column(name = "website", length = 100)
     private String website;
 
+    @Column(name = "fax_no", length = 20)
+    private String faxNo;
+
+    @Column(name = "pan_card_no", length = 20)
+    private String panCardNo;
+
+    @Column(name = "excise_no", length = 30)
+    private String exciseNo;
+
+    @Column(name = "tan_no", length = 20)
+    private String tanNo;
+
+    @Column(name = "sales_no", length = 30)
+    private String salesNo;
+    
     public CompanyCustomerDetails() {
         super();
     }
 
-   
-
-    public CompanyCustomerDetails(String customerId, String companyName, String constitutionType,
+       
+	public CompanyCustomerDetails(String customerId, String companyName, String constitutionType,
 			String natureOfBusiness, LocalDate dateOfEstablishment, String country, String state, String district,
 			String taluka, String cityOrVillage, String address, String wardNo, String pincode, String phoneNo1,
-			String phoneNo2, String email, String website) {
+			String phoneNo2, String email, String website, String faxNo, String panCardNo, String exciseNo,
+			String tanNo, String salesNo) {
 		super();
 		this.customerId = customerId;
 		this.companyName = companyName;
@@ -91,21 +106,61 @@ public class CompanyCustomerDetails {
 		this.phoneNo2 = phoneNo2;
 		this.email = email;
 		this.website = website;
+		this.faxNo = faxNo;
+		this.panCardNo = panCardNo;
+		this.exciseNo = exciseNo;
+		this.tanNo = tanNo;
+		this.salesNo = salesNo;
 	}
 
 
-    
+	public String getFaxNo() {
+		return faxNo;
+	}
+
+	public void setFaxNo(String faxNo) {
+		this.faxNo = faxNo;
+	}
+
+	public String getPanCardNo() {
+		return panCardNo;
+	}
+
+	public void setPanCardNo(String panCardNo) {
+		this.panCardNo = panCardNo;
+	}
+
+	public String getExciseNo() {
+		return exciseNo;
+	}
+
+	public void setExciseNo(String exciseNo) {
+		this.exciseNo = exciseNo;
+	}
+
+	public String getTanNo() {
+		return tanNo;
+	}
+
+	public void setTanNo(String tanNo) {
+		this.tanNo = tanNo;
+	}
+
+	public String getSalesNo() {
+		return salesNo;
+	}
+
+	public void setSalesNo(String salesNo) {
+		this.salesNo = salesNo;
+	}
+
 	public String getCompanyName() {
 		return companyName;
 	}
 
-
-
 	public void setCompanyName(String companyName) {
 		this.companyName = companyName;
 	}
-
-
 
 	public String getCustomerId() {
         return customerId;

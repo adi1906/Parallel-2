@@ -2,8 +2,8 @@ package com.utkarsh.core.dto;
 
 public class CustomerKycDTO {
 
-	private Integer docId;
-    private String customerId;
+//	private Integer docId;
+//    private String customerId;
     private String docName;
     private String docNumber;
     private byte[] docPhoto;
@@ -12,28 +12,28 @@ public class CustomerKycDTO {
 
 	public CustomerKycDTO(Integer docId, String customerId, String docName, String docNumber, byte[] docPhoto) {
 		super();
-		this.docId = docId;
-		this.customerId = customerId;
+//		this.docId = docId;
+//		this.customerId = customerId;
 		this.docName = docName;
 		this.docNumber = docNumber;
 		this.docPhoto = docPhoto;
 	}
 
-	public Integer getDocId() {
-		return docId;
-	}
+//	public Integer getDocId() {
+//		return docId;
+//	}
+//
+//	public void setDocId(Integer docId) {
+//		this.docId = docId;
+//	}
 
-	public void setDocId(Integer docId) {
-		this.docId = docId;
-	}
-
-	public String getCustomerId() {
-		return customerId;
-	}
-
-	public void setCustomerId(String customerId) {
-		this.customerId = customerId;
-	}
+//	public String getCustomerId() {
+//		return customerId;
+//	}
+//
+//	public void setCustomerId(String customerId) {
+//		this.customerId = customerId;
+//	}
 
 	public String getDocName() {
 		return docName;

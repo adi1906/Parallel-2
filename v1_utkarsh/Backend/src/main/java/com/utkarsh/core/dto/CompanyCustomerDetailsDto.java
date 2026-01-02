@@ -21,6 +21,11 @@ public class CompanyCustomerDetailsDto {
     private String phoneNo2;
     private String email;
     private String website;
+    private String faxNo;
+    private String panCardNo;
+    private String exciseNo;
+    private String tanNo;
+    private String salesNo;
 
     public CompanyCustomerDetailsDto() {}
 
@@ -35,10 +40,21 @@ public String getCompanyname() {
 	}
 
 
-public CompanyCustomerDetailsDto(String companyname, String constitutionType, String natureOfBusiness,
+
+
+//	public String getCustomerId() {
+//		return customerId;
+//	}
+//
+//	public void setCustomerId(String customerId) {
+//		this.customerId = customerId;
+//	}
+
+	public CompanyCustomerDetailsDto(String companyname, String constitutionType, String natureOfBusiness,
 			LocalDate dateOfEstablishment, String country, String state, String district, String taluka,
 			String cityOrVillage, String address, String wardNo, String pincode, String phoneNo1, String phoneNo2,
-			String email, String website) {
+			String email, String website, String faxNo, String panCardNo, String exciseNo, String tanNo,
+			String salesNo) {
 		super();
 		this.companyname = companyname;
 		this.constitutionType = constitutionType;
@@ -56,16 +72,13 @@ public CompanyCustomerDetailsDto(String companyname, String constitutionType, St
 		this.phoneNo2 = phoneNo2;
 		this.email = email;
 		this.website = website;
+		this.faxNo = faxNo;
+		this.panCardNo = panCardNo;
+		this.exciseNo = exciseNo;
+		this.tanNo = tanNo;
+		this.salesNo = salesNo;
 	}
 
-
-//	public String getCustomerId() {
-//		return customerId;
-//	}
-//
-//	public void setCustomerId(String customerId) {
-//		this.customerId = customerId;
-//	}
 
 	public String getConstitutionType() {
 		return constitutionType;
@@ -186,5 +199,56 @@ public CompanyCustomerDetailsDto(String companyname, String constitutionType, St
 	public void setWebsite(String website) {
 		this.website = website;
 	}
+
+
+	public String getFaxNo() {
+		return faxNo;
+	}
+
+
+	public void setFaxNo(String faxNo) {
+		this.faxNo = faxNo;
+	}
+
+
+	public String getPanCardNo() {
+		return panCardNo;
+	}
+
+
+	public void setPanCardNo(String panCardNo) {
+		this.panCardNo = panCardNo;
+	}
+
+
+	public String getExciseNo() {
+		return exciseNo;
+	}
+
+
+	public void setExciseNo(String exciseNo) {
+		this.exciseNo = exciseNo;
+	}
+
+
+	public String getTanNo() {
+		return tanNo;
+	}
+
+
+	public void setTanNo(String tanNo) {
+		this.tanNo = tanNo;
+	}
+
+
+	public String getSalesNo() {
+		return salesNo;
+	}
+
+
+	public void setSalesNo(String salesNo) {
+		this.salesNo = salesNo;
+	}
     
+	
 }

@@ -39,8 +39,8 @@ public class UserCrudController {
 	}
 	
 	@GetMapping("")
-	public ResponseEntity<List<UserDTO>> getAllUsers() {
-		List<UserDTO> users = usercrudservice.getAllUsers();
+	public ResponseEntity<List<User>> getAllUsers() {
+		List<User> users = usercrudservice.getAllUsers();
 
         if (users.isEmpty()) {
             return ResponseEntity.noContent().build();

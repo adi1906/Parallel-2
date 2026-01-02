@@ -8,7 +8,7 @@ import com.utkarsh.core.model.User;
 
 public interface UserCrudService {
 
-	List<UserDTO> getAllUsers();
+	List<User> getAllUsers();
 
 	User getByUserId(int userid);
 

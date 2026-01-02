@@ -1,10 +1,12 @@
 .user-master-wrapper {
-  max-width: 900px;   /* controls how wide the form can grow */
-  margin: 2rem auto;  /* centers it horizontally with space left/right */
+  max-width: 900px;
+  /* controls how wide the form can grow */
+  margin: 2rem auto;
+  /* centers it horizontally with space left/right */
   padding: 2rem;
   background: #f9f9f9;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .user-master-wrapper h2 {
@@ -24,6 +26,7 @@
   display: flex;
   flex-direction: column;
 }
+
 .photo-upload-section {
   margin-top: 1rem;
   text-align: center;
@@ -96,19 +99,19 @@
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin-top: 10px;
 }
 
 .submit-btn:hover {
   background: linear-gradient(135deg, #23923d, #187c32);
   transform: translateY(-2px);
-  box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
 }
 
 .submit-btn:active {
   transform: translateY(0);
-  box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
 }
 
 /* .error {
@@ -124,7 +127,25 @@
   display: block;
 }
 
-.shivaji-font {
-   font-family: "Shivaji01", "Shivaji 01"; 
-   font-size: 16px;
-   }
+
+
+
+ .bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-light);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.04);
+  z-index: 999;
+} 
+
+
+.user-master-wrapper {
+  padding-bottom: 80px; /* space for fixed button bar */
+}

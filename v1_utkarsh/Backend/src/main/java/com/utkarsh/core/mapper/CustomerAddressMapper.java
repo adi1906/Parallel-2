@@ -13,7 +13,7 @@ public class CustomerAddressMapper {
 
         CustomerAddress entity = new CustomerAddress();
 
-        entity.setCustomerId(dto.getCustomerId());
+//        entity.setCustomerId(dto.getCustomerId());
         entity.setLocalCountry(dto.getLocalCountry());
         entity.setLocalState(dto.getLocalState());
         entity.setLocalDistrict(dto.getLocalDistrict());
@@ -48,7 +48,7 @@ public class CustomerAddressMapper {
 
         CustomerAddressDto dto = new CustomerAddressDto();
 
-        dto.setCustomerId(entity.getCustomerId());
+//        dto.setCustomerId(entity.getCustomerId());
         dto.setLocalCountry(entity.getLocalCountry());
         dto.setLocalState(entity.getLocalState());
         dto.setLocalDistrict(entity.getLocalDistrict());

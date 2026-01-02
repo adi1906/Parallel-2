@@ -7,7 +7,8 @@ const Navbar = () => {
   const { user } = useSelector((u) => u.auth);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+    const { i18n, t } = useTranslation();
+      const isMarathi = i18n.language === "mr";
   const handleLogout = async () => {
     try {
       await fetch("http://localhost:8181/auth/v1/logout", {
@@ -20,6 +21,7 @@ const Navbar = () => {
     dispatch(logout());
     navigate("/");
   };
+  // console.log(user);
   return (
     <>
       <nav className="navbar navbar-expand-lg navbar-dark bg-primary px-3">
@@ -49,7 +51,7 @@ const Navbar = () => {
                   <button className="dropdown-item dropdown-toggle">{t("user")}</button>
                   <ul className="dropdown-menu">
                     <li>
-                      <button className="dropdown-item" onClick={() => navigate("/add-user")}>
+                      <button className="dropdown-item" onClick={() => navigate("/add-user")} disabled={localStorage.getItem("role").toUpperCase()!=="A" && localStorage.getItem("role").toUpperCase()!=="O"} >
                         {t("addUser")}
                       </button>
                     </li>
@@ -73,7 +75,8 @@ const Navbar = () => {
           </div>
 
           <div className="text-white fw-bold">
-            {t("hello")}, {user?.userName}
+            <label className={isMarathi ? "shivaji-font" : ""}>{t("hello")} , {user?.userName}</label>
+            
           </div>
         </div>
       </nav>

@@ -2,7 +2,7 @@ package com.utkarsh.core.dto;
 
 public class CustomerAddressDto {
 
-	private String customerId;
+//	private String customerId;
 
     private String localCountry;
     private String localState;
@@ -40,7 +40,7 @@ public class CustomerAddressDto {
 			String permanentAddress, String permanentWardNo, String permanentPincode, String permanentPhone1,
 			String permanentPhone2, String permanentMobile1, String permanentMobile2) {
 		super();
-		this.customerId = customerId;
+//		this.customerId = customerId;
 		this.localCountry = localCountry;
 		this.localState = localState;
 		this.localDistrict = localDistrict;
@@ -68,13 +68,13 @@ public class CustomerAddressDto {
 	}
 
 
-	public String getCustomerId() {
-		return customerId;
-	}
-
-	public void setCustomerId(String customerId) {
-		this.customerId = customerId;
-	}
+//	public String getCustomerId() {
+//		return customerId;
+//	}
+//
+//	public void setCustomerId(String customerId) {
+//		this.customerId = customerId;
+//	}
 
 	public String getLocalCountry() {
 		return localCountry;

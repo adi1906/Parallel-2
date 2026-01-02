@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { assetSchema, assetsSummarySchema } from "../../validation/schemas";
 import { validateObject } from "../../validation/validator";
+import { useTranslation } from "react-i18next";
 
 const AssetsSection = ({ data = {}, onChange }) => {
   const [asset, setAsset] = useState({ name: "", amount: "" });
   const [errors, setErrors] = useState({});
   const [summaryErrors, setSummaryErrors] = useState({});
-
+  const { t } = useTranslation();
   const safe = {
     list: data.list || [],
     annualIncome: data.annualIncome || "",
@@ -15,7 +16,9 @@ const AssetsSection = ({ data = {}, onChange }) => {
     usableGuntha: data.usableGuntha || "",
     totalAcre: data.totalAcre || "",
     totalGuntha: data.totalGuntha || "",
-    eAgreementDate: data.eAgreementDate || ""
+    eAgreementDate: data.eAgreementDate || "",
+    assetPhoto: data.assetPhoto || null
+
   };
 
   const updateSummary = (field, value) => {
@@ -25,6 +28,38 @@ const AssetsSection = ({ data = {}, onChange }) => {
     const validationErrors = validateObject(updated, assetsSummarySchema);
     setSummaryErrors(validationErrors);
   };
+
+  const validateAndUpdate = (updated) => {
+  onChange(updated);
+};
+
+  const fileToBase64 = (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    // reader.onload = () => resolve(reader.result);
+     reader.onload = () => {
+        const result = reader.result.split(",")[1]; // remove "data:image/...;base64,"
+        resolve(result);
+      };
+    reader.onerror = error => reject(error);
+  });
+};
+
+
+const handlePhotoFile = async (file) => {
+  if (!file) return;
+
+  const previewUrl = URL.createObjectURL(file);
+  // setPhotoPreview(previewUrl);
+
+  const base64 = await fileToBase64(file);
+
+  validateAndUpdate({
+    ...safe,
+    assetPhoto: base64 // 👈 base64 string instead of File
+  });
+};
 
   const addAsset = () => {
     const validationErrors = validateObject(asset, assetSchema);
@@ -40,10 +75,10 @@ const AssetsSection = ({ data = {}, onChange }) => {
 
   return (
     <div className="section">
-      <h3>Assets</h3>
+      <h3>{t("assetsSection")}</h3>
 
       <label>
-        Asset Name:
+        {t("assetName")} :
         <input
           value={asset.name}
           onChange={(e) => setAsset({ ...asset, name: e.target.value })}
@@ -52,7 +87,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
       </label>
 
       <label>
-        Amount:
+        {t("amount")} :
         <input
           value={asset.amount}
           onChange={(e) => setAsset({ ...asset, amount: e.target.value })}
@@ -61,14 +96,14 @@ const AssetsSection = ({ data = {}, onChange }) => {
       </label>
 
       <button type="button" onClick={addAsset}>
-        Add
+        {t("add")}
       </button>
 
       <table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Amount</th>
+            <th>{t("name")}</th>
+            <th>{t("amount")}</th>
           </tr>
         </thead>
         <tbody>
@@ -83,7 +118,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
 
       {/* Summary Fields */}
       <label>
-        Annual Income:
+        {t("annualIncome")} :
         <input
           value={safe.annualIncome}
           onChange={(e) => updateSummary("annualIncome", e.target.value)}
@@ -94,7 +129,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
       </label>
 
       <label>
-        Net Worth:
+        {t("netWorth")} :
         <input
           value={safe.netWorth}
           onChange={(e) => updateSummary("netWorth", e.target.value)}
@@ -105,7 +140,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
       </label>
 
       <label>
-        Usable Land (Acre):
+        {t("usableLandAcre")} :
         <input
           value={safe.usableAcre}
           onChange={(e) => updateSummary("usableAcre", e.target.value)}
@@ -113,7 +148,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
       </label>
 
       <label>
-        Usable Land (Guntha):
+        {t("usableLandGuntha")} :
         <input
           value={safe.usableGuntha}
           onChange={(e) => updateSummary("usableGuntha", e.target.value)}
@@ -121,7 +156,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
       </label>
 
       <label>
-        Total Land (Acre):
+        {t("totalLandAcre")} :
         <input
           value={safe.totalAcre}
           onChange={(e) => updateSummary("totalAcre", e.target.value)}
@@ -129,7 +164,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
       </label>
 
       <label>
-        Total Land (Guntha):
+        {t("totalLandGuntha")} :
         <input
           value={safe.totalGuntha}
           onChange={(e) => updateSummary("totalGuntha", e.target.value)}
@@ -137,12 +172,19 @@ const AssetsSection = ({ data = {}, onChange }) => {
       </label>
 
       <label>
-        E‑Agreement End Date:
+        {t("eAgreementEndDate")} :
         <input
           type="date"
           value={safe.eAgreementDate}
           onChange={(e) => updateSummary("eAgreementDate", e.target.value)}
         />
+      </label>
+
+      {/* PHOTO */}
+      <label>
+        {t("uploadPhoto")}
+        <input type="file" accept="image/*" onChange={e => handlePhotoFile(e.target.files[0])} />
+
       </label>
     </div>
   );

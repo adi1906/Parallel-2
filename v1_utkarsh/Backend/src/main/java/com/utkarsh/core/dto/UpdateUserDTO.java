@@ -11,11 +11,12 @@ public class UpdateUserDTO {
 	    private String cuserStat;
 	    private String ccashier;
 	    private String cteller;
+	    private String cpassword;
 	    private LocalDate frDate;
 	    private LocalDate toDate;
 	    private String frTime;
 	    private String toTime;
-	    
+	   
 //	    private LocalTime frTime;       
 //	    private LocalTime toTime;
 	    
@@ -27,7 +28,7 @@ public class UpdateUserDTO {
 		
 		public UpdateUserDTO(Integer cuserId, String cuserName, String mobno, String cuserInit, String cuserStat,
 				String ccashier, String cteller, LocalDate frDate, LocalDate toDate, String frTime, String toTime,
-				String etime, byte[] photo) {
+				String cpassword, String etime, byte[] photo) {
 			super();
 			this.cuserId = cuserId;
 			this.cuserName = cuserName;
@@ -40,11 +41,19 @@ public class UpdateUserDTO {
 			this.toDate = toDate;
 			this.frTime = frTime;
 			this.toTime = toTime;
+			this.cpassword = cpassword;
 			this.etime = etime;
 			this.photo = photo;
 		}
- 
+
+		public String getCpassword() {
+			return cpassword;
+		}
 		
+		public void setCpassword(String cpassword) {
+			this.cpassword = cpassword;
+		}
+
 		public String getCuserInit() {
 			return cuserInit;
 		}

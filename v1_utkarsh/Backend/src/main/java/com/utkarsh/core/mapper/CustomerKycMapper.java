@@ -13,8 +13,8 @@ public class CustomerKycMapper {
 
         CustomerKyc entity = new CustomerKyc();
 
-        entity.setDocId(dto.getDocId());
-        entity.setCustomerId(dto.getCustomerId());
+//        entity.setDocId(dto.getDocId());
+//        entity.setCustomerId(dto.getCustomerId());
         entity.setDocName(dto.getDocName());
         entity.setDocNumber(dto.getDocNumber());
         entity.setDocPhoto(dto.getDocPhoto());
@@ -27,8 +27,8 @@ public class CustomerKycMapper {
 
         CustomerKycDTO dto = new CustomerKycDTO();
 
-        dto.setDocId(entity.getDocId());
-        dto.setCustomerId(entity.getCustomerId());
+//        dto.setDocId(entity.getDocId());
+//        dto.setCustomerId(entity.getCustomerId());
         dto.setDocName(entity.getDocName());
         dto.setDocNumber(entity.getDocNumber());
         dto.setDocPhoto(entity.getDocPhoto());

@@ -53,6 +53,8 @@ i18n.use(initReactI18next).init({
         fromTime: "From Time",
         toTime: "To Time",
         allowExtraTime: "Allow for Extra Time",
+
+        //Buttons
         new: "New",
         search: "Search",
         submit: "Submit",
@@ -60,6 +62,7 @@ i18n.use(initReactI18next).init({
         delete: "Delete",
         close: "Close",
         confirm: "Confirm",
+
 
         // User Search
         find: "Find",
@@ -98,7 +101,187 @@ i18n.use(initReactI18next).init({
         no: "No",
         selectBank: "Select Bank",
         selectBranch: "Select Branch",
-        select: "Select"
+        select: "Select",
+
+
+        // ================= CUSTOMER ONBOARDING =================
+
+        customerOnboarding: "Customer Onboarding",
+        customerType: "Customer Type",
+        individual: "Individual",
+        company: "Company",
+
+
+        // Customer Basic Info
+        basicCustomerInformation: "Basic Customer Information",
+        customerId: "Customer ID",
+        customerTypeIndividual: "Individual",
+        customerTypeCompany: "Company",
+
+        // Customer Master
+        personalInformation: "Personal Information",
+        firstName: "First Name",
+        middleName: "Middle Name",
+        lastName: "Last Name",
+        gender: "Gender",
+        male: "Male",
+        female: "Female",
+        other: "Other",
+        dob: "Date of Birth",
+        age: "Age",
+        pan: "PAN Number",
+        aadhaar: "Aadhaar Number",
+        email: "Email",
+        phone: "Mobile Number",
+        fatherHusbandName: "Father / Husband Name",
+        minor: "Minor",
+        parentName: "Parent Name",
+
+        // Address
+        address: "Address",
+        localAddress: "Local Address",
+        permanentAddress: "Permanent Address",
+        city: "City",
+        state: "State",
+        pincode: "Pincode",
+        homeType: "Home Type",
+        owned: "Owned",
+        rented: "Rented",
+        india: "India",
+        maharashtra: "Maharashtra",
+
+
+        // Business
+        businessDetails: "Business Details",
+        occupation: "Occupation",
+        businessAddress: "Business Address",
+        businessEmail: "Business Email",
+
+        // KYC
+        kycDetails: "KYC Details",
+        documentType: "Document Type",
+        documentNumber: "Document Number",
+
+        // Assets
+        assets: "Assets",
+        assetName: "Asset Name",
+        assetAmount: "Amount",
+        annualIncome: "Annual Income",
+        netWorth: "Net Worth",
+        assetsSection: "Assets",
+        amount: "Amount",
+        add: "Add",
+        usableLandAcre: "Usable Land (Acre)",
+        usableLandGuntha: "Usable Land (Guntha)",
+        totalLandAcre: "Total Land (Acre)",
+        totalLandGuntha: "Total Land (Guntha)",
+        eAgreementEndDate: "E‑Agreement End Date",
+
+
+        // Company Details
+        companyDetails: "Company Details",
+        companyName: "Company Name",
+        constitution: "Constitution",
+        natureOfBusiness: "Nature of Business",
+        estDate: "Establishment Date",
+        panNo: "PAN Number",
+        tanNo: "TAN Number",
+        gstNo: "GST Number",
+        salesNo: "Sales Tax Number",
+        exciseNo: "Excise Number",
+        faxNo: "Fax Number",
+        partnersSection: "Partners",
+        addPartner: "Add Partner",
+
+        // Company Address
+        companyAddress: "Company Address",
+
+        // Company KYC
+        companyKyc: "Company KYC",
+
+        // Partners
+        partners: "Partners",
+        partnerName: "Partner Name",
+        partnerPan: "Partner PAN",
+        partnerMobile: "Partner Mobile",
+        sharePercent: "Share Percentage",
+
+        // Messages
+        formDisabled: "Form is currently disabled",
+        formEnabled: "Form is enabled",
+        confirmExit: "Do you want to exit?",
+        saveSuccess: "Data saved successfully",
+        saveFailed: "Failed to save data",
+
+        emailId1: "Email ID 1",
+        emailId2: "Email ID 2",
+        introducerId: "Introducer ID",
+
+        education: "Education",
+        ssc: "SSC",
+        hsc: "HSC",
+        graduate: "Graduate",
+        postGraduate: "Post Graduate",
+
+        maritalStatus: "Marital Status",
+        single: "Single",
+        married: "Married",
+        divorced: "Divorced",
+
+        religion: "Religion",
+        hindu: "Hindu",
+        muslim: "Muslim",
+        christian: "Christian",
+        sikh: "Sikh",
+
+        caste: "Caste",
+        general: "General",
+        obc: "OBC",
+        sc: "SC",
+        st: "ST",
+        subCaste: "Sub Caste",
+
+        bloodGroup: "Blood Group",
+
+        uploadPhoto: "Upload Photo",
+        openCamera: "📷 Open Camera",
+        capture: "Capture",
+        remove: " ❌ Remove",
+        uploadSignature: "Upload Signature",
+
+        addressDetails: "Address Details",
+        country: "Country",
+        district: "District",
+        taluka: "Taluka",
+        cityVillage: "City / Village",
+        phoneNo1: "Phone No 1",
+        phoneNo2: "Phone No 2",
+        mobileNo1: "Mobile No 1",
+        mobileNo2: "Mobile No 2",
+
+        businessInformation: "Business Information",
+        occupationType: "Occupation Type",
+        farmer: "Farmer",
+        service: "Service",
+
+        kycDocuments: "KYC Documents",
+        documentName: "Document Name",
+        uploadImage: "Upload Image",
+        save: "Save",
+        name: "Name",
+        number: "Number",
+
+        companyFirmDetails: "Company / Firm Details",
+        companyFirmName: "Company / Firm Name",
+        soleProprietorship: "Sole Proprietorship",
+        partnership: "Partnership",
+        pvtLtd: "Pvt Ltd",
+        dateOfEstablishment: "Date of Establishment",
+
+        wardNo: "Ward No",
+        website: "Website",
+
+
       }
     },
     mr: {
@@ -148,6 +331,8 @@ i18n.use(initReactI18next).init({
         fromTime: "पासून वेळ",
         toTime: "पर्यंत वेळ",
         allowExtraTime: "अतिरिक्त वेळ परवानगी द्या",
+
+        // Buttons
         new: "नवीन",
         search: "शोधा",
         submit: "जतन करा",
@@ -155,8 +340,9 @@ i18n.use(initReactI18next).init({
         delete: "हटवा",
         close: "बंद करा",
         confirm: "निश्चित करा",
-
         find: "शोधा",
+
+
         byUserId: "वापरकर्ता आयडीने",
         byUserName: "वापरकर्ता नावाने",
         enterUserId: "वापरकर्ता आयडी प्रविष्ट करा",
@@ -192,7 +378,185 @@ i18n.use(initReactI18next).init({
         no: "नाही",
         selectBank: "बँक निवडा",
         selectBranch: "शाखा निवडा",
-        select: "निवडा"
+        select: "निवडा",
+
+        // ================= CUSTOMER ONBOARDING =================
+
+        customerOnboarding: "ग्राहक नोंदणी",
+        customerType: "ग्राहक प्रकार",
+        individual: "वैयक्तिक",
+        company: "संस्था",
+
+
+        // Customer Basic Info
+        basicCustomerInformation: "मूलभूत ग्राहक माहिती",
+        customerId: "ग्राहक आयडी",
+        customerTypeIndividual: "वैयक्तिक",
+        customerTypeCompany: "संस्था",
+
+        // Customer Master
+        personalInformation: "वैयक्तिक माहिती",
+        firstName: "पहिले नाव",
+        middleName: "मधले नाव",
+        lastName: "आडनाव",
+        gender: "लिंग",
+        male: "पुरुष",
+        female: "स्त्री",
+        other: "इतर",
+        dob: "जन्मतारीख",
+        age: "वय",
+        pan: "पॅन क्रमांक",
+        aadhaar: "आधार क्रमांक",
+        email: "ई-मेल",
+        phone: "मोबाईल क्रमांक",
+        fatherHusbandName: "वडील / पतीचे नाव",
+        minor: "अल्पवयीन",
+        parentName: "पालकांचे नाव",
+
+
+        // Address
+        address: "पत्ता",
+        localAddress: "स्थानिक पत्ता",
+        permanentAddress: "कायमचा पत्ता",
+        city: "शहर",
+        state: "राज्य",
+        pincode: "पिनकोड",
+        homeType: "घराचा प्रकार",
+        owned: "स्वतःचे",
+        rented: "भाड्याचे",
+        india: "भारत",
+        maharashtra: "महाराष्ट्र",
+
+        // Business
+        businessDetails: "व्यवसाय माहिती",
+        occupation: "व्यवसाय",
+        businessAddress: "व्यवसायाचा पत्ता",
+        businessEmail: "व्यवसाय ई-मेल",
+
+        // KYC
+        kycDetails: "केवायसी माहिती",
+        documentType: "दस्तऐवज प्रकार",
+        documentNumber: "दस्तऐवज क्रमांक",
+
+        // Assets
+        assets: "मालमत्ता",
+        assetName: "मालमत्तेचे नाव",
+        assetAmount: "रक्कम",
+        annualIncome: "वार्षिक उत्पन्न",
+        netWorth: "एकूण संपत्ती",
+        assetsSection: "मालमत्ता",
+        amount: "रक्कम",
+        add: "जोडा",
+        usableLandAcre: "उपयोगी जमीन (एकर)",
+        usableLandGuntha: "उपयोगी जमीन (गुंठा)",
+        totalLandAcre: "एकूण जमीन (एकर)",
+        totalLandGuntha: "एकूण जमीन (गुंठा)",
+        eAgreementEndDate: "ई‑एग्रीमेंट समाप्ती तारीख",
+
+
+        // Company Details
+        companyDetails: "संस्थेची माहिती",
+        companyName: "संस्थेचे नाव",
+        constitution: "घटनात्मक प्रकार",
+        natureOfBusiness: "व्यवसायाचा प्रकार",
+        estDate: "स्थापनेची तारीख",
+        panNo: "पॅन क्रमांक",
+        tanNo: "टॅन क्रमांक",
+        gstNo: "जीएसटी क्रमांक",
+        salesNo: "विक्री कर क्रमांक",
+        exciseNo: "एक्साईज क्रमांक",
+        faxNo: "फॅक्स क्रमांक",
+        partnersSection: "भागीदार",
+        addPartner: "भागीदार जोडा",
+
+        // Company Address
+        companyAddress: "संस्थेचा पत्ता",
+        companyFirmDetails: "कंपनी / फर्म तपशील",
+        companyFirmName: "कंपनी / फर्मचे नाव",
+        soleProprietorship: "एकल मालकी",
+        partnership: "भागीदारी",
+        pvtLtd: "खाजगी मर्यादित",
+        dateOfEstablishment: "स्थापनेची तारीख",
+
+        // Company KYC
+        companyKyc: "संस्थेचे केवायसी",
+
+        // Partners
+        partners: "भागीदार",
+        partnerName: "भागीदाराचे नाव",
+        partnerPan: "भागीदार पॅन",
+        partnerMobile: "भागीदार मोबाईल",
+        sharePercent: "हिस्सा टक्केवारी",
+
+        // Common Messages
+        formDisabled: "फॉर्म सध्या बंद आहे",
+        formEnabled: "फॉर्म सुरू आहे",
+        confirmExit: "आपण बाहेर पडू इच्छिता का?",
+        saveSuccess: "माहिती यशस्वीरीत्या जतन झाली",
+        saveFailed: "माहिती जतन करण्यात अयशस्वी",
+
+        emailId1: "ई-मेल आयडी १",
+        emailId2: "ई-मेल आयडी २",
+        introducerId: "ओळख करून देणाऱ्याचा आयडी",
+
+        education: "शिक्षण",
+        ssc: "एसएससी",
+        hsc: "एचएससी",
+        graduate: "पदवीधर",
+        postGraduate: "पदव्युत्तर",
+
+        maritalStatus: "वैवाहिक स्थिती",
+        single: "अविवाहित",
+        married: "विवाहित",
+        divorced: "घटस्फोटीत",
+
+        religion: "धर्म",
+        hindu: "हिंदू",
+        muslim: "मुस्लिम",
+        christian: "ख्रिश्चन",
+        sikh: "शीख",
+
+        caste: "जात",
+        general: "सामान्य",
+        obc: "ओबीसी",
+        sc: "अनुसूचित जात",
+        st: "अनुसूचित जमात",
+        subCaste: "उपजात",
+
+        bloodGroup: "रक्तगट",
+
+        uploadPhoto: "फोटो अपलोड करा",
+        openCamera: "कॅमेरा उघडा",
+        capture: "फोटो घ्या",
+        remove: "काढून टाका",
+        uploadSignature: "स्वाक्षरी अपलोड करा",
+
+        addressDetails: "पत्त्याची माहिती",
+        country: "देश",
+        district: "जिल्हा",
+        taluka: "तालुका",
+        cityVillage: "शहर / गाव",
+        phoneNo1: "फोन क्रमांक १",
+        phoneNo2: "फोन क्रमांक २",
+        mobileNo1: "मोबाईल क्रमांक १",
+        mobileNo2: "मोबाईल क्रमांक २",
+
+        businessInformation: "व्यवसायाची माहिती",
+        occupationType: "व्यवसायाचा प्रकार",
+        farmer: "शेतकरी",
+        service: "नोकरी",
+
+        kycDocuments: "केवायसी दस्तऐवज",
+        documentName: "दस्तऐवजाचे नाव",
+        uploadImage: "प्रतिमा अपलोड करा",
+        save: "जतन करा",
+        name: "नाव",
+        number: "क्रमांक",
+
+        wardNo: "वॉर्ड क्रमांक",
+        website: "संकेतस्थळ",
+
+
       }
     }
   },

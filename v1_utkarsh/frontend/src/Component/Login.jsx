@@ -62,7 +62,8 @@ const Login = () => {
       }
 
       const data = await response.json();
-
+      // console.log(data.cuserStat);
+      localStorage.setItem("role",data.cuserStat);
       if (data?.userId) {
         dispatch(loginSuccess(data));
         // setStatusMessage("✅ Login successful! Redirecting...");
@@ -136,12 +137,6 @@ const Login = () => {
   //     </section>
   //   </main>
   // );
-
-
-  
-
-  
-
     return (
       <main className="login-container">
         <header className="login-header">

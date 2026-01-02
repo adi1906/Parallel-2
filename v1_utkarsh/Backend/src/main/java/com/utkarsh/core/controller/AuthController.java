@@ -5,7 +5,6 @@ import com.utkarsh.core.dto.LoginRequestDto;
 import com.utkarsh.core.dto.LoginResponseDto;
 import com.utkarsh.core.model.User;
 import com.utkarsh.core.service.AuthService;
-import com.utkarsh.core.serviceimpl.TranslationServiceImpl;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -18,33 +17,16 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/auth/v1")
 public class AuthController {
 
-    @Autowired
-    private AuthService authservice;
-
-    @Autowired
-    private JwtUtil jwtUtil;
-
-    @Autowired
-    private TranslationServiceImpl translationService;
+    @Autowired private AuthService authservice;
+    @Autowired private JwtUtil jwtUtil;
 
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody LoginRequestDto login,
                                        HttpServletResponse response,
                                        HttpServletRequest request) {
-    	
-    	System.out.println("LOGIN REQUEST:");
-    	System.out.println("UserId: " + login.getCuserId());
-    	System.out.println("Password: " + login.getCpassword());
-    	System.out.println("DeviceId: " + login.getDeviceId());
-
-
-        String lang = request.getHeader("Accept-Language");
-        if (lang == null || lang.isBlank()) lang = "en";
-
         User user = authservice.getUserDetails(login);
         if (user == null) {
-            String message = translationService.translate("Invalid credentials", "en", lang);
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(message);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid Credentials");
         }
 
         String token = jwtUtil.generateToken(user.getCuserId().toString(), "ROLE_USER");
@@ -53,9 +35,7 @@ public class AuthController {
             user.setDeviceId(login.getDeviceId());
             authservice.updateDeviceId(user.getCuserId(), login.getDeviceId());
         } else if (!user.getDeviceId().equals(login.getDeviceId())) {
-            String message = translationService.translate(
-                    "Login blocked: This account is locked to another device.", "en", lang);
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(message);
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Login blocked: This account is locked to another device.");
         }
 
         Cookie cookie = new Cookie("authToken", token);
@@ -71,7 +51,7 @@ public class AuthController {
         dto.setBankId(user.getCbankId());
         dto.setBranchId(user.getCbranId());
         dto.setPhoto(user.getPhoto());
-
+        dto.setCuserStat(user.getCuserStat());
         return ResponseEntity.ok(dto);
     }
 
@@ -86,10 +66,6 @@ public class AuthController {
     @PostMapping("/logout")
     public ResponseEntity<?> logoutUser(HttpServletResponse response,
                                         HttpServletRequest request) {
-
-        String lang = request.getHeader("Accept-Language");
-        if (lang == null || lang.isBlank()) lang = "en";
-
         Cookie cookie = new Cookie("authToken", null);
         cookie.setHttpOnly(true);
         cookie.setSecure(false);
@@ -97,8 +73,7 @@ public class AuthController {
         cookie.setMaxAge(0);
         response.addCookie(cookie);
 
-        String message = translationService.translate("Logged out successfully", "en", lang);
-        return ResponseEntity.ok(message);
+        return ResponseEntity.ok("Logged out successfully");
     }
 
     @GetMapping("/me")
@@ -131,7 +106,7 @@ public class AuthController {
         dto.setBankId(user.getCbankId());
         dto.setBranchId(user.getCbranId());
         dto.setPhoto(user.getPhoto());
-
+        dto.setCuserStat(user.getCuserStat());
         return ResponseEntity.ok(dto);
     }
     

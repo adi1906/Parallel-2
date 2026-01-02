@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { customerMasterSchema } from "../../validation/schemas";
 import { validateObject } from "../../validation/validator";
+import { useTranslation } from "react-i18next";
 
 const CustomerMasterSection = ({ data = {}, onChange }) => {
     const [errors, setErrors] = useState({});
@@ -10,8 +11,10 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
     const canvasRef = useRef(null);
     const streamRef = useRef(null);
     const [cameraOpen, setCameraOpen] = useState(false);
+    const { i18n, t } = useTranslation();
+    const isMarathi = i18n.language === "mr";
 
-   
+
 
     /* ---------------- SAFE DATA ---------------- */
     const safe = {
@@ -45,7 +48,7 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
         signature: data.signature || null
     };
 
-     const isMinor = safe.minor === "Yes";
+    const isMinor = safe.minor === "Yes";
 
     /* ---------------- HELPERS ---------------- */
     const validateAndUpdate = (updated) => {
@@ -104,17 +107,17 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
 
 
     /* ---------------- FILE HANDLING ---------------- */
-    const handlePhotoFile = (file) => {
-        if (!file) return;
+    // const handlePhotoFile = (file) => {
+    //     if (!file) return;
 
-        const previewUrl = URL.createObjectURL(file);
-        setPhotoPreview(previewUrl);
+    //     const previewUrl = URL.createObjectURL(file);
+    //     setPhotoPreview(previewUrl);
 
-        validateAndUpdate({
-            ...safe,
-            photo: file
-        });
-    };
+    //     validateAndUpdate({
+    //         ...safe,
+    //         photo: file
+    //     });
+    // };
 
     const removePhoto = () => {
         setPhotoPreview(null);
@@ -124,10 +127,52 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
         });
     };
 
-    const handleFileChange = (field, file) => {
-        if (!file) return;
-        updateState({ ...safe, [field]: file });
-    };
+    // const handleFileChange = (field, file) => {
+    //     if (!file) return;
+    //     updateState({ ...safe, [field]: file });
+    // };
+
+
+    const fileToBase64 = (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    // reader.onload = () => resolve(reader.result);
+     reader.onload = () => {
+        const result = reader.result.split(",")[1]; // remove "data:image/...;base64,"
+        resolve(result);
+      };
+    reader.onerror = error => reject(error);
+  });
+};
+
+
+const handlePhotoFile = async (file) => {
+  if (!file) return;
+
+  const previewUrl = URL.createObjectURL(file);
+  setPhotoPreview(previewUrl);
+
+  const base64 = await fileToBase64(file);
+
+  validateAndUpdate({
+    ...safe,
+    photo: base64  // 👈 base64 string instead of File
+  });
+};
+
+
+const handleFileChange = async (field, file) => {
+  if (!file) return;
+
+  const base64 = await fileToBase64(file);
+
+  updateState({
+    ...safe,
+    [field]: base64   // signature stored as base64
+  });
+};
+
 
     /* ---------------- CAMERA ---------------- */
     const openCamera = async () => {
@@ -179,145 +224,147 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
     /* ---------------- UI ---------------- */
     return (
         <div className="section">
-            <h3>Personal Information</h3>
+            <h3>{t("personalInformation")}</h3>
 
             {/* NAME */}
             <div className="row">
-                <label>First Name:
+                <label> {t("firstName")} :
                     <input value={safe.name.first} onChange={e => updateName("first", e.target.value)} />
                 </label>
-                <label>Middle Name:
+                <label> {t("middleName")} :
                     <input value={safe.name.middle} onChange={e => updateName("middle", e.target.value)} />
                 </label>
-                <label>Last Name:
+                <label>{t("lastName")} :
                     <input value={safe.name.last} onChange={e => updateName("last", e.target.value)} />
                 </label>
             </div>
 
-            <label>Father/Husband Name:
+            <label>{t("fatherHusbandName")} :
                 <input value={safe.fatherHusbandName} onChange={e => update("fatherHusbandName", e.target.value)} />
             </label>
 
-            <label>Gender:
+            <label>{t("gender")} :
                 <select value={safe.gender} onChange={e => update("gender", e.target.value)}>
-                    <option value="">Select</option>
-                    <option>Male</option>
-                    <option>Female</option>
-                    <option>Other</option>
+                    <option value="">{t("select")}</option>
+                    <option>{t("male")}</option>
+                    <option>{t("female")}</option>
+                    <option>{t("other")}</option>
                 </select>
             </label>
 
-            <label>Date of Birth:
+            <label>{t("dob")} :
                 <input type="date" value={safe.dob} onChange={e => handleDOBChange(e.target.value)} />
             </label>
 
-            <label>Minor:
+            <label>{t("minor")} :
                 <input value={safe.minor} readOnly />
             </label>
 
-            <label>Parent Name:
+            <label>{t("parentName")} :
                 <input value={safe.parentName} onChange={e => update("parentName", e.target.value)} disabled={!isMinor} />
             </label>
 
-            <label>Address:
+            <label>{t("address")} :
                 <textarea value={safe.address} onChange={e => update("address", e.target.value)} disabled={!isMinor} />
             </label>
 
+
             <div className="row">
-                <label>Phone No:
+                <label>{t("phone")} :
                     <input value={safe.phone} onChange={e => update("phone", e.target.value)} disabled={!isMinor} />
                     {errors.phone && <span className="error-text">{errors.phone}</span>}
                 </label>
-                <label>Email:
+                <label>
+                    {t("email")} :
                     <input type="email" value={safe.email} onChange={e => update("email", e.target.value)} disabled={!isMinor} />
                     {errors.email && <span className="error-text">{errors.email}</span>}
                 </label>
             </div>
 
-            <label>Home Type:
+            <label>{t("homeType")} :
                 <select value={safe.homeType} onChange={e => update("homeType", e.target.value)}>
-                    <option value="">Select</option>
-                    <option>Owned</option>
-                    <option>Rented</option>
+                    <option value="">{t("select")}</option>
+                    <option>{t("owned")}</option>
+                    <option>{t("rented")}</option>
                 </select>
             </label>
 
             <div className="row">
-                <label>PAN Card No:
+                <label>{t("panNo")} :
                     <input value={safe.pan} onChange={e => update("pan", e.target.value)} />
                 </label>
-                <label>GST No:
+                <label>{t("gstNo")} :
                     <input value={safe.gst} onChange={e => update("gst", e.target.value)} />
                 </label>
-                <label>Aadhaar No:
+                <label>{t("aadhaar")} :
                     <input value={safe.aadhaar} onChange={e => update("aadhaar", e.target.value)} />
                 </label>
             </div>
 
             <div className="row">
-                <label>Email Id 1:
+                <label>{t("emailId1")} :
                     <input value={safe.email1} onChange={e => update("email1", e.target.value)} />
                 </label>
-                <label>Email Id 2:
+                <label>{t("emailId2")} :
                     <input value={safe.email2} onChange={e => update("email2", e.target.value)} />
                 </label>
             </div>
 
-            <label>Introducer ID:
+            <label>{t("introducerId")} :
                 <select value={safe.introducerId} onChange={e => update("introducerId", e.target.value)}>
-                    <option value="">Select</option>
+                    <option value="">{t("select")}</option>
                     <option>1001</option>
                     <option>1002</option>
                 </select>
             </label>
 
-            <label>Education:
+            <label>{t("education")} :
                 <select value={safe.education} onChange={e => update("education", e.target.value)}>
-                    <option value="">Select</option>
-                    <option>SSC</option>
-                    <option>HSC</option>
-                    <option>Graduate</option>
-                    <option>Post Graduate</option>
+                    <option value="">{t("select")}</option>
+                    <option>{t("ssc")}</option>
+                    <option>{t("hsc")}</option>
+                    <option>{t("graduate")}</option>
+                    <option>{t("postGraduate")}</option>
                 </select>
             </label>
 
-            <label>Marital Status:
+            <label>{t("maritalStatus")} :
                 <select value={safe.maritalStatus} onChange={e => update("maritalStatus", e.target.value)}>
-                    <option value="">Select</option>
-                    <option>Single</option>
-                    <option>Married</option>
-                    <option>Divorced</option>
+                    <option value="">{t("select")}</option>
+                    <option>{t("single")}</option>
+                    <option>{t("married")}</option>
+                    <option>{t("divorced")}</option>
                 </select>
             </label>
 
-            <label>Religion:
+            <label>{t("religion")} :
                 <select value={safe.religion} onChange={e => update("religion", e.target.value)}>
-                    <option value="">Select</option>
-                    <option>Hindu</option>
-                    <option>Muslim</option>
-                    <option>Christian</option>
-                    <option>Sikh</option>
+                    <option value="">{t("select")}</option>
+                    <option>{t("hindu")}</option>
+                    <option>{t("muslim")}</option>
+                    <option>{t("christian")}</option>
+                    <option>{t("sikh")}</option>
                 </select>
             </label>
 
             <div className="row">
-                <label>Caste:
+                <label>{t("caste")} :
                     <select value={safe.caste} onChange={e => update("caste", e.target.value)}>
-                        <option value="">Select</option>
-                        <option>General</option>
-                        <option>OBC</option>
-                        <option>SC</option>
-                        <option>ST</option>
+                        <option value="">{t("select")}</option>
+                        <option>{t("general")}</option>
+                        <option>{t("obc")}</option>
+                        <option>{t("sc")}</option>
+                        <option>{t("st")}</option>
                     </select>
                 </label>
-                <label>Sub Caste:
+                <label>{t("subCaste")} :
                     <input value={safe.subCaste} onChange={e => update("subCaste", e.target.value)} />
                 </label>
             </div>
 
-            <label>Blood Group:
+            <label>{t("bloodGroup")} :
                 <select value={safe.bloodGroup} onChange={e => update("bloodGroup", e.target.value)}>
-                    <option value="">Select</option>
+                    <option value="">{t("select")}</option>
                     <option>A+</option><option>A-</option>
                     <option>B+</option><option>B-</option>
                     <option>O+</option><option>O-</option>
@@ -327,13 +374,13 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
 
             {/* PHOTO */}
             <label>
-                Upload Photo
+                {t("uploadPhoto")}
                 <input type="file" accept="image/*" onChange={e => handlePhotoFile(e.target.files[0])} />
 
                 {/* <button type="button" onClick={openCamera}>📷 Open Camera</button> */}
 
                 <div className="photo-actions">
-                    <button type="button" onClick={openCamera}>📷 Open Camera</button>
+                    <button type="button" onClick={openCamera}>{t("openCamera")}</button>
                 </div>
             </label>
             {/* 
@@ -358,7 +405,7 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
                 <div className="image-preview">
                     <img src={photoPreview} alt="Preview" />
                     <button type="button" className="remove-btn" onClick={removePhoto}>
-                        ❌ Remove
+                        {t("remove")}
                     </button>
                 </div>
             )}
@@ -369,10 +416,10 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
                     <canvas ref={canvasRef} hidden />
                     <div className="camera-buttons">
                         <button type="button" className="capture-btn" onClick={capturePhoto}>
-                            Capture
+                            {t("capture")}
                         </button>
                         <button type="button" className="remove-btn" onClick={closeCamera}>
-                            Cancel
+                            {t("cancel")}
                         </button>
                     </div>
                 </div>
@@ -380,7 +427,7 @@ const CustomerMasterSection = ({ data = {}, onChange }) => {
 
             {/* SIGNATURE */}
             <label>
-                Upload Signature
+                {t("uploadSignature")}
                 <input type="file" accept="image/*" onChange={e => handleFileChange("signature", e.target.files[0])} />
             </label>
 

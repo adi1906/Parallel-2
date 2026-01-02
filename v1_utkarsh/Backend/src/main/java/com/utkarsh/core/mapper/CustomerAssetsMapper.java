@@ -14,7 +14,7 @@ public class CustomerAssetsMapper {
         CustomerAssets entity = new CustomerAssets();
 
         entity.setAssetId(dto.getAssetId());
-        entity.setCustomerId(dto.getCustomerId());
+//        entity.setCustomerId(dto.getCustomerId());
         entity.setAssetName(dto.getAssetName());
         entity.setAssetValue(dto.getAssetValue());
         entity.setAssetPhoto(dto.getAssetPhoto());
@@ -35,7 +35,7 @@ public class CustomerAssetsMapper {
         CustomerAssetsDto dto = new CustomerAssetsDto();
 
         dto.setAssetId(entity.getAssetId());
-        dto.setCustomerId(entity.getCustomerId());
+//        dto.setCustomerId(entity.getCustomerId());
         dto.setAssetName(entity.getAssetName());
         dto.setAssetValue(entity.getAssetValue());
         dto.setAssetPhoto(entity.getAssetPhoto());

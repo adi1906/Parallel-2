@@ -18,7 +18,7 @@ public class CompanyPartnersMapper {
         entity.setPartnerName(dto.getPartnerName());
         entity.setPanNo(dto.getPanNo());
         entity.setMobileNo(dto.getMobileNo());
-        entity.setHasIndividualAccount(dto.getHasIndividualAccount());
+//        entity.setHasIndividualAccount(dto.getHasIndividualAccount());
 
         return entity;
     }
@@ -33,7 +33,7 @@ public class CompanyPartnersMapper {
         dto.setPartnerName(entity.getPartnerName());
         dto.setPanNo(entity.getPanNo());
         dto.setMobileNo(entity.getMobileNo());
-        dto.setHasIndividualAccount(entity.getHasIndividualAccount());
+//        dto.setHasIndividualAccount(entity.getHasIndividualAccount());
 
         return dto;
     }
