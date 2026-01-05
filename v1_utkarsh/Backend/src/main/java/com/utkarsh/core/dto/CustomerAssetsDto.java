@@ -3,6 +3,8 @@ package com.utkarsh.core.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 public class CustomerAssetsDto {
 
 	 private Integer assetId;
@@ -16,9 +18,12 @@ public class CustomerAssetsDto {
 	    private BigDecimal usableLandGuntha;
 	    private BigDecimal totalLandAcre;
 	    private BigDecimal totalLandGuntha;
+	    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	    private LocalDate eAgreementEndDate;
 	    
-	    public CustomerAssetsDto() {}
+	  
+
+		public CustomerAssetsDto() {}
 
 		public CustomerAssetsDto(Integer assetId, String customerId, String assetName, BigDecimal assetValue,
 				byte[] assetPhoto, BigDecimal annualIncome, BigDecimal netWorth, BigDecimal usableLandAcre,

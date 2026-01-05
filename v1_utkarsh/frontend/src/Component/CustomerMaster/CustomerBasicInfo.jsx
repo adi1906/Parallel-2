@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
  
 const CustomerBasicInfo = ({
   customerType = "Individual",
-  customerId = "",
+  customerId ,
   onTypeChange,
   onIdChange
   
@@ -29,7 +29,6 @@ const CustomerBasicInfo = ({
         <input
           type="text"
           value={customerId}
-          onChange={(e) => onIdChange(e.target.value)}
           disabled
         />
       </label>

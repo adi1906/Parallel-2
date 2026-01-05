@@ -281,6 +281,13 @@ i18n.use(initReactI18next).init({
         wardNo: "Ward No",
         website: "Website",
 
+        GOVT: "Government",
+        PRIVATE: "Private",
+        BUSINESS: "Business",
+        STUDENT: "Student",
+        HOUSEWIFE: "Housewife",
+        OCC1: "Retired",
+        OTHER: "Other",
 
       }
     },
@@ -556,7 +563,13 @@ i18n.use(initReactI18next).init({
         wardNo: "वॉर्ड क्रमांक",
         website: "संकेतस्थळ",
 
-
+        GOVT: "शासकीय",
+        PRIVATE: "खाजगी",
+        BUSINESS: "व्यवसाय",
+        STUDENT: "विद्यार्थी",
+        HOUSEWIFE: "गृहिणी",
+        OCC1: "निवृत्त",
+        OTHER: "इतर",
       }
     }
   },

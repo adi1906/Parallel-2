@@ -1,3 +1,7 @@
+
+
+
+
 /* ================== Layout ================== */
 .login-container {
   background-size: cover;
@@ -11,6 +15,9 @@
   justify-content: center;
 
   padding: 1rem;
+  /* background: linear-gradient(#4e75e9ea,#a675ac); */
+ 
+background: linear-gradient(#F6FBF7,#0B3D2E);
 }
 
 /* ================== Header ================== */
@@ -40,10 +47,12 @@
 .login-card {
   width: 100%;
   max-width: 420px;
-  background: rgba(255, 255, 255, 0.92);
+  /* background: rgba(255, 255, 255, 0.92); */
+  background: #a0cdb4;
   padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(136, 201, 210, 0.621);
+  
 }
 
 /* ================== Status Message ================== */
@@ -259,3 +268,4 @@
     width: 100%;
   }
 }
+

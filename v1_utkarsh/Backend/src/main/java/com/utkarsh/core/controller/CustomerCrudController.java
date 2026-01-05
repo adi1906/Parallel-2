@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.utkarsh.core.dto.CompanyCreateRequestDTO;
 import com.utkarsh.core.dto.CustomerCreateRequest;
+import com.utkarsh.core.dto.CustomerFullViewDto;
 import com.utkarsh.core.dto.CustomerUpdateRequest;
 import com.utkarsh.core.service.CustomerCrudService;
 
@@ -70,4 +71,13 @@ public class CustomerCrudController {
     public ResponseEntity<?> searchByLastName(@PathVariable String lastName) {
         return ResponseEntity.ok(customercrudsevice.searchByLastName(lastName));
     }
+    
+    @GetMapping("/fullCustomer/{customerId}")
+    public ResponseEntity<CustomerFullViewDto> getFullCustomer(
+            @PathVariable String customerId) {
+    	CustomerFullViewDto ct= customercrudsevice.getFullCustomer(customerId);
+    	System.out.println(ct.getAssets());
+        return ResponseEntity.ok(ct);
+    }
+
 }

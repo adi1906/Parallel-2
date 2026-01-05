@@ -566,13 +566,15 @@ const UserRegister = () => {
                 )}
               </label>
 
-              <label>
-                {t("allowExtraTime")}:
+              <label className="checkbox-row">
+                <span>{t("allowExtraTime")}: </span>
                 <input
                   type="checkbox"
                   checked={user.allowExtraTime}
+                  className="allowExtraTime"
                   onChange={(e) => update("allowExtraTime", e.target.checked)}
                 />
+   
               </label>
             </div>
           </>

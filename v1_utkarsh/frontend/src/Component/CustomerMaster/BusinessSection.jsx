@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 
 const BusinessSection = ({ data = {}, onChange }) => {
   const [errors, setErrors] = useState({});
-  const { i18n, t } = useTranslation();
-  const isMarathi = i18n.language === "mr";
+  const {  t } = useTranslation(); //i18n,
+  // const isMarathi = i18n.language === "mr";
   const safe = {
     occupation: data.occupation || "",
     address: data.address || "",
@@ -24,6 +24,16 @@ const BusinessSection = ({ data = {}, onChange }) => {
     setErrors(validationErrors);
   };
 
+  const Occupation = {
+    GOVT: "Government",
+    PRIVATE: "Private",
+    BUSINESS: "Business",
+    STUDENT: "Student",
+    HOUSEWIFE: "Housewife",
+    OCC1: "Retired",
+    OTHER: "Other",
+  };
+
   return (
     <div className="section">
       <h3>{t("businessInformation")}</h3>
@@ -35,9 +45,14 @@ const BusinessSection = ({ data = {}, onChange }) => {
           onChange={(e) => update("occupation", e.target.value)}
         >
           <option value="">{t("select")}</option>
-          <option>{t("farmer")}</option>
+          {/* <option>{t("farmer")}</option>
           <option>{t("business")}</option>
-          <option>{t("service")}</option>
+          <option>{t("service")}</option> */}
+          {Object.keys(Occupation).map((key) => (
+            <option key={key} value={key}>
+              {t(`${key}`)}
+            </option>
+          ))}
         </select>
         {errors.occupation && <span className="error-text">{errors.occupation}</span>}
       </label>
@@ -77,7 +92,7 @@ const BusinessSection = ({ data = {}, onChange }) => {
       </label>
 
       <label>
-       {t("phoneNo2")} :
+        {t("phoneNo2")} :
         <input
           value={safe.phone2}
           onChange={(e) => update("phone2", e.target.value)}

@@ -5,7 +5,8 @@ import java.time.LocalDate;
 public class CustomerMasterDto {
 
 //	private String customerId;
-    private String customerType;
+   
+	private String customerType;
     private String firstName;
     private String middleName;
     private String lastName;

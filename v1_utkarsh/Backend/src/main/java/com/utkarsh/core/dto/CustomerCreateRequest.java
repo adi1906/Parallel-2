@@ -8,16 +8,30 @@ public class CustomerCreateRequest {
 	    private CustomerAddressDto address;
 	    private List<CustomerKycDTO> kyc;
 	    private List<CustomerAssetsDto> assets;
+	    public CustomerOccupationDto occupation;
 	    public CustomerCreateRequest() {}
 
+	    
 		public CustomerCreateRequest(CustomerMasterDto master, CustomerAddressDto address, List<CustomerKycDTO> kyc,
-				List<CustomerAssetsDto> assets) {
+				List<CustomerAssetsDto> assets, CustomerOccupationDto occupation) {
 			super();
 			this.master = master;
 			this.address = address;
 			this.kyc = kyc;
 			this.assets = assets;
+			this.occupation = occupation;
 		}
+
+
+		public CustomerOccupationDto getOccupation() {
+			return occupation;
+		}
+
+
+		public void setOccupation(CustomerOccupationDto occupation) {
+			this.occupation = occupation;
+		}
+
 
 		public CustomerMasterDto getMaster() {
 			return master;

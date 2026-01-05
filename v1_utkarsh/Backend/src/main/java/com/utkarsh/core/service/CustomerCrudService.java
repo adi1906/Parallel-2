@@ -4,6 +4,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.utkarsh.core.dto.CompanyCreateRequestDTO;
 import com.utkarsh.core.dto.CustomerCreateRequest;
+import com.utkarsh.core.dto.CustomerFullViewDto;
 import com.utkarsh.core.dto.CustomerUpdateRequest;
 
 public interface CustomerCrudService {
@@ -28,5 +29,8 @@ public interface CustomerCrudService {
 
 	@Nullable
 	Object createCompanyCustomer(CompanyCreateRequestDTO request);
+
+	@Nullable
+	CustomerFullViewDto getFullCustomer(String customerId);
 
 }

@@ -6,4 +6,6 @@ import com.utkarsh.core.model.CompanyCustomerDetails;
 public interface CompanyCustomerDetailsDao extends JpaRepository<CompanyCustomerDetails, String> {
 
 	CompanyCustomerDetails findTopByOrderByCustomerIdDesc();
+	
+	CompanyCustomerDetails findByCustomerId(String customerId);
 }

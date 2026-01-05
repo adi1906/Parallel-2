@@ -25,7 +25,8 @@ public class CustomerAssetsMapper {
         entity.setTotalLandAcre(dto.getTotalLandAcre());
         entity.setTotalLandGuntha(dto.getTotalLandGuntha());
         entity.setEAgreementEndDate(dto.geteAgreementEndDate());
-
+       
+        
         return entity;
     }
 
@@ -47,6 +48,7 @@ public class CustomerAssetsMapper {
         dto.setTotalLandGuntha(entity.getTotalLandGuntha());
         dto.seteAgreementEndDate(entity.getEAgreementEndDate());
 
+       
         return dto;
     }
 }

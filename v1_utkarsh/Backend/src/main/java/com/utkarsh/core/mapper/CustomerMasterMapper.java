@@ -15,7 +15,7 @@ public class CustomerMasterMapper {
 
 	        CustomerMaster entity = new CustomerMaster();
 
-//	        entity.setCustomerId(dto.getCustomerId());
+	    
 	        entity.setCustomerType(dto.getCustomerType());
 	        entity.setFirstName(dto.getFirstName());
 	        entity.setMiddleName(dto.getMiddleName());

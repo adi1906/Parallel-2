@@ -95,4 +95,7 @@ public class UserCrudController {
 		if(status) return "User deleted successfully";
 		else return "user deletion failed";
 	}
+	
+	
+	
 }

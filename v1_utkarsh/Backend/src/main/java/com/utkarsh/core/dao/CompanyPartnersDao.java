@@ -1,5 +1,7 @@
 package com.utkarsh.core.dao;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -8,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.utkarsh.core.model.CompanyPartners;
 
-public interface CompanyPartnersDao extends JpaRepository<CompanyPartners, Integer> {
+public interface CompanyPartnersDao extends JpaRepository<CompanyPartners, String> {
 
 	void deleteByCustomerId(String customerId);
 	
@@ -26,4 +28,6 @@ public interface CompanyPartnersDao extends JpaRepository<CompanyPartners, Integ
             @Param("panNo") String panNo,
             @Param("mobileNo") String mobileNo
     );
+	
+	 List<CompanyPartners> findByCustomerId(String customerId);
 }

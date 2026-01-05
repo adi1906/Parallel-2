@@ -2,6 +2,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../SessionManagement/authSlice";
 import { useNavigate, Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import "../ComponentCss/Navbar.css";
 
 const Navbar = () => {
   const { user } = useSelector((u) => u.auth);

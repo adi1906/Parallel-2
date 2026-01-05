@@ -13,6 +13,8 @@ import CompanyAddressSection from "./CompanyAddressSection";
 import CompanyKycSection from "./CompanyKycSection";
 import "../../ComponentCss/onboarding.css";
 import { useTranslation } from "react-i18next";
+import CustomerSearch from "./CustomerSearch";
+
 
 
 /* MINIMAL CHANGE: company object expanded */
@@ -22,7 +24,18 @@ const initialFormData = {
   address: { local: {}, permanent: {} },
   business: {},
   kyc: [],
-  assets: {},
+
+  assets: {
+    list: [],
+    annualIncome: "",
+    netWorth: "",
+    usableAcre: "",
+    usableGuntha: "",
+    totalAcre: "",
+    totalGuntha: "",
+    eAgreementDate: ""
+  },
+
   company: {
     panNo: "",
     exciseNo: "",
@@ -39,6 +52,11 @@ const CustomerOnboardingForm = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   // const isMarathi = i18n.language === "mr";
+  const [showSearch, setShowSearch] = useState(false);
+  const [selectedCustomerId, setSelectedCustomerId] = useState(null);
+  const showSubmitBar = formEnabled && !selectedCustomerId;
+
+
   const updateSection = (section, updatedData) => {
     setFormData(prev => ({ ...prev, [section]: updatedData }));
   };
@@ -274,6 +292,152 @@ const CustomerOnboardingForm = () => {
     navigate("/navbar");
   };
 
+
+   
+  const handleCustomerSelect = async (c) => {
+    try {
+      const res = await fetch(
+        `http://localhost:8181/customers/v1/fullCustomer/${c.customerId}`
+      );
+
+      if (!res.ok) throw new Error("Failed to load customer");
+
+      const full = await res.json();
+      console.log(full);
+      setFormData({
+        customerType: full.customerType,
+
+        customerMaster: {
+          customerId: c.customerId,
+          name: {
+            first: full.master?.firstName || "",
+            middle: full.master?.middleName || "",
+            last: full.master?.lastName || ""
+          },
+          fatherHusbandName: full.master?.fatherOrHusbandName,
+          gender: full.master?.gender,
+          dob: full.master?.dateOfBirth,
+          minor: full.master?.isMinor ? "Yes" : "No",
+          parentName: full.master?.parentName,
+          address: full.master?.address,
+          mobile1: full.master?.phoneNo,
+          maritalStatus: full.master?.maritalStatus,
+          education: full.master?.education,
+          religion: full.master?.religion,
+          caste: full.master?.caste,
+          subCaste: full.master?.subCaste,
+          bloodGroup: full.master?.bloodGroup,
+          email: full.master?.emailId,
+          email1: full.master?.emailId1,
+          email2: full.master?.emailId2,
+          pan: full.master?.panCardNo,
+          aadhaar: full.master?.aadhaarCardNo,
+          gst: full.master?.gstNo,
+          introducerId: full.master?.introducerId,
+          photo: full.master?.photoBase64,
+          signature: full.master?.signatureBase64
+        },
+
+        address: {
+          local: {
+            country: full.address?.localCountry || "",
+            state: full.address?.localState || "",
+            district: full.address?.localDistrict || "",
+            taluka: full.address?.localTaluka || "",
+            city: full.address?.localCityOrVillage || "",
+            address: full.address?.localAddress || "",
+            wardNo: full.address?.localWardNo || "",
+            pincode: full.address?.localPincode || "",
+            phone1: full.address?.localPhone1 || "",
+            phone2: full.address?.localPhone2 || "",
+            mobile1: full.address?.localMobile1 || "",
+            mobile2: full.address?.localMobile2 || ""
+          },
+          permanent: {
+            country: full.address?.permanentCountry || "",
+            state: full.address?.permanentState || "",
+            district: full.address?.permanentDistrict || "",
+            taluka: full.address?.permanentTaluka || "",
+            city: full.address?.permanentCityOrVillage || "",
+            address: full.address?.permanentAddress || "",
+            wardNo: full.address?.permanentWardNo || "",
+            pincode: full.address?.permanentPincode || "",
+            phone1: full.address?.permanentPhone1 || "",
+            phone2: full.address?.permanentPhone2 || "",
+            mobile1: full.address?.permanentMobile1 || "",
+            mobile2: full.address?.permanentMobile2 || ""
+          }
+        },
+
+
+        business:  {
+          occupation: full.occupation?.occupationId,
+          address : full.occupation?.occupationAddress,
+          occupationType : full.occupation?.occupationName,
+          email : full.occupation?.occupationEmail,
+          phone1 : full.occupation?.occupationPhone1,
+          phone2 : full.occupation?.occupationPhone2,
+        },
+
+        kyc: full.kyc.map(k => ({
+              // docId: k.docId,
+             name : k.docName,
+              number : k.docNumber,
+             image : k.docPhoto
+            })) || [],
+
+        assets: {
+
+          list: full.assets.map(item=>({
+                name: item.assetName,         
+               amount : item.assetValue, 
+          })) || [],
+
+          annualIncome: full.assets?.[0]?.annualIncome,
+          netWorth: full.assets?.[0]?.netWorth,
+          usableAcre: full.assets?.[0]?.usableLandAcre,
+          usableGuntha: full.assets?.[0]?.usableLandGuntha,
+          totalAcre: full.assets?.[0]?.totalLandAcre,
+          totalGuntha: full.assets?.[0]?.totalLandGuntha,
+          eAgreementDate : full.assets?.[0]?.eAgreementEndDate,
+
+        },
+
+        
+
+        company: full.company || {
+          panNo: "",
+          exciseNo: "",
+          faxNo: "",
+          tanNo: "",
+          salesNo: ""
+        },
+
+        partners: full.partners || []
+      });
+
+      setSelectedCustomerId(c.customerId);
+      setFormEnabled(true);
+      setShowSearch(false);
+
+    } catch (err) {
+      console.error(err);
+      alert("Unable to load full customer data");
+    }
+  };
+
+
+  if (showSearch) {
+    return (
+      <CustomerSearch
+        onBack={() => setShowSearch(false)}
+        onCustomerSelect={handleCustomerSelect}
+      />
+
+    );
+  }
+
+
   return (
     <div className="onboarding-wrapper">
       <form
@@ -372,11 +536,25 @@ const CustomerOnboardingForm = () => {
       </form>
 
       <div className="bottom-actions">
-        {!formEnabled ? (
+        {!showSubmitBar ?(
           <>
             <button type="button" onClick={handleNew}>{t("new")}</button>
-            <button type="button">{t("search")}</button>
-            <button type="button">{t("update")}</button>
+
+            {/* <button type="button">{t("search")}</button> */}
+            <button type="button" onClick={() => setShowSearch(true)}>
+              {t("search")}
+            </button>
+
+            {/* <button type="button">{t("update")}</button> */}
+            <button
+              type="button"
+              disabled={!selectedCustomerId}
+              onClick={() => alert("Update API integration pending")}
+            >
+              {t("update")}
+            </button>
+
+
             <button type="button" className="exit-btn" onClick={handleExit}>{t("close")}</button>
           </>
         ) : (
