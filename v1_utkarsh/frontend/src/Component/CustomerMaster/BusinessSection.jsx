@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { businessSchema } from "../../validation/schemas";
-import { validateObject } from "../../validation/validator";
+import { validateObject ,allowNumberOnly} from "../../validation/validator";
 import { useTranslation } from "react-i18next";
 
 const BusinessSection = ({ data = {}, onChange }) => {
   const [errors, setErrors] = useState({});
-  const {  t } = useTranslation(); //i18n,
-  // const isMarathi = i18n.language === "mr";
+   const { i18n, t } = useTranslation();
+  const isMarathi = i18n.language === "mr";
+
   const safe = {
     occupation: data.occupation || "",
     address: data.address || "",
@@ -38,66 +39,71 @@ const BusinessSection = ({ data = {}, onChange }) => {
     <div className="section">
       <h3>{t("businessInformation")}</h3>
 
-      <label>
-        {t("occupation")} :
-        <select
-          value={safe.occupation}
-          onChange={(e) => update("occupation", e.target.value)}
-        >
-          <option value="">{t("select")}</option>
-          {/* <option>{t("farmer")}</option>
-          <option>{t("business")}</option>
-          <option>{t("service")}</option> */}
-          {Object.keys(Occupation).map((key) => (
-            <option key={key} value={key}>
-              {t(`${key}`)}
-            </option>
-          ))}
-        </select>
-        {errors.occupation && <span className="error-text">{errors.occupation}</span>}
-      </label>
+      <div className="grid-2">
+        <label>
+          {t("occupation")} :
+          <select
+            value={safe.occupation}
+            onChange={(e) => update("occupation", e.target.value)}
+          >
+            <option value="">{t("select")}</option>
+            {Object.keys(Occupation).map((key) => (
+              <option key={key} value={key}>
+                {t(`${key}`)}
+              </option>
+            ))}
+          </select>
+          {errors.occupation && <span className="error-text">{errors.occupation}</span>}
+        </label>
 
-      <label>
-        {t("address")} :
-        <textarea
-          value={safe.address}
-          onChange={(e) => update("address", e.target.value)}
-        />
-        {errors.address && <span className="error-text">{errors.address}</span>}
-      </label>
+        <label>
+          {t("occupationType")} :
+          <input
+            value={safe.occupationType}
+            onChange={(e) => update("occupationType", e.target.value)}
+            className={isMarathi ? "shivaji-font" : ""}
+          />
+        </label>
 
-      <label>
-        {t("occupationType")} :
-        <input
-          value={safe.occupationType}
-          onChange={(e) => update("occupationType", e.target.value)}
-        />
-      </label>
+          <label>
+          {t("address")} :
+          <textarea
+            value={safe.address}
+            onChange={(e) => update("address", e.target.value)}
+            className={isMarathi ? "shivaji-font" : ""}
+          />
+          {errors.address && <span className="error-text">{errors.address}</span>}
+        </label>
 
-      <label>
-        {t("email")} :
-        <input
-          value={safe.email}
-          onChange={(e) => update("email", e.target.value)}
-        />
-        {errors.email && <span className="error-text">{errors.email}</span>}
-      </label>
+        <label>
+          {t("email")} :
+          <input
+            value={safe.email}
+            onChange={(e) => update("email", e.target.value)}
+          />
+          {errors.email && <span className="error-text">{errors.email}</span>}
+        </label>
 
-      <label>
-        {t("phoneNo1")} :
-        <input
-          value={safe.phone1}
-          onChange={(e) => update("phone1", e.target.value)}
-        />
-      </label>
+       
 
-      <label>
-        {t("phoneNo2")} :
-        <input
-          value={safe.phone2}
-          onChange={(e) => update("phone2", e.target.value)}
-        />
-      </label>
+        <label>
+          {t("phoneNo1")} :
+          <input
+            value={safe.phone1}
+            onChange={(e) =>{ if (e.target.value.length <= 10) { update("phone1", e.target.value)}}}
+            onKeyDown={e=>allowNumberOnly(e)}
+          />
+        </label>
+
+        <label>
+          {t("phoneNo2")} :
+          <input
+            value={safe.phone2}
+            onChange={(e) => { if (e.target.value.length <= 10) {update("phone2", e.target.value)}}}
+            onKeyDown={e=>allowNumberOnly(e)}
+          />
+        </label>
+      </div>
     </div>
   );
 };

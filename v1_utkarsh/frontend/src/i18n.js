@@ -289,6 +289,17 @@ i18n.use(initReactI18next).init({
         OCC1: "Retired",
         OTHER: "Other",
 
+        errors: {
+          required: "{{field}} is required",
+          invalidEmail: "Invalid email format",
+          invalidPAN: "Invalid PAN format",
+          invalidDOB: "Invalid date of birth",
+          futureDOB: "Date of birth cannot be in the future",
+          phoneDigits: "Phone number must be 10 digits",
+          aadhaarDigits: "Aadhaar must be 12 digits",
+          numberOnly: "{{field}} must contain only digits"
+        }
+
       }
     },
     mr: {
@@ -570,6 +581,20 @@ i18n.use(initReactI18next).init({
         HOUSEWIFE: "गृहिणी",
         OCC1: "निवृत्त",
         OTHER: "इतर",
+
+        errors: {
+          required: "{{field}} आवश्यक आहे",
+          invalidEmail: "अवैध ईमेल फॉरमॅट",
+          invalidPAN: "अवैध पॅन फॉरमॅट",
+          invalidDOB: "अवैध जन्म तारीख",
+          futureDOB: "जन्म तारीख भविष्यातली असू शकत नाही",
+          phoneDigits: "फोन नंबर 10 अंकांचा असावा",
+          aadhaarDigits: "आधार 12 अंकांचा असावा",
+          numberOnly: "{{field}} मध्ये फक्त अंक असावे"
+        },
+
+
+
       }
     }
   },

@@ -11,7 +11,7 @@ public class CustomerOccupation {
     @Column(name = "OCCUPATION_PK")
     private Integer occupationPk;
 
-    @Column(name = "OCCUPATION_ID", nullable = false)
+    @Column(name = "OCCUPATION_ID")
     private String occupationId;
     
     @Column(name = "OCCUPATION_NAME")

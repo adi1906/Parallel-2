@@ -69,7 +69,7 @@
 /* =========================================================
    SECTION CARD
 ========================================================= */
-.section {
+/* .section {
   background: var(--bg-card);
   padding: 28px;
   margin-bottom: 28px;
@@ -90,8 +90,34 @@
   color: var(--text-dark);
   border-left: 4px solid var(--primary);
   padding-left: 12px;
+} */
+
+
+.section {
+  background: var(--bg-card);
+  padding: 28px;
+  margin: 0 auto 28px; /* center horizontally */
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+
+  max-width: 800px; /* limit horizontal stretch */
+  width: 100%;      /* full width up to max-width */
 }
 
+.section:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.section h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+  border-left: 4px solid var(--primary);
+  padding-left: 12px;
+}
 /* =========================================================
    FORM CONTROLS
 ========================================================= */
@@ -140,10 +166,16 @@ fieldset:disabled {
 /* =========================================================
    GRID SYSTEM
 ========================================================= */
-.row {
+/* .row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 22px;
+} */
+
+.section .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
 }
 
 
@@ -368,3 +400,25 @@ table tr:nth-child(even) {
   color: red;
   font-size: 12px;
 } */
+
+
+.input-error {
+  border: 1px solid red !important;
+}
+
+.error-text {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section {
+    padding: 20px;
+  }
+  .section .row {
+    grid-template-columns: 1fr; /* single column on mobile */
+  }
+}

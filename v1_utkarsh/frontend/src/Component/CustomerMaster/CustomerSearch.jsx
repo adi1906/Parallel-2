@@ -5,9 +5,8 @@ const CustomerSearch = ({ onBack, onCustomerSelect }) => {
   const { i18n, t } = useTranslation();
   const isMarathi = i18n.language === "mr";
 
-  const [searchBy, setSearchBy] = useState("customerId");
+  const [searchBy, setSearchBy] = useState("id");
   const [searchValue, setSearchValue] = useState("");
-  const [status, setStatus] = useState("ALL"); // PASS | UNPASS | ALL
   const [allCustomers, setAllCustomers] = useState([]);
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -23,7 +22,7 @@ const CustomerSearch = ({ onBack, onCustomerSelect }) => {
         const data = await res.json();
         setAllCustomers(data);
         setResults(data);
-        console.log("customer search :",data);
+        console.log("customer search :", data);
       } catch (e) {
         alert(e.message);
       } finally {
@@ -34,34 +33,58 @@ const CustomerSearch = ({ onBack, onCustomerSelect }) => {
     fetchCustomers();
   }, []);
 
-  // Filtering
+  // Filtering == Its Work Fine 
+  // useEffect(() => {
+  //   const filtered = allCustomers.filter((c) => {
+  //     // status filter
+
+
+  //     if (!searchValue.trim()) return true;
+
+  //     if (searchBy === "customerId") {
+  //       const cid = String(c.customerId || "").replace(/^0+/, "");
+  //       const val = searchValue.replace(/^0+/, "");
+  //       return cid === val;
+  //     }
+
+  //     if (searchBy === "name") {
+  //       const fullName = `${c.firstName || ""} ${c.middleName || ""} ${c.lastName || ""}`;
+  //       return fullName.toLowerCase().includes(searchValue.toLowerCase());
+  //     }
+
+  //     return true;
+  //   });
+
+  //   setResults(filtered);
+  // }, [searchBy, searchValue, allCustomers]);
+
+
+  // Modifying for adding Comapany section
   useEffect(() => {
     const filtered = allCustomers.filter((c) => {
-      // status filter
-      if (status !== "ALL" && c.status !== status) return false;
-
       if (!searchValue.trim()) return true;
 
-      if (searchBy === "customerId") {
-        const cid = String(c.customerId || "").replace(/^0+/, "");
-        const val = searchValue.replace(/^0+/, "");
-        return cid === val;
+      if (searchBy === "id") {
+        return String(c.customerId || "")
+          .replace(/^0+/, "")
+          .includes(searchValue.replace(/^0+/, ""));
       }
 
       if (searchBy === "name") {
-        const fullName = `${c.firstName || ""} ${c.middleName || ""} ${c.lastName || ""}`;
-        return fullName.toLowerCase().includes(searchValue.toLowerCase());
+        return `${c.firstName || ""} ${c.middleName || ""} ${c.lastName || ""}`
+          .toLowerCase()
+          .includes(searchValue.toLowerCase());
       }
 
       return true;
     });
 
     setResults(filtered);
-  }, [searchBy, searchValue, status, allCustomers]);
+  }, [searchBy, searchValue, allCustomers]);
+
 
   const handleNew = () => {
     setSearchValue("");
-    setStatus("ALL");
   };
 
   return (
@@ -79,12 +102,13 @@ const CustomerSearch = ({ onBack, onCustomerSelect }) => {
       >
         <label>
           {t("search")}
+
           <select
             value={searchBy}
             onChange={(e) => setSearchBy(e.target.value)}
             style={{ marginLeft: 5 }}
           >
-            <option value="customerId">{t("customerId")}</option>
+            <option value="id">{t("customerId")}</option>
             <option value="name">{t("customerName")}</option>
           </select>
         </label>
@@ -100,35 +124,7 @@ const CustomerSearch = ({ onBack, onCustomerSelect }) => {
         <button onClick={handleNew}>{t("new")}</button>
       </div>
 
-      {/* STATUS */}
-      <div style={{ marginBottom: 10 }}>
-        <label>
-          <input
-            type="radio"
-            checked={status === "PASS"}
-            onChange={() => setStatus("PASS")}
-          />{" "}
-          {t("pass")}
-        </label>
 
-        <label style={{ marginLeft: 15 }}>
-          <input
-            type="radio"
-            checked={status === "UNPASS"}
-            onChange={() => setStatus("UNPASS")}
-          />{" "}
-          {t("unpass")}
-        </label>
-
-        <label style={{ marginLeft: 15 }}>
-          <input
-            type="radio"
-            checked={status === "ALL"}
-            onChange={() => setStatus("ALL")}
-          />{" "}
-          {t("all")}
-        </label>
-      </div>
 
       {/* TABLE */}
       <div style={{ maxHeight: 320, overflowY: "auto", border: "1px solid #999" }}>

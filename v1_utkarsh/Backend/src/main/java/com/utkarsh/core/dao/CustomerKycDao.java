@@ -10,4 +10,6 @@ public interface CustomerKycDao extends JpaRepository<CustomerKyc, Integer> {
 	void deleteByCustomerId(String customerId);
 	
 	List<CustomerKyc> findByCustomerId(String customerId);
+
+	CustomerKyc findByCustomerIdAndDocNumber(String customerId, String docNumber);
 }

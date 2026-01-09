@@ -390,9 +390,8 @@ const UserRegister = () => {
               <label>
                 {t("shortName")}:
                 <input
-                  // className={isMarathi ? "shivaji-font" : ""}
                   value={user.shortName}
-                  onKeyDown={(e) => allowTextOnly(isMarathi)}
+                  onKeyDown={(e) => allowTextOnly(e,isMarathi)}
                   onChange={(e) => {
                     // Only allow up to 2 characters
                     if (e.target.value.length <= 2) {
@@ -430,9 +429,9 @@ const UserRegister = () => {
               <label>
                 {t("userName")}:
                 <input
-                  className={isMarathi ? "shivaji-font" : ""}
                   value={user.userName}
-                  onKeyDown={(e) => allowTextOnly(isMarathi)}
+                  className={isMarathi ? "shivaji-font" : ""}
+                  onKeyDown={(e) => allowTextOnly(e,isMarathi)}
                   onChange={(e) => update("userName", e.target.value)}
                 />
                 {errors.userName && touched.userName && (

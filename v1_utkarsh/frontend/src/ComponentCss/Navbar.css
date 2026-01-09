@@ -2,8 +2,9 @@
 
 /* Main navbar */
 .navbar {
-  background: linear-gradient(90deg, #469f6b, #469f6b) !important;
-  border-bottom: 2px solid #1e8449;
+  background: linear-gradient(90deg, #1e8549,#a0cdb4) !important;
+  /* background: #a0cdb4; */
+  border-bottom: 2px solid #1e8549;
   min-height: 60px;
 }
 

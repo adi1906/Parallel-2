@@ -1,13 +1,16 @@
 import React, { useState } from "react";
 import { assetSchema, assetsSummarySchema } from "../../validation/schemas";
-import { validateObject } from "../../validation/validator";
+import { validateObject,allowNumberOnly } from "../../validation/validator";
 import { useTranslation } from "react-i18next";
 
 const AssetsSection = ({ data = {}, onChange }) => {
   const [asset, setAsset] = useState({ name: "", amount: "" });
-  const [errors, setErrors] = useState({});
+  // const [errors, setErrors] = useState({});
   const [summaryErrors, setSummaryErrors] = useState({});
+  const [editIndex, setEditIndex] = useState(null); // ✅ ADDED
+
   const { t } = useTranslation();
+
   const safe = {
     list: data.list || [],
     annualIncome: data.annualIncome || "",
@@ -18,8 +21,10 @@ const AssetsSection = ({ data = {}, onChange }) => {
     totalGuntha: data.totalGuntha || "",
     eAgreementDate: data.eAgreementDate || "",
     assetPhoto: data.assetPhoto || null
-
   };
+
+  const photoSrc = safe.assetPhoto ? `data:image/*;base64,${safe.assetPhoto}` : null;
+
 
   const updateSummary = (field, value) => {
     const updated = { ...safe, [field]: value };
@@ -30,76 +35,82 @@ const AssetsSection = ({ data = {}, onChange }) => {
   };
 
   const validateAndUpdate = (updated) => {
-  onChange(updated);
-};
+    onChange(updated);
+  };
 
   const fileToBase64 = (file) => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    // reader.onload = () => resolve(reader.result);
-     reader.onload = () => {
-        const result = reader.result.split(",")[1]; // remove "data:image/...;base64,"
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        const result = reader.result.split(",")[1];
         resolve(result);
       };
-    reader.onerror = error => reject(error);
-  });
-};
+      reader.onerror = error => reject(error);
+    });
+  };
 
+  const handlePhotoFile = async (file) => {
+    if (!file) return;
+    const base64 = await fileToBase64(file);
 
-const handlePhotoFile = async (file) => {
-  if (!file) return;
+    validateAndUpdate({
+      ...safe,
+      assetPhoto: base64
+    });
+  };
 
-  const previewUrl = URL.createObjectURL(file);
-  // setPhotoPreview(previewUrl);
-
-  const base64 = await fileToBase64(file);
-
-  validateAndUpdate({
-    ...safe,
-    assetPhoto: base64 // 👈 base64 string instead of File
-  });
-};
-
+  // ✅ UPDATED (ADD + UPDATE SUPPORT)
   const addAsset = () => {
     const validationErrors = validateObject(asset, assetSchema);
-    setErrors(validationErrors);
+    // setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) return;
 
-    const updatedList = [...safe.list, asset];
+    let updatedList = [...safe.list];
+
+    if (editIndex !== null) {
+      updatedList[editIndex] = asset; // 🔁 update
+    } else {
+      updatedList.push(asset); // ➕ add
+    }
+
     onChange({ ...safe, list: updatedList });
 
     setAsset({ name: "", amount: "" });
+    setEditIndex(null);
   };
 
   return (
     <div className="section">
       <h3>{t("assetsSection")}</h3>
 
+      {/* INPUT SECTION */}
       <label>
         {t("assetName")} :
         <input
           value={asset.name}
           onChange={(e) => setAsset({ ...asset, name: e.target.value })}
         />
-        {errors.name && <span className="error-text">{errors.name}</span>}
+        {/* {errors.name && <span className="error-text">{errors.name}</span>} */}
       </label>
 
       <label>
         {t("amount")} :
         <input
           value={asset.amount}
-          onChange={(e) => setAsset({ ...asset, amount: e.target.value })}
+          onChange={(e) => { if (e.target.value.length <= 6) {setAsset({ ...asset, amount: e.target.value })}}}
+          onKeyDown={e=>allowNumberOnly(e)}
         />
-        {errors.amount && <span className="error-text">{errors.amount}</span>}
+        {/* {errors.amount && <span className="error-text">{errors.amount}</span>} */}
       </label>
 
       <button type="button" onClick={addAsset}>
-        {t("add")}
+        {editIndex !== null ? t("update") : t("add")}
       </button>
 
-      <table>
+      {/* TABLE */}
+      <table style={{marginBottom : "10px"}}>
         <thead>
           <tr>
             <th>{t("name")}</th>
@@ -108,7 +119,18 @@ const handlePhotoFile = async (file) => {
         </thead>
         <tbody>
           {safe.list.map((a, i) => (
-            <tr key={i}>
+            <tr
+              key={i}
+              style={{
+                cursor: "pointer",
+                backgroundColor: editIndex === i ? "#eef" : "transparent"
+              }}
+              onClick={() => {
+                setAsset({ name: a.name, amount: a.amount });
+                setEditIndex(i);
+                // setErrors({});
+              }}
+            >
               <td>{a.name}</td>
               <td>{a.amount}</td>
             </tr>
@@ -116,76 +138,85 @@ const handlePhotoFile = async (file) => {
         </tbody>
       </table>
 
-      {/* Summary Fields */}
-      <label>
-        {t("annualIncome")} :
-        <input
-          value={safe.annualIncome}
-          onChange={(e) => updateSummary("annualIncome", e.target.value)}
-        />
-        {summaryErrors.annualIncome && (
-          <span className="error-text">{summaryErrors.annualIncome}</span>
-        )}
-      </label>
+      <div className="grid-2" >
+        {/* SUMMARY SECTION */}
+        <label>
+          {t("annualIncome")} :
+          <input
+            value={safe.annualIncome}
+            onChange={(e) => { if (e.target.value.length <= 10) {updateSummary("annualIncome", e.target.value)}}}
+            onKeyDown={e=>allowNumberOnly(e)}
+          />
+          {summaryErrors.annualIncome && ( <span className="error-text">{summaryErrors.annualIncome}</span>)}
+        </label>
 
-      <label>
-        {t("netWorth")} :
-        <input
-          value={safe.netWorth}
-          onChange={(e) => updateSummary("netWorth", e.target.value)}
-        />
-        {summaryErrors.netWorth && (
-          <span className="error-text">{summaryErrors.netWorth}</span>
-        )}
-      </label>
+        <label>
+          {t("netWorth")} :
+          <input
+            value={safe.netWorth}
+            onChange={(e) => { if (e.target.value.length <= 10) {updateSummary("netWorth", e.target.value)}}}
+            onKeyDown={e=>allowNumberOnly(e)}
+          />
+          {summaryErrors.netWorth && (
+            <span className="error-text">{summaryErrors.netWorth}</span>
+          )}
+        </label>
 
-      <label>
-        {t("usableLandAcre")} :
-        <input
-          value={safe.usableAcre}
-          onChange={(e) => updateSummary("usableAcre", e.target.value)}
-        />
-      </label>
+        <label>
+          {t("usableLandAcre")} :
+          <input
+            value={safe.usableAcre}
+            onChange={(e) => { if (e.target.value.length <= 4) {updateSummary("usableAcre", e.target.value)}}}
+            onKeyDown={e=>allowNumberOnly(e)}
+          />
+        </label>
 
-      <label>
-        {t("usableLandGuntha")} :
-        <input
-          value={safe.usableGuntha}
-          onChange={(e) => updateSummary("usableGuntha", e.target.value)}
-        />
-      </label>
+        <label>
+          {t("usableLandGuntha")} :
+          <input
+            value={safe.usableGuntha}
+            onChange={(e) => { if (e.target.value.length <= 4) {updateSummary("usableGuntha", e.target.value)}}}
+            onKeyDown={e=>allowNumberOnly(e)}
+          />
+        </label>
 
-      <label>
-        {t("totalLandAcre")} :
-        <input
-          value={safe.totalAcre}
-          onChange={(e) => updateSummary("totalAcre", e.target.value)}
-        />
-      </label>
+        <label>
+          {t("totalLandAcre")} :
+          <input
+            value={safe.totalAcre}
+            onChange={(e) => { if (e.target.value.length <= 4) {updateSummary("totalAcre", e.target.value)}}}
+            onKeyDown={e=>allowNumberOnly(e)}
+          />
+        </label>
 
-      <label>
-        {t("totalLandGuntha")} :
-        <input
-          value={safe.totalGuntha}
-          onChange={(e) => updateSummary("totalGuntha", e.target.value)}
-        />
-      </label>
+        <label>
+          {t("totalLandGuntha")} :
+          <input
+            value={safe.totalGuntha}
+            onChange={(e) => { if (e.target.value.length <= 4) {updateSummary("totalGuntha", e.target.value)}}}
+            onKeyDown={e=>allowNumberOnly(e)}
+          />
+        </label>
 
-      <label>
-        {t("eAgreementEndDate")} :
-        <input
-          type="date"
-          value={safe.eAgreementDate}
-          onChange={(e) => updateSummary("eAgreementDate", e.target.value)}
-        />
-      </label>
+        <label>
+          {t("eAgreementEndDate")} :
+          <input
+            type="date"
+            value={safe.eAgreementDate}
+            onChange={(e) => updateSummary("eAgreementDate", e.target.value)}
+          />
+        </label>
 
-      {/* PHOTO */}
-      <label>
-        {t("uploadPhoto")}
-        <input type="file" accept="image/*" onChange={e => handlePhotoFile(e.target.files[0])} />
-
-      </label>
+        {/* PHOTO */}
+        <label>
+          {t("uploadPhoto")}
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => handlePhotoFile(e.target.files[0])}
+          />
+        </label>
+      </div>
     </div>
   );
 };

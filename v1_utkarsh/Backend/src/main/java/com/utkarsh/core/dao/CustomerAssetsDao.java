@@ -10,4 +10,6 @@ public interface CustomerAssetsDao extends JpaRepository<CustomerAssets, Integer
 	void deleteByCustomerId(String customerId);
 	
 	 List<CustomerAssets> findByCustomerId(String customerId);
+
+	 CustomerAssets findByCustomerIdAndAssetName(String customerId, String assetName);
 }

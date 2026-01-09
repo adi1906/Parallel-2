@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { useSelector } from "react-redux";
 import CustomerBasicInfo from "./CustomerBasicInfo";
 import CustomerMasterSection from "./CustomerMasterSection";
 import AddressSection from "./AddressSection";
@@ -14,7 +14,10 @@ import CompanyKycSection from "./CompanyKycSection";
 import "../../ComponentCss/onboarding.css";
 import { useTranslation } from "react-i18next";
 import CustomerSearch from "./CustomerSearch";
-
+import CompanySearch from "./CompanySearch";
+import "../../ComponentCss/CustomerMasterSection.css";
+import { customerMasterSchema, addressSchema } from "../../validation/schemas";
+import { validateObject } from "../../validation/validator";
 
 
 /* MINIMAL CHANGE: company object expanded */
@@ -51,16 +54,34 @@ const CustomerOnboardingForm = () => {
   const [formEnabled, setFormEnabled] = useState(false);
   const navigate = useNavigate();
   const { t } = useTranslation();
-  // const isMarathi = i18n.language === "mr";
   const [showSearch, setShowSearch] = useState(false);
   const [selectedCustomerId, setSelectedCustomerId] = useState(null);
   const showSubmitBar = formEnabled && !selectedCustomerId;
+  const [searchMode, setSearchMode] = useState("customer"); // "customer" or "company"
+  const { user } = useSelector((u) => u.auth);
 
+  const [errors, setErrors] = useState({
+    customerMaster: {},
+    address: {}
+  });
 
   const updateSection = (section, updatedData) => {
     setFormData(prev => ({ ...prev, [section]: updatedData }));
-  };
 
+    if (section === "customerMaster") {
+      setErrors(prev => ({
+        ...prev,
+        customerMaster: validateObject(updatedData, customerMasterSchema)
+      }));
+    }
+
+    if (section === "address") {
+      setErrors(prev => ({
+        ...prev,
+        address: validateObject(updatedData, addressSchema)
+      }));
+    }
+  };
   const updateCustomerType = (value) => {
     setFormData(prev => ({ ...prev, customerType: value }));
   };
@@ -72,23 +93,65 @@ const CustomerOnboardingForm = () => {
     }));
   };
 
-  /*  NEW (SAFE): update company identifiers only */
-  // const updateCompanyFields = (field, value) => {
-  //   setFormData(prev => ({
-  //     ...prev,
-  //     company: {
-  //       ...prev.company,
-  //       [field]: value
-  //     }
-  //   }));
-  // };
+  const hasErrors = (errors) => {
+    return Object.values(errors).some(val => {
+      if (!val) return false;
+      if (typeof val === "string") return val.trim() !== "";
+      if (typeof val === "object") return hasErrors(val);
+      return false;
+    });
+  };
 
+  const isFormValid = () => {
+    if (formData.customerType === "Individual") {
+      const customerErrors = validateObject(
+        formData.customerMaster,
+        customerMasterSchema
+      );
+
+      const addressErrors = validateObject(
+        formData.address,
+        addressSchema
+      );
+
+      return !hasErrors(customerErrors) && !hasErrors(addressErrors);
+    }
+
+    if (formData.customerType === "Company") {
+      return !!formData.company?.name?.trim();
+    }
+
+    return false;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    e.stopPropagation();
 
     if (!formEnabled) return;
+    const customerErrors = validateObject(
+      formData.customerMaster,
+      customerMasterSchema
+    );
+
+    const addressErrors = validateObject(
+      formData.address,
+      addressSchema
+    );
+   console.log("Customer Errors:", customerErrors);
+  console.log("Address Errors:", addressErrors);
+
+ 
+  if (hasErrors(customerErrors) || hasErrors(addressErrors)) {
+    setErrors({ customerMaster: customerErrors, address: addressErrors });
+    alert("Please fix validation errors before submitting.");
+
+    document.querySelector(".input-error")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    return; // ✅ Stop submission
+  }
     if (formData.customerType === "Company") {
       try {
         const response = await fetch(
@@ -212,6 +275,15 @@ const CustomerOnboardingForm = () => {
               permanentMobile1: formData.address?.permanent?.mobile1,
               permanentMobile2: formData.address?.permanent?.mobile2
             },
+            occupation: {
+              occupationId: formData.business?.occupation,
+              occupationName: formData.business?.occupationType,
+              occupationAddress: formData.business?.address,
+              occupationEmail: formData.business?.email,
+              occupationPhone1: formData.business?.phone1,
+              occupationPhone2: formData.business?.phone2
+            },
+
 
             kyc: formData.kyc.map(k => ({
               // docId: k.docId,
@@ -219,26 +291,6 @@ const CustomerOnboardingForm = () => {
               docNumber: k.number,
               docPhoto: k.image
             })),
-
-            // assets: formData.assets ? [{
-            //   assetId: formData.assets.assetId,       // Not available
-
-            //   assetPhoto: formData.assets.assetPhoto, // Not available
-
-            //   list : formData.assets.list.map(lst =>({
-            //     assetName: formData.assets.list.name,   // Not available
-            //     assetValue: formData.assets.list.amount,   // Not available
-            //   })),
-
-
-            //   annualIncome: formData.assets.annualIncome,
-            //   netWorth: formData.assets.netWorth,
-            //   usableLandAcre: formData.assets.usableAcre,
-            //   usableLandGuntha: formData.assets.usableGuntha,
-            //   totalLandAcre: formData.assets.totalAcre,
-            //   totalLandGuntha: formData.assets.totalGuntha,
-            //   eAgreementEndDate: formData.assets.eAgreementDate
-            // }] : []
 
             assets: formData.assets?.list
               ? formData.assets.list.map(item => ({
@@ -292,8 +344,146 @@ const CustomerOnboardingForm = () => {
     navigate("/navbar");
   };
 
+  const handleUpdate = async () => {
 
-   
+    if (!isFormValid()) {
+      const customerErrors = validateObject(formData.customerMaster, customerMasterSchema);
+      const addressErrors = validateObject(formData.address, addressSchema);
+
+      setErrors({
+        customerMaster: customerErrors,
+        address: addressErrors
+      });
+
+      alert("Please fix validation errors before updating");
+      return;
+    }
+
+
+    if (!selectedCustomerId) {
+      alert("No customer selected for update");
+      return;
+    }
+
+    try {
+      let url = `http://localhost:8181/customers/v1/update/${selectedCustomerId}`;
+      let payload = formData.customerType === "Company"
+        ? {
+          userId: user?.userId,
+          officerId: user?.userId,
+          type: formData.customerType,
+          companyDetails: {
+            companyname: formData.company.name,
+            constitutionType: formData.company.constitution,
+            natureOfBusiness: formData.company.nature,
+            dateOfEstablishment: formData.company.estDate,
+            country: formData.address?.permanent?.country,
+            state: formData.address?.permanent?.state,
+            district: formData.address?.permanent?.district,
+            taluka: formData.address?.permanent?.taluka,
+            cityOrVillage: formData.address?.permanent?.city,
+            address: formData.address?.permanent?.address,
+            wardNo: formData.address?.permanent?.wardNo,
+            pincode: formData.address?.permanent?.pincode,
+            phoneNo1: formData.address?.permanent?.phone1,
+            phoneNo2: formData.address?.permanent?.phone2,
+            email: formData.address?.permanent?.email,
+            website: formData.address?.permanent?.website,
+            faxNo: formData.company.faxNo,
+            panCardNo: formData.company.panNo,
+            exciseNo: formData.company.exciseNo,
+            tanNo: formData.company.tanNo,
+            salesNo: formData.company.salesNo,
+          },
+          companyContact: formData.kyc.map((k) => ({
+            kycDocName: k.name,
+            kycDocNumber: k.number,
+            kycDocImage: k.kycDocImage,
+          })),
+          partners: formData.partners.map((p) => ({
+            partnerId: p.customerId,
+            partnerName: p.name,
+            panNo: p.pan,
+            mobileNo: p.mobile,
+          })),
+        }
+        : {
+          userId: user?.userId,
+          officerId: user?.userId,
+          type: formData.customerType,
+          master: {
+
+            firstName: formData.customerMaster?.name?.first,
+            middleName: formData.customerMaster?.name?.middle,
+            lastName: formData.customerMaster?.name?.last,
+            fatherOrHusbandName: formData.customerMaster?.fatherHusbandName,
+            gender: formData.customerMaster?.gender,
+            dateOfBirth: formData.customerMaster?.dob,
+            isMinor: formData.customerMaster?.minor === "Yes",
+            parentName: formData.customerMaster?.parentName,
+            maritalStatus: formData.customerMaster?.maritalStatus,
+            education: formData.customerMaster?.education,
+            religion: formData.customerMaster?.religion,
+            caste: formData.customerMaster?.caste,
+            subCaste: formData.customerMaster?.subCaste,
+            bloodGroup: formData.customerMaster?.bloodGroup,
+            address: formData.customerMaster?.address,
+            phoneNo: formData.customerMaster?.mobile1,
+            emailId: formData.customerMaster?.email,
+            panCardNo: formData.customerMaster?.pan,
+            aadhaarCardNo: formData.customerMaster?.aadhaar,
+            gstNo: formData.customerMaster?.gst,
+            introducerId: formData.customerMaster?.introducerId,
+            photoBase64: formData.customerMaster?.photo,
+            signatureBase64: formData.customerMaster?.signature,
+          },
+          address: formData.address,
+          occupation: {
+            occupationId: formData.business?.occupation,
+            occupationName: formData.business?.occupationType,
+            occupationAddress: formData.business?.address,
+            occupationEmail: formData.business?.email,
+            occupationPhone1: formData.business?.phone1,
+            occupationPhone2: formData.business?.phone2
+          },
+
+          kyc: formData.kyc.map((k) => ({
+            docName: k.name,
+            docNumber: k.number,
+            docPhoto: k.image,
+          })),
+        };
+
+      const response = await fetch(url, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      console.log(response);
+      if (!response.ok) {
+        const text = await response.text();
+        console.error("Update failed:", text);
+        alert("Update failed ❌");
+        return;
+      }
+
+      // Only parse JSON if there is content
+      const contentLength = response.headers.get("content-length");
+      if (contentLength && parseInt(contentLength) > 0) {
+        const result = await response.json();
+        console.log("Update successful:", result);
+      } else {
+        console.log("Update successful: no content returned");
+      }
+
+      alert("Customer updated successfully ✅");
+      setFormEnabled(false);
+    } catch (err) {
+      console.error("Update error:", err);
+      alert("Unable to update customer");
+    }
+  };
+
   const handleCustomerSelect = async (c) => {
     try {
       const res = await fetch(
@@ -368,29 +558,27 @@ const CustomerOnboardingForm = () => {
             mobile2: full.address?.permanentMobile2 || ""
           }
         },
-
-
-        business:  {
+        business: {
           occupation: full.occupation?.occupationId,
-          address : full.occupation?.occupationAddress,
-          occupationType : full.occupation?.occupationName,
-          email : full.occupation?.occupationEmail,
-          phone1 : full.occupation?.occupationPhone1,
-          phone2 : full.occupation?.occupationPhone2,
+          address: full.occupation?.occupationAddress,
+          occupationType: full.occupation?.occupationName,
+          email: full.occupation?.occupationEmail,
+          phone1: full.occupation?.occupationPhone1,
+          phone2: full.occupation?.occupationPhone2,
         },
 
         kyc: full.kyc.map(k => ({
-              // docId: k.docId,
-             name : k.docName,
-              number : k.docNumber,
-             image : k.docPhoto
-            })) || [],
+          // docId: k.docId,
+          name: k.docName,
+          number: k.docNumber,
+          image: k.docPhoto
+        })) || [],
 
         assets: {
 
-          list: full.assets.map(item=>({
-                name: item.assetName,         
-               amount : item.assetValue, 
+          list: full.assets.map(item => ({
+            name: item.assetName,
+            amount: item.assetValue,
           })) || [],
 
           annualIncome: full.assets?.[0]?.annualIncome,
@@ -399,12 +587,9 @@ const CustomerOnboardingForm = () => {
           usableGuntha: full.assets?.[0]?.usableLandGuntha,
           totalAcre: full.assets?.[0]?.totalLandAcre,
           totalGuntha: full.assets?.[0]?.totalLandGuntha,
-          eAgreementDate : full.assets?.[0]?.eAgreementEndDate,
+          eAgreementDate: full.assets?.[0]?.eAgreementEndDate,
 
         },
-
-        
-
         company: full.company || {
           panNo: "",
           exciseNo: "",
@@ -426,149 +611,265 @@ const CustomerOnboardingForm = () => {
     }
   };
 
+  const handleCompanySelect = async (company) => {
+    try {
+      const res = await fetch(
+        `http://localhost:8181/customers/v1/fullCompany/${company.customerId}`
+      );
 
-  if (showSearch) {
-    return (
-      <CustomerSearch
-        onBack={() => setShowSearch(false)}
-        onCustomerSelect={handleCustomerSelect}
-      />
+      if (!res.ok) throw new Error("Failed to load customer");
 
-    );
-  }
+      const data = await res.json();
 
+      console.log("Company Name:", data.companyDetails.tanNo);
+
+      setFormData((prev) => ({
+        ...prev,
+        customerType: "Company",
+        customerMaster: { customerId: company.customerId },
+
+        company: {
+          ...prev.company,
+          name: data.companyDetails.companyname || "",
+          constitution: data.companyDetails.constitutionType || "",
+          nature: data.companyDetails.natureOfBusiness || "",
+          estDate: data.companyDetails.dateOfEstablishment || "",
+
+          panNo: data.companyDetails?.panCardNo || "",
+          exciseNo: data.companyDetails?.exciseNo || "",
+          faxNo: data.companyDetails?.faxNo || "",
+          tanNo: data.companyDetails?.tanNo || "",
+          salesNo: data.companyDetails?.salesNo || ""
+
+        },
+
+        address: {
+          ...prev.address,
+          permanent: {
+            country: data.companyDetails.country || "",
+            state: data.companyDetails.state || "",
+            district: data.companyDetails.district || "",
+            taluka: data.companyDetails.taluka || "",
+            city: data.companyDetails.cityOrVillage || "",
+            address: data.companyDetails.address || "",
+            wardNo: data.companyDetails.wardNo || "",
+            pincode: data.companyDetails.pincode || "",
+            phone1: data.companyDetails.phoneNo1 || "",
+            phone2: data.companyDetails.phoneNo2 || "",
+            email: data.companyDetails.email || "",
+            website: data.companyDetails.website || ""
+          }
+        },
+
+        kyc: data.companyContact?.map(k => ({
+          name: k.kycDocName,
+          number: k.kycDocNumber,
+          kycDocImage: k.kycDocImage
+        })) || [],
+
+        // partners: data.partners || []
+
+        partners: data.partners.map(p => ({
+          customerId: p.partnerId,
+          name: p.partnerName,
+          pan: p.panNo,
+          mobile: p.mobileNo
+        })) || []
+
+      }));
+
+      setSelectedCustomerId(company.customerId);
+      setFormEnabled(true);
+      setShowSearch(false);
+
+    } catch (err) {
+      console.error(err);
+      alert("Unable to load full customer data");
+    }
+  };
 
   return (
     <div className="onboarding-wrapper">
-      <form
-        id="onboarding-form"
-        className="onboarding-form"
-        onSubmit={handleSubmit}
-        noValidate
-        autoComplete="off"
-      >
 
+      {showSearch && (
+        <div style={{ margin: 10 }}>
+          {/* === Search Mode Selector (Always Visible) === */}
+          <div style={{ padding: 10, border: "1px solid #ccc", marginBottom: 10 }}>
+            <strong>{t("search")}:</strong>
 
-        <fieldset
-          key={formEnabled ? "enabled" : "disabled"}
-          disabled={!formEnabled}
+            <label style={{ marginLeft: 10 }}>
+              <input
+                type="radio"
+                name="searchMode"
+                value="customer"
+                checked={searchMode === "customer"}
+                onChange={() => setSearchMode("customer")}
+              />
+              {t("individual")}
+            </label>
+
+            <label style={{ marginLeft: 10 }}>
+              <input
+                type="radio"
+                name="searchMode"
+                value="company"
+                checked={searchMode === "company"}
+                onChange={() => setSearchMode("company")}
+              />
+              {t("company")}
+            </label>
+
+            <button
+              style={{ marginLeft: 10 }}
+              onClick={() => setShowSearch(false)}
+            >
+              {t("close")}
+            </button>
+          </div>
+
+          {/* === Render Component Based on Selection === */}
+          {searchMode === "customer" && (
+            <CustomerSearch
+              onBack={() => setShowSearch(false)}
+              onCustomerSelect={handleCustomerSelect}
+            />
+          )}
+
+          {searchMode === "company" && (
+            <CompanySearch
+              onBack={() => setShowSearch(false)}
+              onCompanySelect={handleCompanySelect}
+            />
+          )}
+        </div>
+      )}
+
+      {!showSearch && (
+        <form
+          id="onboarding-form"
+          className="onboarding-form"
+          onSubmit={handleSubmit}
+          noValidate
+          autoComplete="off"
         >
 
-          <CustomerBasicInfo
-            customerType={formData.customerType}
-            customerId={formData.customerMaster.customerId}
-            onTypeChange={updateCustomerType}
-            onIdChange={updateCustomerId}
-          />
 
-          {formData.customerType === "Individual" && (
+          <fieldset
+            key={formEnabled ? "enabled" : "disabled"}
+            disabled={!formEnabled}
+          >
+
+            <CustomerBasicInfo
+              customerType={formData.customerType}
+              customerId={formData.customerMaster.customerId}
+              onTypeChange={updateCustomerType}
+              onIdChange={updateCustomerId}
+            />
+
+            {formData.customerType === "Individual" && (
+              <>
+                <CustomerMasterSection
+                  data={formData.customerMaster}
+                  onChange={(u) => updateSection("customerMaster", u)}
+                  errors={errors.customerMaster}
+                />
+
+
+
+                <AddressSection
+                  data={formData.address}
+                  onChange={(u) => updateSection("address", u)}
+                  errors={errors.address}
+                />
+                <BusinessSection
+                  data={formData.business}
+                  onChange={(u) => updateSection("business", u)}
+                />
+                <KYCSection
+                  data={formData.kyc}
+                  onChange={(u) => updateSection("kyc", u)}
+                />
+                <AssetsSection
+                  data={formData.assets}
+                  onChange={(u) => updateSection("assets", u)}
+                />
+              </>
+            )}
+
+            {formData.customerType === "Company" && (
+              <>
+                <CompanyDetailsSection
+                  data={formData.company}
+                  onChange={(u) => updateSection("company", u)}
+                />
+                <CompanyAddressSection
+                  data={formData.address}
+                  onChange={(u) => updateSection("address", u)}
+                />
+
+                <CompanyKycSection
+                  data={formData.kyc}
+                  companyData={formData.company}
+                  onChange={(updated) => updateSection("kyc", updated)}
+                  onCompanyChange={(companyData) =>
+                    updateSection("company", {
+                      ...formData.company,
+                      ...companyData
+                    })
+                  }
+                />
+                <PartnerSection
+                  data={formData.partners}
+                  onChange={(u) => updateSection("partners", u)}
+                />
+              </>
+            )}
+          </fieldset>
+        </form>
+      )}
+
+      {!showSearch && (
+
+        <div className="bottom-actions">
+          {!showSubmitBar ? (
             <>
-              <CustomerMasterSection
-                data={formData.customerMaster}
-                onChange={(u) => updateSection("customerMaster", u)}
-              />
-              <AddressSection
-                data={formData.address}
-                onChange={(u) => updateSection("address", u)}
-              />
-              <BusinessSection
-                data={formData.business}
-                onChange={(u) => updateSection("business", u)}
-              />
-              <KYCSection
-                data={formData.kyc}
-                onChange={(u) => updateSection("kyc", u)}
-              />
-              <AssetsSection
-                data={formData.assets}
-                onChange={(u) => updateSection("assets", u)}
-              />
+              <button type="button" onClick={handleNew} >{t("new")}</button>
+
+
+
+              <button
+                type="button"
+                onClick={() => setShowSearch(prev => !prev)}
+              >
+                {t("search")}
+              </button>
+
+
+              <button type="button" disabled={!selectedCustomerId} onClick={handleUpdate}>
+                {t("update")}
+              </button>
+
+
+
+
+              <button type="button" className="exit-btn" onClick={handleExit}>{t("close")}</button>
+            </>
+          ) : (
+            <>
+              <button type="submit" form="onboarding-form" className="submit-btn" >
+                {t("submit")}
+              </button>
+              <button type="button" className="cancel-btn" onClick={handleCancel}>
+                {t("cancel")}
+              </button>
             </>
           )}
 
-          {formData.customerType === "Company" && (
-            <>
-              <CompanyDetailsSection
-                data={formData.company}
-                onChange={(u) => updateSection("company", u)}
-              />
-              <CompanyAddressSection
-                data={formData.address}
-                onChange={(u) => updateSection("address", u)}
-              />
+        </div>
+      )}
 
-              {/*  ONLY CHANGE HERE */}
-              {/*<CompanyKycSection
-                data={formData.kyc}
-                companyData={formData.company}
-                onChange={(u) => updateSection("kyc", u)}
-                onCompanyChange={updateCompanyFields}
-              />*/}
-
-              <CompanyKycSection
-                data={formData.kyc}
-                onChange={(updated) => updateSection("kyc", updated)}
-                onCompanyChange={(companyData) =>
-                  updateSection("company", {
-                    ...formData.company,
-                    ...companyData
-                  })
-                }
-              />
-
-              {/* <CompanyKycSection
-                data={formData.kyc}
-                companyData={formData.company}
-                onChange={(updatedKyc) => updateSection("kyc", updatedKyc)}
-                onCompanyChange={(companyIds) =>
-                  updateSection("company", { ...formData.company, ...companyIds })
-                }
-              /> */}
-
-
-              <PartnerSection
-                data={formData.partners}
-                onChange={(u) => updateSection("partners", u)}
-              />
-            </>
-          )}
-        </fieldset>
-      </form>
-
-      <div className="bottom-actions">
-        {!showSubmitBar ?(
-          <>
-            <button type="button" onClick={handleNew}>{t("new")}</button>
-
-            {/* <button type="button">{t("search")}</button> */}
-            <button type="button" onClick={() => setShowSearch(true)}>
-              {t("search")}
-            </button>
-
-            {/* <button type="button">{t("update")}</button> */}
-            <button
-              type="button"
-              disabled={!selectedCustomerId}
-              onClick={() => alert("Update API integration pending")}
-            >
-              {t("update")}
-            </button>
-
-
-            <button type="button" className="exit-btn" onClick={handleExit}>{t("close")}</button>
-          </>
-        ) : (
-          <>
-            <button type="submit" form="onboarding-form" className="submit-btn">
-              {t("submit")}
-            </button>
-            <button type="button" className="cancel-btn" onClick={handleCancel}>
-              {t("cancel")}
-            </button>
-          </>
-        )}
-      </div>
     </div>
+
   );
 };
 

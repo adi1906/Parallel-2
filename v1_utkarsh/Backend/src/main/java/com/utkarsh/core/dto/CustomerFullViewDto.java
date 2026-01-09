@@ -25,12 +25,9 @@ public class CustomerFullViewDto {
     private CustomerOccupationDto occupation;
 
     // Only for Company customers
-//    private CompanyDetailsDto company;
-//    private List<PartnerDto> partners;
-
-    public CustomerFullViewDto() {}
-
+   
 	
+    public CustomerFullViewDto() {}
 	
 
 	public CustomerFullViewDto(String customerType, CustomerMasterDto master, CustomerAddressDto address,
@@ -42,9 +39,8 @@ public class CustomerFullViewDto {
 		this.kyc = kyc;
 		this.assets = assets;
 		this.occupation = occupation;
+		
 	}
-
-
 
 
 	public CustomerOccupationDto getOccupation() {

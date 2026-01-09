@@ -6,8 +6,6 @@ export const validateField = (value, rules = []) => {
   }
   return "";
 };
-
-
 // ✅ Common reusable rules
 export const required = (msg = "This field is required") => (value) =>
   !value ? msg : "";
@@ -53,12 +51,23 @@ export const ageValidator = (minAge, msg) => (dob) => {
 export const allowTextOnly = (e, isMarathi = false) => {
   const allowedKeys = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab", "Enter"];
   if (allowedKeys.includes(e.key)) return;
-if (isMarathi) {
+
+  // Block numbers always
   if (/^[0-9]$/.test(e.key)) {
     e.preventDefault();
-  }else {
-  if (!/^[a-zA-Z\s]$/.test(e.key)) e.preventDefault();
-}
+    return;
+  }
+
+  if (isMarathi) {
+    // If using Shivaji01 font, allow Latin letters (they render as Marathi glyphs)
+    if (!/^[a-zA-Z\s]$/.test(e.key)) {
+      e.preventDefault();
+    }
+  } else {
+    // English mode: allow Latin letters + space
+    if (!/^[a-zA-Z\s]$/.test(e.key)) {
+      e.preventDefault();
+    }
   }
 };
 
@@ -70,21 +79,90 @@ export const allowNumberOnly = (e) => {
     e.preventDefault();
   }
 };
-
-
 //  Validate an entire object (supports nested objects)
+// export const validateObject = (data, schema) => {
+//   const errors = {};
+
+//   for (let key in schema) {
+//     if (typeof schema[key] === "object" && !Array.isArray(schema[key])) {
+//       errors[key] = validateObject(data[key] || {}, schema[key]);
+//     } else {
+//       const rules = schema[key];
+//       const error = validateField(data[key], rules);
+//       if (error) errors[key] = error;
+//     }
+//   }
+
+//   return errors;
+// };
+// export const validateObject = (data, schema) => {
+//   const errors = {};
+
+//   const validateField = (value, rules) => {
+//     if (rules.required && (!value || value.toString().trim() === "")) {
+//       return rules.message || "This field is required";
+//     }
+
+//     if (rules.pattern && value) {
+//       if (!rules.pattern.test(value)) {
+//         return rules.patternMessage || "Invalid format";
+//       }
+//     }
+
+//     return null;
+//   };
+
+//   const walk = (dataNode, schemaNode, errorNode) => {
+//     Object.keys(schemaNode).forEach((key) => {
+//       const rule = schemaNode[key];
+
+//       // 🔹 Nested fields (like name.fields)
+//       if (rule.fields) {
+//         errorNode[key] = {};
+//         walk(
+//           dataNode?.[key] || {},
+//           rule.fields,
+//           errorNode[key]
+//         );
+
+//         // Remove empty nested error object
+//         if (Object.keys(errorNode[key]).length === 0) {
+//           delete errorNode[key];
+//         }
+//       }
+//       // 🔹 Normal field
+//       else {
+//         const error = validateField(dataNode?.[key], rule);
+//         if (error) {
+//           errorNode[key] = error;
+//         }
+//       }
+//     });
+//   };
+
+//   walk(data, schema, errors);
+//   return errors;
+// };
 export const validateObject = (data, schema) => {
   const errors = {};
 
-  for (let key in schema) {
-    if (typeof schema[key] === "object" && !Array.isArray(schema[key])) {
-      errors[key] = validateObject(data[key] || {}, schema[key]);
-    } else {
-      const rules = schema[key];
-      const error = validateField(data[key], rules);
-      if (error) errors[key] = error;
-    }
-  }
+  const walk = (dataNode, schemaNode, errorNode) => {
+    Object.keys(schemaNode).forEach((key) => {
+      const validator = schemaNode[key];
 
+      // Nested fields (like name.first, name.last)
+      if (validator && typeof validator === "object" && !("length" in validator)) {
+        errorNode[key] = {};
+        walk(dataNode?.[key] || {}, validator, errorNode[key]);
+        if (Object.keys(errorNode[key]).length === 0) delete errorNode[key];
+      } else if (typeof validator === "function") {
+        // Run validator function
+        const error = validator(dataNode?.[key]);
+        if (error) errorNode[key] = error;
+      }
+    });
+  };
+
+  walk(data, schema, errors);
   return errors;
 };

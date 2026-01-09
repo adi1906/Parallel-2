@@ -51,4 +51,42 @@ public class CustomerAssetsMapper {
        
         return dto;
     }
+    
+    public void updateEntity(
+            CustomerAssetsDto dto,
+            CustomerAssets entity) {
+
+        if (dto == null || entity == null) return;
+
+        if (dto.getAssetName() != null)
+            entity.setAssetName(dto.getAssetName());
+
+        if (dto.getAssetValue() != null)
+            entity.setAssetValue(dto.getAssetValue());
+
+        if (dto.getAssetPhoto() != null)
+            entity.setAssetPhoto(dto.getAssetPhoto());
+
+        if (dto.getAnnualIncome() != null)
+            entity.setAnnualIncome(dto.getAnnualIncome());
+
+        if (dto.getNetWorth() != null)
+            entity.setNetWorth(dto.getNetWorth());
+
+        if (dto.getUsableLandAcre() != null)
+            entity.setUsableLandAcre(dto.getUsableLandAcre());
+
+        if (dto.getUsableLandGuntha() != null)
+            entity.setUsableLandGuntha(dto.getUsableLandGuntha());
+
+        if (dto.getTotalLandAcre() != null)
+            entity.setTotalLandAcre(dto.getTotalLandAcre());
+
+        if (dto.getTotalLandGuntha() != null)
+            entity.setTotalLandGuntha(dto.getTotalLandGuntha());
+
+        if (dto.geteAgreementEndDate() != null)
+            entity.setEAgreementEndDate(dto.geteAgreementEndDate());
+    }
+
 }

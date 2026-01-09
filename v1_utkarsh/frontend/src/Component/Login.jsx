@@ -68,7 +68,7 @@ const Login = () => {
         dispatch(loginSuccess(data));
         // setStatusMessage("✅ Login successful! Redirecting...");
          setStatusMessage(t("loginSuccess"));
-
+         
         setTimeout(() => navigate("/navbar"), 500);
       }
 

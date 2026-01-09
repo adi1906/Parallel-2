@@ -2,7 +2,9 @@ package com.utkarsh.core.service;
 
 import org.jspecify.annotations.Nullable;
 
+import com.utkarsh.core.dto.AddressDto;
 import com.utkarsh.core.dto.CompanyCreateRequestDTO;
+import com.utkarsh.core.dto.CompanyFullViewDto;
 import com.utkarsh.core.dto.CustomerCreateRequest;
 import com.utkarsh.core.dto.CustomerFullViewDto;
 import com.utkarsh.core.dto.CustomerUpdateRequest;
@@ -32,5 +34,15 @@ public interface CustomerCrudService {
 
 	@Nullable
 	CustomerFullViewDto getFullCustomer(String customerId);
+
+	@Nullable
+	Object getAllCompanys();
+
+	CompanyFullViewDto getFullCompanyData(String customerId);
+
+	@Nullable
+	AddressDto getAllAddress();
+
+	
 
 }

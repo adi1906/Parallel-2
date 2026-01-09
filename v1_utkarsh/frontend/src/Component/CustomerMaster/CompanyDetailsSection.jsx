@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { companySchema } from "../../validation/schemas";
-import { validateObject } from "../../validation/validator";
+import { allowTextOnly, validateObject } from "../../validation/validator";
 import { useTranslation } from "react-i18next";
 
 const CompanyDetailsSection = ({ data, onChange }) => {
   const [errors, setErrors] = useState({});
-  const { t } = useTranslation();
+   const { i18n, t } = useTranslation();
+  const isMarathi = i18n.language === "mr";
   const safe = {
     name: data.name || "",
     constitution: data.constitution || "",
@@ -28,6 +29,8 @@ const CompanyDetailsSection = ({ data, onChange }) => {
         <input
           value={safe.name}
           onChange={(e) => update("name", e.target.value)}
+          onKeyDown={e=>{allowTextOnly(e)}}
+          className={isMarathi ? "shivaji-font" : ""}
         />
       </label>
 
@@ -36,6 +39,7 @@ const CompanyDetailsSection = ({ data, onChange }) => {
         <select
           value={safe.constitution}
           onChange={(e) => update("constitution", e.target.value)}
+          className={isMarathi ? "shivaji-font" : ""}
         >
           <option value="">{t("select")}</option>
           <option>{t("soleProprietorship")}</option>
@@ -49,6 +53,8 @@ const CompanyDetailsSection = ({ data, onChange }) => {
         <input
           value={safe.nature}
           onChange={(e) => update("nature", e.target.value)}
+          className={isMarathi ? "shivaji-font" : ""}
+          onKeyDown={e=>allowTextOnly(e,isMarathi)}
         />
       </label>
 

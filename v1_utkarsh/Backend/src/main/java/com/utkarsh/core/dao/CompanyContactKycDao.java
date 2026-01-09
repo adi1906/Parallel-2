@@ -1,5 +1,8 @@
 package com.utkarsh.core.dao;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -23,4 +26,11 @@ public interface CompanyContactKycDao extends JpaRepository<CompanyContactKyc, S
 	            @Param("docNumber") String docNumber,
 	            @Param("docImage") byte[] docImage
 	    );
+	 
+	 Optional<CompanyContactKyc> findByCustomerIdAndKycDocNumber(
+		        String customerId,
+		        String kycDocNumber
+		    );
+
+	 List<CompanyContactKyc> findByCustomerId(String customerId);
 }

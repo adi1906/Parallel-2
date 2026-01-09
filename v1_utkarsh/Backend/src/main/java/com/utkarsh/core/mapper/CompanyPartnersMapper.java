@@ -18,7 +18,6 @@ public class CompanyPartnersMapper {
         entity.setPartnerName(dto.getPartnerName());
         entity.setPanNo(dto.getPanNo());
         entity.setMobileNo(dto.getMobileNo());
-//        entity.setHasIndividualAccount(dto.getHasIndividualAccount());
 
         return entity;
     }
@@ -33,8 +32,25 @@ public class CompanyPartnersMapper {
         dto.setPartnerName(entity.getPartnerName());
         dto.setPanNo(entity.getPanNo());
         dto.setMobileNo(entity.getMobileNo());
-//        dto.setHasIndividualAccount(entity.getHasIndividualAccount());
 
         return dto;
+    }
+    
+    /* ================= UPDATE (SAFE) ================= */
+    public void updateEntity(
+            CompanyPartnersDto dto,
+            CompanyPartners entity) {
+
+        if (dto == null || entity == null) return;
+
+        // NEVER overwrite IDs blindly
+        if (dto.getPartnerName() != null)
+            entity.setPartnerName(dto.getPartnerName());
+
+        if (dto.getPanNo() != null)
+            entity.setPanNo(dto.getPanNo());
+
+        if (dto.getMobileNo() != null)
+            entity.setMobileNo(dto.getMobileNo());
     }
 }

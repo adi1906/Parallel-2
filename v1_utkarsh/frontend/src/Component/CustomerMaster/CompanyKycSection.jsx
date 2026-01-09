@@ -1,62 +1,45 @@
-import React, { useState, useEffect } from "react";
+import React, { useState , useEffect} from "react";
 import { kycSchema } from "../../validation/schemas";
-import { validateObject } from "../../validation/validator";
+import { allowNumberOnly, validateObject } from "../../validation/validator";
 import "../../ComponentCss/onboarding.css";
 import { useTranslation } from "react-i18next";
 
 const CompanyKycSection = ({
-  data,              // KYC documents array
-  onChange,          // updates KYC documents
-  companyData,       //  NEW: company-level object from parent
-  onCompanyChange    //  NEW: updates company-level object
+  data = [],
+  onChange,
+  companyData,
+  onCompanyChange
 }) => {
+  const { t } = useTranslation();
 
-  /* =====================================================
-      Company-level identification fields
-     ===================================================== */
+  /* ================= Company Identifiers ================= */
   const [companyIds, setCompanyIds] = useState({
-    panNo: "",
-    exciseNo: "",
-    faxNo: "",
-    tanNo: "",
-    salesNo: ""
+    panNo: companyData?.panNo || "",
+    exciseNo: companyData?.exciseNo || "",
+    faxNo: companyData?.faxNo || "",
+    tanNo: companyData?.tanNo || "",
+    salesNo: companyData?.salesNo || ""
   });
 
-  const { i18n, t } = useTranslation();
-  const isMarathi = i18n.language === "mr";
-
-  /* =====================================================
-      Sync local companyIds with parent object
-     ===================================================== */
-  // useEffect(() => {
-  //   if (onCompanyChange) {
-  //     onCompanyChange({
-  //       ...companyData,
-  //       companyIds //  merged properly
-  //     });
-  //   }
-  // }, [companyIds]);
-
-//   useEffect(() => {
-//   if (onCompanyChange) {
-//     onCompanyChange(companyIds); // send only updated ids
-//   }
-// }, [companyIds, onCompanyChange]);
+  useEffect(() => {
+  if (companyData) {
+    setCompanyIds({
+      panNo: companyData.panNo || "",
+      exciseNo: companyData.exciseNo || "",
+      faxNo: companyData.faxNo || "",
+      tanNo: companyData.tanNo || "",
+      salesNo: companyData.salesNo || ""
+    });
+  }
+}, [companyData]);
 
   const handleCompanyChange = (field, value) => {
-    setCompanyIds(prev => ({
-      ...prev,
-      [field]: value
-    }));
     const updated = { ...companyIds, [field]: value };
-  setCompanyIds(updated);
-
-  if (onCompanyChange) onCompanyChange(updated); // only here
+    setCompanyIds(updated);
+    onCompanyChange && onCompanyChange(updated);
   };
 
-  /* =====================================================
-      Existing KYC document logic (UNCHANGED)
-     ===================================================== */
+  /* ================= KYC State ================= */
   const [entry, setEntry] = useState({
     name: "",
     number: "",
@@ -64,105 +47,81 @@ const CompanyKycSection = ({
   });
 
   const [errors, setErrors] = useState({});
+  const [editIndex, setEditIndex] = useState(null);
 
   const updateEntry = (field, value) => {
     const updated = { ...entry, [field]: value };
     setEntry(updated);
-
-    const validationErrors = validateObject(updated, kycSchema);
-    setErrors(validationErrors);
+    setErrors(validateObject(updated, kycSchema));
   };
 
-  const addKyc = () => {
+  const addOrUpdateKyc = () => {
     const validationErrors = validateObject(entry, kycSchema);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) return;
 
-    // 🔹 Only KYC documents are added here (correct)
-    onChange([...data, entry]);
+    const updatedList = [...data];
 
-    setEntry({ name: "", number: "", image: null });
+    if (editIndex !== null) {
+      updatedList[editIndex] = entry; // 🔁 UPDATE
+    } else {
+      updatedList.push(entry); // ➕ ADD
+    }
+
+    onChange(updatedList);
+    resetEntry();
+  };
+
+  const resetEntry = () => {
+    setEntry({ name: "", number: "", kycDocImage: null });
+    setEditIndex(null);
+    setErrors({});
   };
 
   const handleImage = async (file) => {
     if (!file) return;
-    const base64 = await toBase64(file); // Converts file to Base64
-    updateEntry("kycDocImage", base64);   // Save actual Base64, not filename
+    const base64 = await toBase64(file);
+    updateEntry("kycDocImage", base64);
   };
+
   const toBase64 = (file) =>
     new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.readAsDataURL(file);
-      reader.onload = () => {
-        const result = reader.result.split(",")[1]; // remove "data:image/...;base64,"
-        resolve(result);
-      };
+      reader.onload = () => resolve(reader.result.split(",")[1]);
       reader.onerror = reject;
     });
 
   return (
     <div className="section">
 
-      {/* =====================================================
-          Company Identification Details
-         ===================================================== */}
+      {/* ================= Company Details ================= */}
       <h3>{t("companyDetails")}</h3>
 
       <div className="grid-2">
-        <label>
-          {t("panNo")}.
-          <input
-            value={companyIds.panNo}
-            onChange={(e) => handleCompanyChange("panNo", e.target.value)}
-          />
-        </label>
-
-        <label>
-          {t("exciseNo")}.
-          <input
-            value={companyIds.exciseNo}
-            onChange={(e) => handleCompanyChange("exciseNo", e.target.value)}
-          />
-        </label>
-
-        <label>
-          {t("faxNo")}.
-          <input
-            value={companyIds.faxNo}
-            onChange={(e) => handleCompanyChange("faxNo", e.target.value)}
-          />
-        </label>
-
-        <label>
-          {t("tanNo")}.
-          <input
-            value={companyIds.tanNo}
-            onChange={(e) => handleCompanyChange("tanNo", e.target.value)}
-          />
-        </label>
-
-        <label>
-          {t("salesNo")}.
-          <input
-            value={companyIds.salesNo}
-            onChange={(e) => handleCompanyChange("salesNo", e.target.value)}
-          />
-        </label>
+        {["panNo", "exciseNo", "faxNo", "tanNo", "salesNo"].map((field) => (
+          <label key={field}>
+            {t(field)} :
+            <input
+              value={companyIds[field]}
+              onChange={(e) => { if (e.target.value.length <= 10) {handleCompanyChange(field, e.target.value)}}}
+              // onKeyDown={e=>allowNumberOnly(e)}
+            />
+          </label>
+        ))}
       </div>
 
       <hr />
 
-      {/* =====================================================
-          KYC Documents (UNCHANGED)
-         ===================================================== */}
+      {/* ================= KYC Documents ================= */}
       <h3>{t("kycDocuments")}</h3>
 
       <label>
         {t("documentName")} :
         <input
           value={entry.name}
-          onChange={(e) => updateEntry("name", e.target.value)}
+          onChange={(e) => { if (e.target.value.length <= 12) {updateEntry("name", e.target.value)}}}
         />
         {errors.name && <span className="error-text">{errors.name}</span>}
       </label>
@@ -183,13 +142,13 @@ const CompanyKycSection = ({
           accept="image/*"
           onChange={(e) => handleImage(e.target.files[0])}
         />
-
       </label>
 
-      <button type="button" onClick={addKyc}>
-        {t("save")}
+      <button type="button" onClick={addOrUpdateKyc}>
+        {editIndex !== null ? t("update") : t("save")}
       </button>
 
+      {/* ================= KYC Table ================= */}
       <table className="kyc-table">
         <thead>
           <tr>
@@ -199,7 +158,18 @@ const CompanyKycSection = ({
         </thead>
         <tbody>
           {data.map((doc, i) => (
-            <tr key={i}>
+            <tr
+              key={i}
+              style={{
+                cursor: "pointer",
+                backgroundColor: editIndex === i ? "#eef" : "transparent"
+              }}
+              onClick={() => {
+                setEntry(doc);
+                setEditIndex(i);
+                setErrors({});
+              }}
+            >
               <td>{doc.name}</td>
               <td>{doc.number}</td>
             </tr>

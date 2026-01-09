@@ -77,4 +77,86 @@ public class CustomerAddressMapper {
 
         return dto;
     }
+    
+    public void updateEntity(
+            CustomerAddressDto dto,
+            CustomerAddress entity) {
+
+        if (dto == null || entity == null) return;
+
+        /* ========== LOCAL ADDRESS ========== */
+        if (dto.getLocalCountry() != null)
+            entity.setLocalCountry(dto.getLocalCountry());
+
+        if (dto.getLocalState() != null)
+            entity.setLocalState(dto.getLocalState());
+
+        if (dto.getLocalDistrict() != null)
+            entity.setLocalDistrict(dto.getLocalDistrict());
+
+        if (dto.getLocalTaluka() != null)
+            entity.setLocalTaluka(dto.getLocalTaluka());
+
+        if (dto.getLocalCityOrVillage() != null)
+            entity.setLocalCityOrVillage(dto.getLocalCityOrVillage());
+
+        if (dto.getLocalAddress() != null)
+            entity.setLocalAddress(dto.getLocalAddress());
+
+        if (dto.getLocalWardNo() != null)
+            entity.setLocalWardNo(dto.getLocalWardNo());
+
+        if (dto.getLocalPincode() != null)
+            entity.setLocalPincode(dto.getLocalPincode());
+
+        if (dto.getLocalPhone1() != null)
+            entity.setLocalPhone1(dto.getLocalPhone1());
+
+        if (dto.getLocalPhone2() != null)
+            entity.setLocalPhone2(dto.getLocalPhone2());
+
+        if (dto.getLocalMobile1() != null)
+            entity.setLocalMobile1(dto.getLocalMobile1());
+
+        if (dto.getLocalMobile2() != null)
+            entity.setLocalMobile2(dto.getLocalMobile2());
+
+        /* ========== PERMANENT ADDRESS ========== */
+        if (dto.getPermanentCountry() != null)
+            entity.setPermanentCountry(dto.getPermanentCountry());
+
+        if (dto.getPermanentState() != null)
+            entity.setPermanentState(dto.getPermanentState());
+
+        if (dto.getPermanentDistrict() != null)
+            entity.setPermanentDistrict(dto.getPermanentDistrict());
+
+        if (dto.getPermanentTaluka() != null)
+            entity.setPermanentTaluka(dto.getPermanentTaluka());
+
+        if (dto.getPermanentCityOrVillage() != null)
+            entity.setPermanentCityOrVillage(dto.getPermanentCityOrVillage());
+
+        if (dto.getPermanentAddress() != null)
+            entity.setPermanentAddress(dto.getPermanentAddress());
+
+        if (dto.getPermanentWardNo() != null)
+            entity.setPermanentWardNo(dto.getPermanentWardNo());
+
+        if (dto.getPermanentPincode() != null)
+            entity.setPermanentPincode(dto.getPermanentPincode());
+
+        if (dto.getPermanentPhone1() != null)
+            entity.setPermanentPhone1(dto.getPermanentPhone1());
+
+        if (dto.getPermanentPhone2() != null)
+            entity.setPermanentPhone2(dto.getPermanentPhone2());
+
+        if (dto.getPermanentMobile1() != null)
+            entity.setPermanentMobile1(dto.getPermanentMobile1());
+
+        if (dto.getPermanentMobile2() != null)
+            entity.setPermanentMobile2(dto.getPermanentMobile2());
+    }
+
 }

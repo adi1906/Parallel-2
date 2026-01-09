@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import { partnerSchema } from "../../validation/schemas";
-import { validateObject } from "../../validation/validator";
+import { allowNumberOnly, allowTextOnly, validateObject } from "../../validation/validator";
 import { useTranslation } from "react-i18next";
 
 const PartnerSection = ({ data = [], onChange }) => {
@@ -10,9 +10,10 @@ const PartnerSection = ({ data = [], onChange }) => {
     pan: "",
     mobile: ""
   });
-  const { t } = useTranslation();
-
   const [errors, setErrors] = useState({});
+  const [editIndex, setEditIndex] = useState(null); // ✅ Track edit row
+   const { i18n, t } = useTranslation();
+  const isMarathi = i18n.language === "mr";
 
   const updatePartner = (field, value) => {
     const updated = { ...partner, [field]: value };
@@ -28,8 +29,18 @@ const PartnerSection = ({ data = [], onChange }) => {
 
     if (Object.keys(validationErrors).length > 0) return;
 
-    onChange([...data, partner]);
+    let updatedList = [...data];
+
+    if (editIndex !== null) {
+      updatedList[editIndex] = partner; // 🔁 Update existing row
+    } else {
+      updatedList.push(partner); // ➕ Add new row
+    }
+
+    onChange(updatedList);
+
     setPartner({ customerId: "", name: "", pan: "", mobile: "" });
+    setEditIndex(null);
   };
 
   return (
@@ -40,7 +51,8 @@ const PartnerSection = ({ data = [], onChange }) => {
         {t("customerId")} :
         <input
           value={partner.customerId}
-          onChange={(e) => updatePartner("customerId", e.target.value)}
+          onChange={(e) => { if (e.target.value.length <= 12) {updatePartner("customerId", e.target.value)}}}
+          onKeyDown={e=>{allowNumberOnly(e)}}
         />
         {errors.customerId && <span className="error-text">{errors.customerId}</span>}
       </label>
@@ -50,6 +62,8 @@ const PartnerSection = ({ data = [], onChange }) => {
         <input
           value={partner.name}
           onChange={(e) => updatePartner("name", e.target.value)}
+          onKeyDown={e=>{allowTextOnly(e,isMarathi)}}
+          className={isMarathi ? "shivaji-font" : ""}
         />
         {errors.name && <span className="error-text">{errors.name}</span>}
       </label>
@@ -58,7 +72,7 @@ const PartnerSection = ({ data = [], onChange }) => {
         {t("pan")} :
         <input
           value={partner.pan}
-          onChange={(e) => updatePartner("pan", e.target.value)}
+          onChange={(e) => { if (e.target.value.length <= 10) {updatePartner("pan", e.target.value.toUpperCase())}}}
         />
       </label>
 
@@ -66,13 +80,14 @@ const PartnerSection = ({ data = [], onChange }) => {
         {t("mobile")} :
         <input
           value={partner.mobile}
-          onChange={(e) => updatePartner("mobile", e.target.value)}
+          onChange={(e) => { if (e.target.value.length <= 10) {updatePartner("mobile", e.target.value)}}}
+          onKeyDown={e=>allowNumberOnly(e)}
         />
         {errors.mobile && <span className="error-text">{errors.mobile}</span>}
       </label>
 
       <button type="button" onClick={addPartner}>
-        {t("addPartner")}
+        {editIndex !== null ? t("update") : t("addPartner")}
       </button>
 
       <table>
@@ -86,7 +101,23 @@ const PartnerSection = ({ data = [], onChange }) => {
         </thead>
         <tbody>
           {data.map((p, i) => (
-            <tr key={i}>
+            <tr
+              key={i}
+              style={{
+                cursor: "pointer",
+                backgroundColor: editIndex === i ? "#eef" : "transparent"
+              }}
+              onClick={() => {
+                setPartner({
+                  customerId: p.customerId,
+                  name: p.name,
+                  pan: p.pan,
+                  mobile: p.mobile
+                });
+                setEditIndex(i);
+                setErrors({});
+              }}
+            >
               <td>{p.customerId}</td>
               <td>{p.name}</td>
               <td>{p.pan}</td>

@@ -25,7 +25,7 @@ public class BankController {
 		}
 	
 	@GetMapping("/{bankCode}") 
-	public List<BranchDto> getBranches(@PathVariable("bankCode") String bankCode) { 
+	public List<BranchDto> getBranches(@PathVariable String bankCode) { 
 		return bankservice.getBranchesByBank(bankCode); 
 		}
 }

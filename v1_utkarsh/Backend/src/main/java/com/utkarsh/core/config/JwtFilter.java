@@ -86,9 +86,6 @@
 //    }
 //}
 
-
-
-
 //==============================================================================
 
 package com.utkarsh.core.config;
@@ -112,59 +109,52 @@ import jakarta.servlet.http.HttpServletResponse;
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 
-    @Autowired
-    private JwtUtil jwtUtil;
+	@Autowired
+	private JwtUtil jwtUtil;
 
-    @Override
-    protected boolean shouldNotFilter(HttpServletRequest request) {
-        String path = request.getRequestURI();
-        return request.getMethod().equalsIgnoreCase("OPTIONS")
-                || path.startsWith("/auth/v1/") // login/logout public
-                || (path.equals("/users/v1/register") && request.getMethod().equals("POST"))
-                || (path.equals("/users/v1/update") && request.getMethod().equals("PATCH"))
-                || (path.equals("/customers/v1/create/company")&& request.getMethod().equals("POST"))
-                || (path.equals("/customers/v1/create/individual")&& request.getMethod().equals("POST"));
-    }
+	@Override
+	protected boolean shouldNotFilter(HttpServletRequest request) {
+		String path = request.getRequestURI();
+		return request.getMethod().equalsIgnoreCase("OPTIONS") || path.startsWith("/auth/v1/") // login/logout public
+				|| (path.equals("/users/v1/register") && request.getMethod().equals("POST"))
+				|| (path.equals("/users/v1/update") && request.getMethod().equals("PATCH"))
+				|| (path.equals("/customers/v1/create/company") && request.getMethod().equals("POST"))
+				|| (path.equals("/customers/v1/create/individual") && request.getMethod().equals("POST"))
+				|| (path.equals("/customers/v1/address") && request.getMethod().equals("GET"));
+	}
 
-    @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                    HttpServletResponse response,
-                                    FilterChain filterChain)
-            throws ServletException, IOException {
+	@Override
+	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+			throws ServletException, IOException {
 
-        String token = null;
-        Cookie[] cookies = request.getCookies();
-        if (cookies != null) {
-            for (Cookie cookie : cookies) {
-                if ("authToken".equals(cookie.getName())) {
-                    token = cookie.getValue();
-                    break;
-                }
-            }
-        }
+		String token = null;
+		Cookie[] cookies = request.getCookies();
+		if (cookies != null) {
+			for (Cookie cookie : cookies) {
+				if ("authToken".equals(cookie.getName())) {
+					token = cookie.getValue();
+					break;
+				}
+			}
+		}
 
-        if (token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            try {
-                if (jwtUtil.validateToken(token)) {
-                    String username = jwtUtil.extractUsername(token);
-                    String role = jwtUtil.extractRole(token);
+		if (token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+			try {
+				if (jwtUtil.validateToken(token)) {
+					String username = jwtUtil.extractUsername(token);
+					String role = jwtUtil.extractRole(token);
 
-                    UsernamePasswordAuthenticationToken authToken =
-                            new UsernamePasswordAuthenticationToken(
-                                    username,
-                                    null,
-                                    Collections.singleton(new SimpleGrantedAuthority(role))
-                            );
+					UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(username,
+							null, Collections.singleton(new SimpleGrantedAuthority(role)));
 
-                    SecurityContextHolder.getContext().setAuthentication(authToken);
-                }
-            } catch (Exception e) {
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                return;
-            }
-        }
+					SecurityContextHolder.getContext().setAuthentication(authToken);
+				}
+			} catch (Exception e) {
+				response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+				return;
+			}
+		}
 
-        filterChain.doFilter(request, response);
-    }
+		filterChain.doFilter(request, response);
+	}
 }
-

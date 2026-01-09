@@ -4,20 +4,30 @@ import java.util.List;
 
 public class CustomerUpdateRequest {
 
+	private int userId;
+	private int officerId;
+	private String type;
 	private CustomerMasterDto master;
-    private CustomerAddressDto address;
-    private List<CustomerKycDTO> kyc;
-    private List<CustomerAssetsDto> assets;
-    private CompanyCustomerDetailsDto companyDetails;
-    private CompanyContactKycDto companyContact;
-    private List<CompanyPartnersDto> partners;
+	private CustomerAddressDto address;
+	private List<CustomerKycDTO> kyc;
+	private List<CustomerAssetsDto> assets;
+	private CompanyCustomerDetailsDto companyDetails;
+	private List<CompanyContactKycDto> companyContact;
+	private List<CompanyPartnersDto> partners;
+	private CustomerOccupationDto occupation;
 
-    public CustomerUpdateRequest() {}
+	public CustomerUpdateRequest() {
+	}
 
-	public CustomerUpdateRequest(CustomerMasterDto master, CustomerAddressDto address, List<CustomerKycDTO> kyc,
-			List<CustomerAssetsDto> assets, CompanyCustomerDetailsDto companyDetails,
-			CompanyContactKycDto companyContact, List<CompanyPartnersDto> partners) {
+
+	public CustomerUpdateRequest(int userId, int officerId, String type, CustomerMasterDto master,
+			CustomerAddressDto address, List<CustomerKycDTO> kyc, List<CustomerAssetsDto> assets,
+			CompanyCustomerDetailsDto companyDetails, List<CompanyContactKycDto> companyContact,
+			List<CompanyPartnersDto> partners, CustomerOccupationDto occupation) {
 		super();
+		this.userId = userId;
+		this.officerId = officerId;
+		this.type = type;
 		this.master = master;
 		this.address = address;
 		this.kyc = kyc;
@@ -25,6 +35,43 @@ public class CustomerUpdateRequest {
 		this.companyDetails = companyDetails;
 		this.companyContact = companyContact;
 		this.partners = partners;
+		this.occupation = occupation;
+	}
+
+
+	public CustomerOccupationDto getOccupation() {
+		return occupation;
+	}
+
+
+	public void setOccupation(CustomerOccupationDto occupation) {
+		this.occupation = occupation;
+	}
+
+
+	public int getOfficerId() {
+		return officerId;
+	}
+
+	public void setOfficerId(int officerId) {
+		this.officerId = officerId;
+	}
+
+	public int getUserId() {
+		return userId;
+	}
+
+	public void setUserId(int userId) {
+		this.userId = userId;
+	}
+
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
 	}
 
 	public CustomerMasterDto getMaster() {
@@ -67,11 +114,11 @@ public class CustomerUpdateRequest {
 		this.companyDetails = companyDetails;
 	}
 
-	public CompanyContactKycDto getCompanyContact() {
+	public List<CompanyContactKycDto> getCompanyContact() {
 		return companyContact;
 	}
 
-	public void setCompanyContact(CompanyContactKycDto companyContact) {
+	public void setCompanyContact(List<CompanyContactKycDto> companyContact) {
 		this.companyContact = companyContact;
 	}
 
@@ -82,5 +129,5 @@ public class CustomerUpdateRequest {
 	public void setPartners(List<CompanyPartnersDto> partners) {
 		this.partners = partners;
 	}
-    
+
 }

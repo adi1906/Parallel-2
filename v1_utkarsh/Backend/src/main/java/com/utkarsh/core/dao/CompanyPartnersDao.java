@@ -1,6 +1,7 @@
 package com.utkarsh.core.dao;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -28,6 +29,10 @@ public interface CompanyPartnersDao extends JpaRepository<CompanyPartners, Strin
             @Param("panNo") String panNo,
             @Param("mobileNo") String mobileNo
     );
-	
+	 Optional<CompanyPartners> findByCustomerIdAndPartnerId(
+		        String customerId,
+		        String partnerId
+		    );
+
 	 List<CompanyPartners> findByCustomerId(String customerId);
 }

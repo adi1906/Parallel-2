@@ -12,9 +12,6 @@ public class CustomerKycMapper {
         if (dto == null) return null;
 
         CustomerKyc entity = new CustomerKyc();
-
-//        entity.setDocId(dto.getDocId());
-//        entity.setCustomerId(dto.getCustomerId());
         entity.setDocName(dto.getDocName());
         entity.setDocNumber(dto.getDocNumber());
         entity.setDocPhoto(dto.getDocPhoto());
@@ -26,13 +23,24 @@ public class CustomerKycMapper {
         if (entity == null) return null;
 
         CustomerKycDTO dto = new CustomerKycDTO();
-
-//        dto.setDocId(entity.getDocId());
-//        dto.setCustomerId(entity.getCustomerId());
         dto.setDocName(entity.getDocName());
         dto.setDocNumber(entity.getDocNumber());
         dto.setDocPhoto(entity.getDocPhoto());
 
         return dto;
     }
+    
+    public void updateEntity(CustomerKycDTO dto, CustomerKyc entity) {
+        if (dto == null || entity == null) return;
+
+        if (dto.getDocName() != null)
+            entity.setDocName(dto.getDocName());
+
+        if (dto.getDocNumber() != null)
+            entity.setDocNumber(dto.getDocNumber());
+
+        if (dto.getDocPhoto() != null)
+            entity.setDocPhoto(dto.getDocPhoto());
+    }
+
 }

@@ -21,8 +21,6 @@ public class CustomerOccupationMapper {
         entity.setOccupationEmail(dto.getOccupationEmail());
         entity.setOccupationName(dto.getOccupationName());
 
-//        entity.setCustomerId(dto.getCustomerId());
-
         return entity;
     }
 
@@ -39,8 +37,29 @@ public class CustomerOccupationMapper {
         dto.setOccupationEmail(entity.getOccupationEmail());
         dto.setOccupationName(entity.getOccupationName());
 
-//        dto.setCustomerId(entity.getCustomerId());
-
         return dto;
     }
+    
+    public void updateEntity(CustomerOccupationDto dto, CustomerOccupation entity) {
+        if (dto == null || entity == null) return;
+
+        if (dto.getOccupationId() != null)
+            entity.setOccupationId(dto.getOccupationId());
+
+        if (dto.getOccupationName() != null)
+            entity.setOccupationName(dto.getOccupationName());
+
+        if (dto.getOccupationAddress() != null)
+            entity.setOccupationAddress(dto.getOccupationAddress());
+
+        if (dto.getOccupationPhone1() != null)
+            entity.setOccupationPhone1(dto.getOccupationPhone1());
+
+        if (dto.getOccupationPhone2() != null)
+            entity.setOccupationPhone2(dto.getOccupationPhone2());
+
+        if (dto.getOccupationEmail() != null)
+            entity.setOccupationEmail(dto.getOccupationEmail());
+    }
+
 }
