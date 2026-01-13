@@ -1,11 +1,11 @@
 // ✅ Run a list of rules on a single field
-export const validateField = (value, rules = []) => {
-  for (let rule of rules) {
-    const error = rule(value);
-    if (error) return error;
-  }
-  return "";
-};
+// export const validateField = (value, rules = []) => {
+//   for (let rule of rules) {
+//     const error = rule(value);
+//     if (error) return error;
+//   }
+//   return "";
+// };
 // ✅ Common reusable rules
 export const required = (msg = "This field is required") => (value) =>
   !value ? msg : "";
@@ -79,63 +79,41 @@ export const allowNumberOnly = (e) => {
     e.preventDefault();
   }
 };
-//  Validate an entire object (supports nested objects)
-// export const validateObject = (data, schema) => {
+//  Validation for user
+export const validateUser = (data, schema) => {
+  const errors = {};
+
+  for (let key in schema) {
+    if (typeof schema[key] === "object" && !Array.isArray(schema[key])) {
+      errors[key] = validateUser(data[key] || {}, schema[key]);
+    } else {
+      const rules = schema[key];
+      const error = validateField(data[key], rules);
+      if (error) errors[key] = error;
+    }
+  }
+
+  return errors;
+};
+
+// //validation for customer
+// export const validateCustomer = (data, schema) => {
 //   const errors = {};
-
-//   for (let key in schema) {
-//     if (typeof schema[key] === "object" && !Array.isArray(schema[key])) {
-//       errors[key] = validateObject(data[key] || {}, schema[key]);
-//     } else {
-//       const rules = schema[key];
-//       const error = validateField(data[key], rules);
-//       if (error) errors[key] = error;
-//     }
-//   }
-
-//   return errors;
-// };
-// export const validateObject = (data, schema) => {
-//   const errors = {};
-
-//   const validateField = (value, rules) => {
-//     if (rules.required && (!value || value.toString().trim() === "")) {
-//       return rules.message || "This field is required";
-//     }
-
-//     if (rules.pattern && value) {
-//       if (!rules.pattern.test(value)) {
-//         return rules.patternMessage || "Invalid format";
-//       }
-//     }
-
-//     return null;
-//   };
 
 //   const walk = (dataNode, schemaNode, errorNode) => {
 //     Object.keys(schemaNode).forEach((key) => {
-//       const rule = schemaNode[key];
+//       const validator = schemaNode[key];
 
-//       // 🔹 Nested fields (like name.fields)
-//       if (rule.fields) {
+//       // Nested objects
+//       if (validator && typeof validator === "object" && !("length" in validator) && typeof validator !== "function") {
 //         errorNode[key] = {};
-//         walk(
-//           dataNode?.[key] || {},
-//           rule.fields,
-//           errorNode[key]
-//         );
-
-//         // Remove empty nested error object
-//         if (Object.keys(errorNode[key]).length === 0) {
-//           delete errorNode[key];
-//         }
-//       }
-//       // 🔹 Normal field
-//       else {
-//         const error = validateField(dataNode?.[key], rule);
-//         if (error) {
-//           errorNode[key] = error;
-//         }
+//         walk(dataNode?.[key] || {}, validator, errorNode[key]);
+//         if (Object.keys(errorNode[key]).length === 0) delete errorNode[key];
+//       } 
+//       // Single validator function
+//       else if (typeof validator === "function") {
+//         const error = validator(dataNode?.[key]);
+//         if (error) errorNode[key] = error;
 //       }
 //     });
 //   };
@@ -143,20 +121,39 @@ export const allowNumberOnly = (e) => {
 //   walk(data, schema, errors);
 //   return errors;
 // };
-export const validateObject = (data, schema) => {
+
+// Add this at the end of your validator.js file
+
+// ✅ Helper to validate array of rules
+export const validateField = (value, rules = []) => {
+  for (let rule of rules) {
+    const error = rule(value);
+    if (error) return error;
+  }
+  return "";
+};
+
+// ✅ Validation for customer
+export const validateCustomer = (data, schema) => {
   const errors = {};
 
   const walk = (dataNode, schemaNode, errorNode) => {
     Object.keys(schemaNode).forEach((key) => {
       const validator = schemaNode[key];
 
-      // Nested fields (like name.first, name.last)
-      if (validator && typeof validator === "object" && !("length" in validator)) {
+      // Nested objects
+      if (validator && typeof validator === "object" && !("length" in validator) && typeof validator !== "function") {
         errorNode[key] = {};
         walk(dataNode?.[key] || {}, validator, errorNode[key]);
         if (Object.keys(errorNode[key]).length === 0) delete errorNode[key];
-      } else if (typeof validator === "function") {
-        // Run validator function
+      } 
+      // Array of validators
+      else if (Array.isArray(validator)) {
+        const error = validateField(dataNode?.[key], validator);
+        if (error) errorNode[key] = error;
+      }
+      // Single validator function
+      else if (typeof validator === "function") {
         const error = validator(dataNode?.[key]);
         if (error) errorNode[key] = error;
       }

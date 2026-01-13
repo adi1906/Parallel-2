@@ -22,7 +22,7 @@ const CustomerSearch = ({ onBack, onCustomerSelect }) => {
         const data = await res.json();
         setAllCustomers(data);
         setResults(data);
-        console.log("customer search :", data);
+        // console.log("customer search :", data);
       } catch (e) {
         alert(e.message);
       } finally {

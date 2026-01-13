@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import { assetSchema, assetsSummarySchema } from "../../validation/schemas";
-import { validateObject,allowNumberOnly } from "../../validation/validator";
+import { validateCustomer,allowNumberOnly } from "../../validation/validator";
 import { useTranslation } from "react-i18next";
 
 const AssetsSection = ({ data = {}, onChange }) => {
@@ -30,7 +30,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
     const updated = { ...safe, [field]: value };
     onChange(updated);
 
-    const validationErrors = validateObject(updated, assetsSummarySchema);
+    const validationErrors = validateCustomer(updated, assetsSummarySchema);
     setSummaryErrors(validationErrors);
   };
 
@@ -62,7 +62,7 @@ const AssetsSection = ({ data = {}, onChange }) => {
 
   // ✅ UPDATED (ADD + UPDATE SUPPORT)
   const addAsset = () => {
-    const validationErrors = validateObject(asset, assetSchema);
+    const validationErrors = validateCustomer(asset, assetSchema);
     // setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) return;

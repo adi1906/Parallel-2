@@ -1,6 +1,6 @@
 import  { useState } from "react";
 import { partnerSchema } from "../../validation/schemas";
-import { allowNumberOnly, allowTextOnly, validateObject } from "../../validation/validator";
+import { allowNumberOnly, allowTextOnly, validateCustomer } from "../../validation/validator";
 import { useTranslation } from "react-i18next";
 
 const PartnerSection = ({ data = [], onChange }) => {
@@ -19,12 +19,12 @@ const PartnerSection = ({ data = [], onChange }) => {
     const updated = { ...partner, [field]: value };
     setPartner(updated);
 
-    const validationErrors = validateObject(updated, partnerSchema);
+    const validationErrors = validateCustomer(updated, partnerSchema);
     setErrors(validationErrors);
   };
 
   const addPartner = () => {
-    const validationErrors = validateObject(partner, partnerSchema);
+    const validationErrors = validateCustomer(partner, partnerSchema);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) return;

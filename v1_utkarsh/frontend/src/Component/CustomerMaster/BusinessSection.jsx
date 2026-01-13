@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import { businessSchema } from "../../validation/schemas";
-import { validateObject ,allowNumberOnly} from "../../validation/validator";
+import { validateCustomer ,allowNumberOnly} from "../../validation/validator";
 import { useTranslation } from "react-i18next";
 
 const BusinessSection = ({ data = {}, onChange }) => {
@@ -21,7 +21,7 @@ const BusinessSection = ({ data = {}, onChange }) => {
     const updated = { ...safe, [field]: value };
     onChange(updated);
 
-    const validationErrors = validateObject(updated, businessSchema);
+    const validationErrors = validateCustomer(updated, businessSchema);
     setErrors(validationErrors);
   };
 

@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { validateObject } from "../validation/validator";
+import {  validateUser } from "../validation/validator";
 
 export const useValidation = (schema) => {
   const [errors, setErrors] = useState({});
 
   const validate = (data) => {
-    const validationErrors = validateObject(data, schema);
+    const validationErrors = validateUser(data, schema);
     setErrors(validationErrors);
     return validationErrors;
   };

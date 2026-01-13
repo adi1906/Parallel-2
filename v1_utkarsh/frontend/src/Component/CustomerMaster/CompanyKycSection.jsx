@@ -1,6 +1,6 @@
 import React, { useState , useEffect} from "react";
 import { kycSchema } from "../../validation/schemas";
-import { allowNumberOnly, validateObject } from "../../validation/validator";
+import { allowNumberOnly, validateCustomer } from "../../validation/validator";
 import "../../ComponentCss/onboarding.css";
 import { useTranslation } from "react-i18next";
 
@@ -52,11 +52,11 @@ const CompanyKycSection = ({
   const updateEntry = (field, value) => {
     const updated = { ...entry, [field]: value };
     setEntry(updated);
-    setErrors(validateObject(updated, kycSchema));
+    setErrors(validateCustomer(updated, kycSchema));
   };
 
   const addOrUpdateKyc = () => {
-    const validationErrors = validateObject(entry, kycSchema);
+    const validationErrors = validateCustomer(entry, kycSchema);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) return;
