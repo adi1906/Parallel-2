@@ -1,13 +1,16 @@
 package com.utkarsh.core.service;
 
+import java.util.List;
+
 import org.jspecify.annotations.Nullable;
 
-import com.utkarsh.core.dto.AddressDto;
 import com.utkarsh.core.dto.CompanyCreateRequestDTO;
 import com.utkarsh.core.dto.CompanyFullViewDto;
 import com.utkarsh.core.dto.CustomerCreateRequest;
 import com.utkarsh.core.dto.CustomerFullViewDto;
 import com.utkarsh.core.dto.CustomerUpdateRequest;
+import com.utkarsh.core.dto.PersonalDetailsDto;
+import com.utkarsh.core.model.CustomerMaster;
 
 public interface CustomerCrudService {
 
@@ -40,9 +43,11 @@ public interface CustomerCrudService {
 
 	CompanyFullViewDto getFullCompanyData(String customerId);
 
-	@Nullable
-	AddressDto getAllAddress();
+	void deleteKycDocument(String customerId, String docNumber);
 
-	
+	@Nullable
+	PersonalDetailsDto getPersonalDetails();
+
+	List<CustomerMaster> search(String searchBy, String searchValue, int limit);
 
 }

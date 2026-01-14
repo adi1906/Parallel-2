@@ -33,29 +33,6 @@ const CompanySearch = ({ onBack, onCompanySelect }) => {
 
     fetchCompanies();
   }, []);
-
-  // Filter companies == This Works fine
-  // useEffect(() => {
-  //   const filtered = allCompanies.filter((c) => {
-  //     if (!searchValue.trim()) return true;
-
-  //     if (searchBy === "companyId") {
-  //       const cid = String(c.companyId || "").replace(/^0+/, "");
-  //       const val = searchValue.replace(/^0+/, "");
-  //       return cid === val;
-  //     }
-
-  //     if (searchBy === "companyName") {
-  //       const name = c.name || "";
-  //       return name.toLowerCase().includes(searchValue.toLowerCase());
-  //     }
-
-  //     return true;
-  //   });
-
-  //   setResults(filtered);
-  // }, [searchBy, searchValue, allCompanies]);
-
   //Added Company & customer
  useEffect(() => {
   const filtered = allCompanies.filter((c) => {

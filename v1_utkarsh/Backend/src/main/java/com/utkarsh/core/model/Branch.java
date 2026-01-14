@@ -35,6 +35,7 @@ public class Branch {
     @Column(name = "cday_beg", length = 1)
     private String cdayBeg;
 
+	
 	public Branch(String cbranCode, String cbranName, String cbankCode, String ncrLstNo, String ndrLstNo,
 			LocalDate dstartDt, LocalDate dendDt, LocalDate dcurrentD, String cdayBeg) {
 		super();
@@ -125,5 +126,6 @@ public class Branch {
 		this.cdayBeg = cdayBeg;
 	}
 
+	
    
 }

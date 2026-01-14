@@ -8,12 +8,55 @@ import java.util.stream.Collectors;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
-import com.utkarsh.core.dao.*;
-import com.utkarsh.core.dto.*;
-import com.utkarsh.core.mapper.*;
-import com.utkarsh.core.model.*;
+import com.utkarsh.core.dao.CastMasterDao;
+import com.utkarsh.core.dao.CityMasterDao;
+import com.utkarsh.core.dao.CompanyContactKycDao;
+import com.utkarsh.core.dao.CompanyCustomerDetailsDao;
+import com.utkarsh.core.dao.CompanyPartnersDao;
+import com.utkarsh.core.dao.CountryMasterDao;
+import com.utkarsh.core.dao.CustomerAddressDao;
+import com.utkarsh.core.dao.CustomerAssetsDao;
+import com.utkarsh.core.dao.CustomerAuditLogDao;
+import com.utkarsh.core.dao.CustomerKycDao;
+import com.utkarsh.core.dao.CustomerMasterDao;
+import com.utkarsh.core.dao.CustomerOccupationDao;
+import com.utkarsh.core.dao.DistrictMasterDao;
+import com.utkarsh.core.dao.EducationMasterDao;
+import com.utkarsh.core.dao.OccupationMasterDao;
+import com.utkarsh.core.dao.ReligionMasterDao;
+import com.utkarsh.core.dao.StateMasterDao;
+import com.utkarsh.core.dao.TalukaMasterDao;
+import com.utkarsh.core.dao.WardMasterDao;
+import com.utkarsh.core.dto.CompanyContactKycDto;
+import com.utkarsh.core.dto.CompanyCreateRequestDTO;
+import com.utkarsh.core.dto.CompanyFullViewDto;
+import com.utkarsh.core.dto.CompanyPartnersDto;
+import com.utkarsh.core.dto.CustomerAssetsDto;
+import com.utkarsh.core.dto.CustomerCreateRequest;
+import com.utkarsh.core.dto.CustomerFullViewDto;
+import com.utkarsh.core.dto.CustomerKycDTO;
+import com.utkarsh.core.dto.CustomerUpdateRequest;
+import com.utkarsh.core.dto.PersonalDetailsDto;
+import com.utkarsh.core.mapper.CompanyContactKycMapper;
+import com.utkarsh.core.mapper.CompanyCustomerDetailsMapper;
+import com.utkarsh.core.mapper.CompanyPartnersMapper;
+import com.utkarsh.core.mapper.CustomerAddressMapper;
+import com.utkarsh.core.mapper.CustomerAssetsMapper;
+import com.utkarsh.core.mapper.CustomerKycMapper;
+import com.utkarsh.core.mapper.CustomerMasterMapper;
+import com.utkarsh.core.mapper.CustomerOccupationMapper;
+import com.utkarsh.core.model.CompanyContactKyc;
+import com.utkarsh.core.model.CompanyCustomerDetails;
+import com.utkarsh.core.model.CompanyPartners;
+import com.utkarsh.core.model.CustomerAddress;
+import com.utkarsh.core.model.CustomerAssets;
+import com.utkarsh.core.model.CustomerAuditLog;
+import com.utkarsh.core.model.CustomerKyc;
+import com.utkarsh.core.model.CustomerMaster;
+import com.utkarsh.core.model.CustomerOccupation;
 import com.utkarsh.core.service.CustomerCrudService;
 
 import jakarta.transaction.Transactional;
@@ -39,6 +82,14 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 	private CustomerAuditLogDao customerAuditLogDao;
 	@Autowired
 	private CustomerOccupationDao customeroccupationdao;
+	@Autowired
+	private ReligionMasterDao religionMasterDao;
+	@Autowired
+	private CastMasterDao castMasterDao;
+	@Autowired
+	private EducationMasterDao educationMasterDao;
+	@Autowired
+	private OccupationMasterDao occupationMasterDao;
 
 	@Autowired
 	private CountryMasterDao countryMasterDao;
@@ -53,22 +104,6 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 	@Autowired
 	private WardMasterDao wardMasterDao;
 
-	@Autowired
-	private CustomerMasterMapper masterMapper;
-	@Autowired
-	private CustomerAddressMapper addressMapper;
-	@Autowired
-	private CustomerKycMapper kycMapper;
-	@Autowired
-	private CustomerAssetsMapper assetsMapper;
-	@Autowired
-	private CompanyCustomerDetailsMapper companyDetailsMapper;
-	@Autowired
-	private CompanyContactKycMapper companyContactMapper;
-	@Autowired
-	private CompanyPartnersMapper partnersMapper;
-	@Autowired
-	private CustomerOccupationMapper occupationmapper;
 
 	@Override
 	@Transactional
@@ -89,19 +124,19 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 		String nextCustomerId = String.format("%012d", maxLastId + 1);
 
 		// 1. Save Customer Master
-		CustomerMaster master = masterMapper.toEntity(request.getMaster());
+		CustomerMaster master = CustomerMasterMapper.toEntity(request.getMaster());
 		master.setCustomerId(nextCustomerId);
 		customerMasterDao.save(master);
 
 		// 2. Save Address
-		CustomerAddress address = addressMapper.toEntity(request.getAddress());
+		CustomerAddress address = CustomerAddressMapper.toEntity(request.getAddress());
 		address.setCustomerId(nextCustomerId);
 		customerAddressDao.save(address);
 
 		// 3. Save KYC List
 		if (request.getKyc() != null) {
 			List<CustomerKyc> kycList = request.getKyc().stream().map(dto -> {
-				CustomerKyc entity = kycMapper.toEntity(dto);
+				CustomerKyc entity = CustomerKycMapper.toEntity(dto);
 				entity.setCustomerId(nextCustomerId);
 				return entity;
 			}).collect(Collectors.toList());
@@ -111,7 +146,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 		// 4. Save Assets List
 		if (request.getAssets() != null) {
 			List<CustomerAssets> assetsList = request.getAssets().stream().map(dto -> {
-				CustomerAssets entity = assetsMapper.toEntity(dto);
+				CustomerAssets entity = CustomerAssetsMapper.toEntity(dto);
 				entity.setCustomerId(nextCustomerId);
 				return entity;
 			}).collect(Collectors.toList());
@@ -120,7 +155,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
 		// 5. save Occupation
 		if (request.getOccupation() != null) {
-			CustomerOccupation Occupation = occupationmapper.toEntity(request.getOccupation());
+			CustomerOccupation Occupation = CustomerOccupationMapper.toEntity(request.getOccupation());
 			Occupation.setCustomerId(nextCustomerId);
 			customeroccupationdao.save(Occupation);
 		}
@@ -150,7 +185,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
 				CustomerMaster master = customerMasterDao.findByCustomerId(customerId).orElse(new CustomerMaster());
 
-				masterMapper.updateEntity(request.getMaster(), master);
+				CustomerMasterMapper.updateEntity(request.getMaster(), master);
 				master.setCustomerId(customerId);
 
 				customerMasterDao.save(master);
@@ -161,7 +196,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
 				CustomerAddress address = customerAddressDao.findByCustomerId(customerId);
 
-				addressMapper.updateEntity(request.getAddress(), address);
+				CustomerAddressMapper.updateEntity(request.getAddress(), address);
 				address.setCustomerId(customerId);
 
 				customerAddressDao.save(address);
@@ -173,7 +208,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 					if (kyc == null)
 						kyc = new CustomerKyc();
 
-					kycMapper.updateEntity(dto, kyc);
+					CustomerKycMapper.updateEntity(dto, kyc);
 					kyc.setCustomerId(customerId);
 					customerKycDao.save(kyc);
 				}
@@ -186,14 +221,14 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 					if (asset == null)
 						asset = new CustomerAssets();
 
-					assetsMapper.updateEntity(dto, asset);
+					CustomerAssetsMapper.updateEntity(dto, asset);
 					asset.setCustomerId(customerId);
 					customerAssetsDao.save(asset);
 				}
 			}
 			if(request.getOccupation()!=null) {
 				CustomerOccupation occupation = customeroccupationdao.findByCustomerId(customerId);
-				occupationmapper.updateEntity(request.getOccupation(),occupation);
+				CustomerOccupationMapper.updateEntity(request.getOccupation(),occupation);
 				occupation.setCustomerId(customerId);
 				customeroccupationdao.save(occupation);
 			}
@@ -205,7 +240,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
 				CompanyCustomerDetails details = companyCustomerDetailsDao.findByCustomerId(customerId);
 
-				companyDetailsMapper.updateEntity(request.getCompanyDetails(), details);
+				CompanyCustomerDetailsMapper.updateEntity(request.getCompanyDetails(), details);
 				details.setCustomerId(customerId);
 
 				companyCustomerDetailsDao.save(details);
@@ -220,7 +255,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 							.findByCustomerIdAndKycDocNumber(customerId, dto.getKycDocNumber())
 							.orElse(new CompanyContactKyc());
 
-					companyContactMapper.updateEntity(dto, kyc);
+					CompanyContactKycMapper.updateEntity(dto, kyc);
 					kyc.setCustomerId(customerId);
 
 					companyContactKycDao.save(kyc);
@@ -235,7 +270,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 					CompanyPartners partner = companyPartnersDao
 							.findByCustomerIdAndPartnerId(customerId, dto.getPartnerId()).orElse(new CompanyPartners());
 
-					partnersMapper.updateEntity(dto, partner);
+					CompanyPartnersMapper.updateEntity(dto, partner);
 					partner.setCustomerId(customerId);
 
 					companyPartnersDao.save(partner);
@@ -267,7 +302,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 	@Override
 	@Transactional
 	public @Nullable Object getAllCustomers() {
-		return customerMasterDao.findAll();
+		return customerMasterDao.findAll(PageRequest.of(0, 50)).getContent();
 	}
 
 	@Override
@@ -303,7 +338,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
 		// 5. Save Company Customer Details
 		if (request.getCompanyDetails() != null) {
-			CompanyCustomerDetails details = companyDetailsMapper.toEntity(request.getCompanyDetails());
+			CompanyCustomerDetails details = CompanyCustomerDetailsMapper.toEntity(request.getCompanyDetails());
 			details.setCustomerId(nextCustomerId);
 			companyCustomerDetailsDao.save(details);
 		}
@@ -348,31 +383,28 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
 		// 1️⃣ Master
 		dto.setCustomerType(master.getCustomerType());
-		dto.setMaster(masterMapper.toDto(master));
+		dto.setMaster(CustomerMasterMapper.toDto(master));
 
 		// 2️⃣ Address
 		CustomerAddress address = customerAddressDao.findByCustomerId(customerId);
 		if (address != null) {
-			dto.setAddress(addressMapper.toDto(address));
+			dto.setAddress(CustomerAddressMapper.toDto(address));
 		}
 
 		// 3️⃣ KYC
 		List<CustomerKyc> kycList = customerKycDao.findByCustomerId(customerId);
 
-		dto.setKyc(kycList.stream().map(kycMapper::toDto).collect(Collectors.toList()));
+		dto.setKyc(kycList.stream().map(CustomerKycMapper::toDto).collect(Collectors.toList()));
 
 		// 4️⃣ Assets
 		List<CustomerAssets> assetsList = customerAssetsDao.findByCustomerId(customerId);
 
-		dto.setAssets(assetsList.stream().map(assetsMapper::toDto).collect(Collectors.toList()));
-
-//	    System.out.println("in customer impl");
-//	    assetsList.forEach(System.out::println);
+		dto.setAssets(assetsList.stream().map(CustomerAssetsMapper::toDto).collect(Collectors.toList()));
 
 		// 5 Occupation Data
 		CustomerOccupation occupation = customeroccupationdao.findByCustomerId(customerId);
 
-		dto.setOccupation(occupationmapper.toDto(occupation));
+		dto.setOccupation(CustomerOccupationMapper.toDto(occupation));
 
 		return dto;
 	}
@@ -391,33 +423,58 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 
 		CompanyCustomerDetails companyDetails = companyCustomerDetailsDao.findByCustomerId(customerId);
 
-		dto.setCompanyDetails(companyDetailsMapper.toDto(companyDetails));
+		dto.setCompanyDetails(CompanyCustomerDetailsMapper.toDto(companyDetails));
 
 		List<CompanyContactKyc> companyContact = companyContactKycDao.findByCustomerId(customerId);
-		dto.setCompanyContact(companyContact.stream().map(companyContactMapper::toDto).collect(Collectors.toList()));
+		dto.setCompanyContact(companyContact.stream().map(CompanyContactKycMapper::toDto).collect(Collectors.toList()));
 
 		List<CompanyPartners> companyPartner = companyPartnersDao.findByCustomerId(customerId);
-		dto.setPartners(companyPartner.stream().map(partnersMapper::toDto).collect(Collectors.toList()));
+		dto.setPartners(companyPartner.stream().map(CompanyPartnersMapper::toDto).collect(Collectors.toList()));
 
 		return dto;
 	}
 
 	@Override
-	public @Nullable AddressDto getAllAddress() {
+	@Transactional
+	public void deleteKycDocument(String customerId, String docNumber) {
+		 customerKycDao.deleteByCustomerIdAndDocNumber(customerId, docNumber);		
+	}
 
-		AddressDto dto = new AddressDto();
+	@Override
+	public @Nullable PersonalDetailsDto getPersonalDetails() {
+		 PersonalDetailsDto dto = new PersonalDetailsDto();
+		    dto.setEducationList(educationMasterDao.findAll());
+		    dto.setCastList(castMasterDao.findAll());
+		    dto.setReligionList(religionMasterDao.findAll());
+		    dto.setCountryList(countryMasterDao.findAll());
+			dto.setStateList(stateMasterDao.findAll());
+			dto.setDistrictList(districtMasterDao.findAll());
+			dto.setCityList(cityMasterDao.findAll());
+			dto.setTalukaList(talukaMasterDao.findAll());
+			dto.setWardList(wardMasterDao.findAll());
+			dto.setOccupationList(occupationMasterDao.findAll());
+		    return dto;
+	}
 
-		dto.setCountryMaster(countryMasterDao.findAll());
+	@Override
+	public List<CustomerMaster> search(String searchBy, String searchValue, int limit) {
+		
+		 if (searchValue == null || searchValue.trim().isEmpty()) {
+	            return List.of();
+	        }
 
-		dto.setStateMaster(stateMasterDao.findAll());
+	        List<CustomerMaster> result;
 
-		dto.setDistrictMaster(districtMasterDao.findAll());
+	        if ("id".equalsIgnoreCase(searchBy)) {
+	            result = customerMasterDao.searchById(searchValue);
+	        } else {
+	            result = customerMasterDao.searchByName(searchValue);
+	        }
 
-		dto.setCityMaster(cityMasterDao.findAll());
-		dto.setTalukaMaster(talukaMasterDao.findAll());
-		dto.setWardMaster(wardMasterDao.findAll());
-
-		return dto;
+	        // return only TOP N records
+	        return result.stream()
+	                     .limit(limit)
+	                     .toList();
 	}
 
 }

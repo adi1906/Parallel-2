@@ -8,7 +8,7 @@ import com.utkarsh.core.model.CustomerOccupation;
 @Service
 public class CustomerOccupationMapper {
 
-    public CustomerOccupation toEntity(CustomerOccupationDto dto) {
+	public static  CustomerOccupation toEntity(CustomerOccupationDto dto) {
         if (dto == null) return null;
 
         CustomerOccupation entity = new CustomerOccupation();
@@ -24,7 +24,7 @@ public class CustomerOccupationMapper {
         return entity;
     }
 
-    public CustomerOccupationDto toDto(CustomerOccupation entity) {
+	public static  CustomerOccupationDto toDto(CustomerOccupation entity) {
         if (entity == null) return null;
 
         CustomerOccupationDto dto = new CustomerOccupationDto();
@@ -40,7 +40,7 @@ public class CustomerOccupationMapper {
         return dto;
     }
     
-    public void updateEntity(CustomerOccupationDto dto, CustomerOccupation entity) {
+	public static  void updateEntity(CustomerOccupationDto dto, CustomerOccupation entity) {
         if (dto == null || entity == null) return;
 
         if (dto.getOccupationId() != null)

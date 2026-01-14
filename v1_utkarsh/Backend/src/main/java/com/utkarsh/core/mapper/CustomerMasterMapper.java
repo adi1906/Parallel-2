@@ -10,7 +10,7 @@ import com.utkarsh.core.model.CustomerMaster;
 @Service
 public class CustomerMasterMapper {
 
-	public CustomerMaster toEntity(CustomerMasterDto dto) {
+	public static  CustomerMaster toEntity(CustomerMasterDto dto) {
 		if (dto == null)
 			return null;
 
@@ -50,7 +50,7 @@ public class CustomerMasterMapper {
 		return entity;
 	}
 
-	public CustomerMasterDto toDto(CustomerMaster entity) {
+	public static  CustomerMasterDto toDto(CustomerMaster entity) {
 		if (entity == null)
 			return null;
 
@@ -91,7 +91,7 @@ public class CustomerMasterMapper {
 		return dto;
 	}
 
-	public void updateEntity(CustomerMasterDto dto, CustomerMaster entity) {
+	public static  void updateEntity(CustomerMasterDto dto, CustomerMaster entity) {
 		if (dto == null || entity == null)
 			return;
 

@@ -4,11 +4,8 @@ const CustomerBasicInfo = ({
   customerType = "Individual",
   customerId ,
   onTypeChange,
-  onIdChange
-  
 }) => {
-  const { i18n, t } = useTranslation();
-    const isMarathi = i18n.language === "mr";
+  const { t } = useTranslation();
   return (
     <div className="section">
       <h3>{t("basicCustomerInformation")}</h3>

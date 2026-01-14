@@ -8,7 +8,7 @@ import com.utkarsh.core.model.CompanyContactKyc;
 @Service
 public class CompanyContactKycMapper {
 
-    public CompanyContactKyc toEntity(CompanyContactKycDto dto) {
+    public static CompanyContactKyc toEntity(CompanyContactKycDto dto) {
         if (dto == null) return null;
 
         CompanyContactKyc entity = new CompanyContactKyc();
@@ -20,7 +20,7 @@ public class CompanyContactKycMapper {
     }
 
     /* ================= UPDATE SAFE METHOD ================= */
-    public void updateEntity(CompanyContactKycDto dto, CompanyContactKyc entity) {
+    public static void updateEntity(CompanyContactKycDto dto, CompanyContactKyc entity) {
         if (dto == null || entity == null) return;
 
         if (dto.getKycDocName() != null)
@@ -34,7 +34,7 @@ public class CompanyContactKycMapper {
             entity.setKycDocImage(dto.getKycDocImage());
     }
 
-    public CompanyContactKycDto toDto(CompanyContactKyc entity) {
+    public static CompanyContactKycDto toDto(CompanyContactKyc entity) {
         if (entity == null) return null;
 
         CompanyContactKycDto dto = new CompanyContactKycDto();

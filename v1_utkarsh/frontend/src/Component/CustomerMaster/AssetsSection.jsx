@@ -92,7 +92,6 @@ const AssetsSection = ({ data = {}, onChange }) => {
           value={asset.name}
           onChange={(e) => setAsset({ ...asset, name: e.target.value })}
         />
-        {/* {errors.name && <span className="error-text">{errors.name}</span>} */}
       </label>
 
       <label>
@@ -102,7 +101,6 @@ const AssetsSection = ({ data = {}, onChange }) => {
           onChange={(e) => { if (e.target.value.length <= 6) {setAsset({ ...asset, amount: e.target.value })}}}
           onKeyDown={e=>allowNumberOnly(e)}
         />
-        {/* {errors.amount && <span className="error-text">{errors.amount}</span>} */}
       </label>
 
       <button type="button" onClick={addAsset}>

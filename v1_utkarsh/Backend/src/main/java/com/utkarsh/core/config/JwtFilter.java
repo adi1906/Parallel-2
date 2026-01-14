@@ -120,7 +120,9 @@ public class JwtFilter extends OncePerRequestFilter {
 				|| (path.equals("/users/v1/update") && request.getMethod().equals("PATCH"))
 				|| (path.equals("/customers/v1/create/company") && request.getMethod().equals("POST"))
 				|| (path.equals("/customers/v1/create/individual") && request.getMethod().equals("POST"))
-				|| (path.equals("/customers/v1/address") && request.getMethod().equals("GET"));
+				|| (path.equals("/customers/v1/personaldetails") && request.getMethod().equals("GET"))
+				|| (path.equals("/customers/v1/kyc") && request.getMethod().equals("DELETE"))
+				|| (path.equals("/customers/v1/search") && request.getMethod().equals("GET"));
 	}
 
 	@Override

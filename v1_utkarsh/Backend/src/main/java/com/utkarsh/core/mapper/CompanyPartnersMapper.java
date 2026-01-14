@@ -6,9 +6,9 @@ import com.utkarsh.core.dto.CompanyPartnersDto;
 import com.utkarsh.core.model.CompanyPartners;
 
 @Service
-public class CompanyPartnersMapper {
+public  class CompanyPartnersMapper {
 
-	public CompanyPartners toEntity(CompanyPartnersDto dto) {
+	public static  CompanyPartners toEntity(CompanyPartnersDto dto) {
         if (dto == null) return null;
 
         CompanyPartners entity = new CompanyPartners();
@@ -22,7 +22,7 @@ public class CompanyPartnersMapper {
         return entity;
     }
 
-    public CompanyPartnersDto toDto(CompanyPartners entity) {
+    public static  CompanyPartnersDto toDto(CompanyPartners entity) {
         if (entity == null) return null;
 
         CompanyPartnersDto dto = new CompanyPartnersDto();
@@ -37,7 +37,7 @@ public class CompanyPartnersMapper {
     }
     
     /* ================= UPDATE (SAFE) ================= */
-    public void updateEntity(
+    public static  void updateEntity(
             CompanyPartnersDto dto,
             CompanyPartners entity) {
 

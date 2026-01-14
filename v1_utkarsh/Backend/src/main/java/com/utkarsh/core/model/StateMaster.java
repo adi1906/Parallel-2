@@ -1,8 +1,6 @@
 package com.utkarsh.core.model;
 import jakarta.persistence.*;
 
-import java.util.List;
-
 @Entity
 @Table(name = "statemaster")
 public class StateMaster {

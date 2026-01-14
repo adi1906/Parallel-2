@@ -8,7 +8,7 @@ import com.utkarsh.core.model.CustomerAssets;
 @Service
 public class CustomerAssetsMapper {
 
-	public CustomerAssets toEntity(CustomerAssetsDto dto) {
+	public static  CustomerAssets toEntity(CustomerAssetsDto dto) {
         if (dto == null) return null;
 
         CustomerAssets entity = new CustomerAssets();
@@ -30,7 +30,7 @@ public class CustomerAssetsMapper {
         return entity;
     }
 
-    public CustomerAssetsDto toDto(CustomerAssets entity) {
+    public static  CustomerAssetsDto toDto(CustomerAssets entity) {
         if (entity == null) return null;
 
         CustomerAssetsDto dto = new CustomerAssetsDto();
@@ -52,7 +52,7 @@ public class CustomerAssetsMapper {
         return dto;
     }
     
-    public void updateEntity(
+    public static  void updateEntity(
             CustomerAssetsDto dto,
             CustomerAssets entity) {
 

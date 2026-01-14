@@ -8,7 +8,7 @@ import com.utkarsh.core.model.CustomerKyc;
 @Service
 public class CustomerKycMapper {
 
-	public CustomerKyc toEntity(CustomerKycDTO dto) {
+	public static CustomerKyc toEntity(CustomerKycDTO dto) {
         if (dto == null) return null;
 
         CustomerKyc entity = new CustomerKyc();
@@ -19,7 +19,7 @@ public class CustomerKycMapper {
         return entity;
     }
 
-    public CustomerKycDTO toDto(CustomerKyc entity) {
+    public static  CustomerKycDTO toDto(CustomerKyc entity) {
         if (entity == null) return null;
 
         CustomerKycDTO dto = new CustomerKycDTO();
@@ -30,7 +30,7 @@ public class CustomerKycMapper {
         return dto;
     }
     
-    public void updateEntity(CustomerKycDTO dto, CustomerKyc entity) {
+    public static  void updateEntity(CustomerKycDTO dto, CustomerKyc entity) {
         if (dto == null || entity == null) return;
 
         if (dto.getDocName() != null)

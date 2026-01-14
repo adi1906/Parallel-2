@@ -9,7 +9,7 @@ import com.utkarsh.core.model.CompanyCustomerDetails;
 public class CompanyCustomerDetailsMapper {
 
     /* ================= CREATE ================= */
-    public CompanyCustomerDetails toEntity(CompanyCustomerDetailsDto dto) {
+    public static CompanyCustomerDetails toEntity(CompanyCustomerDetailsDto dto) {
         if (dto == null) return null;
 
         CompanyCustomerDetails entity = new CompanyCustomerDetails();
@@ -40,7 +40,7 @@ public class CompanyCustomerDetailsMapper {
     }
 
     /* ================= UPDATE (SAFE) ================= */
-    public void updateEntity(
+    public static void updateEntity(
             CompanyCustomerDetailsDto dto,
             CompanyCustomerDetails entity) {
 
@@ -110,7 +110,7 @@ public class CompanyCustomerDetailsMapper {
             entity.setSalesNo(dto.getSalesNo());
     }
 
-    public CompanyCustomerDetailsDto toDto(CompanyCustomerDetails entity) {
+    public static CompanyCustomerDetailsDto toDto(CompanyCustomerDetails entity) {
         if (entity == null) return null;
 
         CompanyCustomerDetailsDto dto = new CompanyCustomerDetailsDto();

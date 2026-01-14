@@ -242,7 +242,7 @@ i18n.use(initReactI18next).init({
         subCaste: "Sub Caste",
 
         bloodGroup: "Blood Group",
-
+        customerName: "Customer Name",
         uploadPhoto: "Upload Photo",
         openCamera: "📷 Open Camera",
         capture: "Capture",
@@ -298,8 +298,10 @@ i18n.use(initReactI18next).init({
           phoneDigits: "Phone number must be 10 digits",
           aadhaarDigits: "Aadhaar must be 12 digits",
           numberOnly: "{{field}} must contain only digits"
-        }
-
+        },
+        title: "Title",
+        accountOpeningDate: "Acc. Opening Date",
+        searchCustomer: "Search customer"
       }
     },
     mr: {
@@ -328,6 +330,7 @@ i18n.use(initReactI18next).init({
         controls: "नियंत्रणे",
         logout: "लॉगआउट",
         hello: "नमस्कार",
+        customerName: "ग्राहकाचे नाव",
 
         addNewUser: "नवीन वापरकर्ता जोडा",
         editUser: "वापरकर्ता संपादित करा",
@@ -592,9 +595,9 @@ i18n.use(initReactI18next).init({
           aadhaarDigits: "आधार 12 अंकांचा असावा",
           numberOnly: "{{field}} मध्ये फक्त अंक असावे"
         },
-
-
-
+        title: "उपाधी",
+        accountOpeningDate: "खाते उघडण्याची तारीख",
+        searchCustomer: "ग्राहक शोधा",
       }
     }
   },

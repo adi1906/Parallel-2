@@ -8,7 +8,7 @@ import com.utkarsh.core.model.CustomerAddress;
 @Service
 public class CustomerAddressMapper {
 
-	public CustomerAddress toEntity(CustomerAddressDto dto) {
+	public static  CustomerAddress toEntity(CustomerAddressDto dto) {
         if (dto == null) return null;
 
         CustomerAddress entity = new CustomerAddress();
@@ -43,7 +43,7 @@ public class CustomerAddressMapper {
         return entity;
     }
 
-    public CustomerAddressDto toDto(CustomerAddress entity) {
+    public static  CustomerAddressDto toDto(CustomerAddress entity) {
         if (entity == null) return null;
 
         CustomerAddressDto dto = new CustomerAddressDto();
@@ -78,7 +78,7 @@ public class CustomerAddressMapper {
         return dto;
     }
     
-    public void updateEntity(
+    public static  void updateEntity(
             CustomerAddressDto dto,
             CustomerAddress entity) {
 
