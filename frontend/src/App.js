@@ -6,6 +6,7 @@ import Login from './Component/Login';
 import Navbar from './Component/Navbar';
 import CustomerOnboardingForm from './Component/CustomerMaster/CustomerOnboardingForm';
 import ProtectedRoute from './Component/ProtectedRoute';
+import DepositMasterForm from "./Component/DepositMaster/DepositMasterForm";
 
 import { loginSuccess, authChecked } from "./SessionManagement/authSlice";
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -71,6 +72,7 @@ const App = () => {
       {/* PROTECTED ROUTES */}
       <Route element={<ProtectedRoute><Navbar /></ProtectedRoute>}>
         <Route path="/navbar" element={<div />} />
+<Route path="/deposit-master" element={<DepositMasterForm />} />
         <Route path="/customer-master" element={<CustomerOnboardingForm />} />
         <Route path="/add-user" element={<UserRegister />} />
       </Route>

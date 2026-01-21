@@ -1,27 +1,17 @@
 package com.utkarsh.core.controller;
 
-import java.time.Duration;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.utkarsh.core.config.JwtUtil;
 import com.utkarsh.core.dto.LoginRequestDto;
 import com.utkarsh.core.dto.LoginResponseDto;
 import com.utkarsh.core.model.User;
 import com.utkarsh.core.service.AuthService;
-
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth/v1")
@@ -38,7 +28,6 @@ public class AuthController {
         if (user == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid Credentials");
         }
-//        System.out.print("logintime is"+login.getLoginTime());
 
         String token = jwtUtil.generateToken(user.getCuserId().toString(), "ROLE_USER");
 
@@ -55,6 +44,10 @@ public class AuthController {
         cookie.setPath("/");
         cookie.setMaxAge(24 * 60 * 60);
         response.addCookie(cookie);
+        
+   
+
+        
 
         LoginResponseDto dto = new LoginResponseDto();
         dto.setUserId(user.getCuserId());

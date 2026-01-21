@@ -2,9 +2,9 @@ package com.utkarsh.core.dao;
 
 import java.util.List;
 
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.query.Param;
 
 import com.utkarsh.core.model.CompanyCustomerDetails;
@@ -36,7 +36,7 @@ public interface CompanyCustomerDetailsDao extends JpaRepository<CompanyCustomer
 		    value = "SELECT * FROM company_customer_details ORDER BY customer_id",
 		    nativeQuery = true
 		)
-		List<CompanyCustomerDetails> findTopCompanies(Pageable pageable);
+		List<CompanyCustomerDetails> findTopCompanies(PageRequest pageRequest);
 
 
 }

@@ -1,5 +1,6 @@
 package com.utkarsh.core.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -14,6 +15,9 @@ import java.util.Arrays;
 @Configuration
 public class SecurityConfig {
 
+	@Autowired
+	private JwtFilter jwtFilter;
+	
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
@@ -21,10 +25,11 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource())) // configure CORS properly
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/v1/**", "/customers/v1/**","/bank/v1/**","/users/v1/**").permitAll()
+                .requestMatchers("/auth/v1/**", "/customers/v1/**","/bank/v1/**","/users/v1/**", "/deposite/v1/**").permitAll()
                 .anyRequest().authenticated()
             )
-            .addFilterBefore(new JwtFilter(), UsernamePasswordAuthenticationFilter.class);
+//            .addFilterBefore(new JwtFilter(), UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

@@ -51,6 +51,7 @@ public interface CustomerCrudService {
 
 	List<CustomerMaster> search(String searchBy, String searchValue, int limit);
 
+	
 	@Nullable
 	List<CompanyCustomerDetails> searchCompany(String searchBy, String searchValue, int limit);
 

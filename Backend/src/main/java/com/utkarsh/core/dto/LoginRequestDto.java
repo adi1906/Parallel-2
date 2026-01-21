@@ -9,15 +9,13 @@ public class LoginRequestDto {
 	public LoginRequestDto() {
 		super();
 	}
-
-	public LoginRequestDto(String cpassword, Integer cuserId, String fingerprint,String deviceId) {
+	public LoginRequestDto(String cpassword, Integer cuserId, String fingerprint, String deviceId) {
 		super();
 		this.cpassword = cpassword;
 		this.cuserId = cuserId;
 		this.fingerprint = fingerprint;
 		this.deviceId = deviceId;
 	}
-
 	public String getCpassword() {
 		return cpassword;
 	}

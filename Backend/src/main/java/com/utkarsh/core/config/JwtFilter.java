@@ -113,19 +113,41 @@ public class JwtFilter extends OncePerRequestFilter {
 	private JwtUtil jwtUtil;
 
 	@Override
+//	protected boolean shouldNotFilter(HttpServletRequest request) {
+//		String path = request.getRequestURI();
+//		return request.getMethod().equalsIgnoreCase("OPTIONS") || path.startsWith("/auth/v1/") // login/logout public
+//				|| (path.equals("/users/v1/register") && request.getMethod().equals("POST"))
+//				|| (path.equals("/users/v1/update") && request.getMethod().equals("PATCH"))
+//				|| (path.equals("/customers/v1/create/company") && request.getMethod().equals("POST"))
+//				|| (path.equals("/customers/v1/create/individual") && request.getMethod().equals("POST"))
+//				|| (path.equals("/customers/v1/personaldetails") && request.getMethod().equals("GET"))
+//				|| (path.equals("/customers/v1/kyc") && request.getMethod().equals("DELETE"))
+//				|| (path.equals("/customers/v1/search") && request.getMethod().equals("GET"))
+//				|| (path.equals("/deposite/v1/alldetails") && request.getMethod().equals("GET"));
+//
+//	}
+//	protected boolean shouldNotFilter(HttpServletRequest request) {
+//	    String path = request.getRequestURI();
+//
+//	    return request.getMethod().equalsIgnoreCase("OPTIONS")
+//	        || path.startsWith("/auth/v1/")
+//	        || path.startsWith("/users/v1/register")
+//	        || path.startsWith("/customers/v1/")
+//	        || path.startsWith("/deposite/v1/");
+//	}
 	protected boolean shouldNotFilter(HttpServletRequest request) {
-		String path = request.getRequestURI();
-		return request.getMethod().equalsIgnoreCase("OPTIONS") || path.startsWith("/auth/v1/") // login/logout public
-				|| (path.equals("/users/v1/register") && request.getMethod().equals("POST"))
-				|| (path.equals("/users/v1/update") && request.getMethod().equals("PATCH"))
-				|| (path.equals("/customers/v1/create/company") && request.getMethod().equals("POST"))
-				|| (path.equals("/customers/v1/create/individual") && request.getMethod().equals("POST"))
-				|| (path.equals("/customers/v1/personaldetails") && request.getMethod().equals("GET"))
-				|| (path.equals("/customers/v1/kyc") && request.getMethod().equals("DELETE"))
-				|| (path.equals("/customers/v1/search") && request.getMethod().equals("GET"))
-				|| (path.equals("/customers/v1/company") && request.getMethod().equals("GET"))
-				|| (path.equals("/customers/v1/company/search") && request.getMethod().equals("GET"));
+	    String path = request.getRequestURI();
+	    String contextPath = request.getContextPath(); // e.g., "/utkarsh"
+	    String relativePath = path.substring(contextPath.length());
+
+	    return request.getMethod().equalsIgnoreCase("OPTIONS")
+	        || relativePath.startsWith("/auth/v1/")
+	        || relativePath.startsWith("/users/v1/register")
+	        || relativePath.startsWith("/customers/v1/")
+	        || relativePath.startsWith("/deposite/v1/");
+	    
 	}
+
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)

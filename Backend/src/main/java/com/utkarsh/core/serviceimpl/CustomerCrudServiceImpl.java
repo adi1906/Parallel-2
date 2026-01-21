@@ -501,6 +501,6 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 	public List<CompanyCustomerDetails> getTopCompanies(int limit) {
 	    return companyCustomerDetailsDao.findTopCompanies(PageRequest.of(0, limit));
 //		return companyCustomerDetailsDao.findAll(PageRequest.of(0, 50)).getContent();
-	}
+	}   
 
 }

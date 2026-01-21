@@ -31,6 +31,8 @@ i18n.use(initReactI18next).init({
         controls: "Controls",
         logout: "Logout",
         hello: "Hello",
+        sessionTimeout:"Session timed out due to inactivity. Please login again.",
+        pleaseLoginAgain:"Please login again to continue.",
 
         // User Master
         addNewUser: "ADD NEW USER",
@@ -271,7 +273,6 @@ i18n.use(initReactI18next).init({
         name: "Name",
         number: "Number",
 
-        companyId : "Company ID",
         companyFirmDetails: "Company / Firm Details",
         companyFirmName: "Company / Firm Name",
         soleProprietorship: "Sole Proprietorship",
@@ -290,6 +291,99 @@ i18n.use(initReactI18next).init({
         OCC1: "Retired",
         OTHER: "Other",
 
+         // Deposit Master - Tabs
+        generalTab: "General",
+        personalInfoTab: "Personal Information",
+        financialInfoTab: "Financial Information",
+        depositTab: "Deposit",
+        savingsCurrentTab: "Savings | Current Account",
+
+        // Tab 1 - General (Exact Match)
+        khatavniKramank: "Ledger Number", // Khatavni Kramank
+        khateKramank: "Account Number", // Khate Kramank
+        grahakKramank: "Customer Number", // Grahak Kramank
+        grahakachiMahiti: "Customer Info", // Grahakachi Mahiti
+        sanchalakKramank: "Director No", // Sanchalak Kramank
+        englishName: "English Name",
+        sabhasadPrakar: "Member Type", // Sabhasad Prakar
+        sabhasadNumber: "Member Number", // Sabhasad Number
+        prakar: "Type", // Prakar
+        samayikKhate: "Joint Account", // Samayik Khate
+        // customerName: "Customer Name", // Grahakache Nav
+
+        // Tab 2 - Personal Information (Exact Match)
+        patta: "Address", // Patta
+        shahar: "City", // Shahar
+        // phone: "Phone",
+        visheshShuchna: "Special Instruction", // Vishesh Shuchna
+        varsacheNav: "Nominee Name", // Varsache Nav
+        varsachiMahiti: "Nominee Info", // Varsachi Mahiti (Button)
+        olakhnaryacheNav: "Introducer Name", // Olkahnarycahe nav
+        olakhnaryachaPatta: "Introducer Address", // Olakhnaryracha patta
+        olakhnaryacheGavShahar: "Introducer City", // Olkahnarycaha gav/ shahar
+        checkPustak: "Check Book", // Check pustak
+        form15H: "Form 15 H",
+        sms: "S.M.S.",
+
+        // Tab 3 - Financial Information (Exact Match)
+        suruvatichiDinak: "Start Date", // Suruvatichi Dinak
+        asOnDate: "As on Date",
+        kalavadhi: "Period", // Kalavadhi
+        mahine: "Months",
+        divas: "Days",
+        shevatchiDinak: "End Date", // Shevatchi Dinak
+        interestFrequency: "Interest Frequency", // Vyaj Varga Kalavadhi
+        thevnichiRakkam: "Deposit Amount Rs.", // Thevnichi Rakkam Ru.
+        vyajachaDar: "Interest Rate %", // Vyajacha Dar %
+        mudatiantanDeyaRakkam: "Maturity Amount", // Mudatiantan Deya Rakkam
+        autoRenewal: "Auto Renewal", // Purnaguntavnuk
+        vyajasaha: "With Interest", // Vyajasaha
+        vyajVargaKhtavni: "Interest TRF. GL", // Vyaj Varga Khtavni
+        vyajVargaKhate: "Interest TRF. SL", // Vyaj Varga Khate
+        vasuliPatrakatGhyayacheKa: "Process in Recovery ", // Vasuli patrakat ghyayache ka?
+
+        // Tab 4 - Deposit (Exact Match)
+        thevPavtiKramank: "FD Receipt No ", // Thev Pavti Kramank
+        vyajKadhayacheKa: "Interest Applicable ", // Vyaj Kadhayache Ka?
+        chapaiKeli: "Print FD ", // Chapai Keli
+
+        // Tab 5 - Savings/Current Account (Exact Match)
+        totalSavings: "Total Savings",
+        tatpurteKarj: "Allow TOD ", // Tatpurte Karj
+        tatpurteKarjMaryada: "TOD Limit ", // Tatpurte Karj Maryada
+        tatpurteKarjVyaj: "TOD Int ", // Tatpurte Karj Vyaj
+        tatpurteKarjAntimDinak: "TOD Due Date ", // Tatpurte Karj Antim Dinak
+        vasuliKaraychiKa: "Process Recovery?", // Vasuli karaychi ka?
+
+        // Common
+        print: "Print",
+        comingSoon: "Coming Soon...",
+        renewAccount: "Renew Account",
+
+        // Deposit Master
+        depositMaster: "Deposit Master",
+        depositInformation: "Deposit Information",
+        accountNumber: "Account Number",
+        depositType: "Deposit Type",
+        openingDate: "Opening Date",
+        maturityDate: "Maturity Date",
+        depositAmount: "Deposit Amount",
+        interestRate: "Interest Rate (%)",
+        maturityAmount: "Maturity Amount",
+        nomineeName: "Nominee Name",
+        nomineeRelation: "Nominee Relation",
+        monthlyInstallment: "Monthly Installment",
+        termMonths: "Term (Months)",
+        fixedDeposit: "Fixed Deposit",
+        recurringDeposit: "Recurring Deposit",
+        savingsAccount: "Savings Account",
+        active: "Active",
+        matured: "Matured",
+        closed: "Closed",
+        agentCode : "Agent Code",
+        searchgl : "Find General Ledger",
+
+
         errors: {
           required: "{{field}} is required",
           invalidEmail: "Invalid email format",
@@ -302,7 +396,7 @@ i18n.use(initReactI18next).init({
         },
         title: "Title",
         accountOpeningDate: "Acc. Opening Date",
-        searchCustomer: "Search customer"
+        searchCustomer: "Search customer",
       }
     },
     mr: {
@@ -332,6 +426,8 @@ i18n.use(initReactI18next).init({
         logout: "लॉगआउट",
         hello: "नमस्कार",
         customerName: "ग्राहकाचे नाव",
+        sessionTimeout:"क्रियाशीलता नसल्यामुळे सत्र संपले. कृपया पुन्हा लॉगिन करा.",
+        pleaseLoginAgain:"सुरू ठेवण्यासाठी कृपया पुन्हा लॉगिन करा.",
 
         addNewUser: "नवीन वापरकर्ता जोडा",
         editUser: "वापरकर्ता संपादित करा",
@@ -492,7 +588,6 @@ i18n.use(initReactI18next).init({
         addPartner: "भागीदार जोडा",
 
         // Company Address
-        companyId : "संस्था ओळख क्रमांक",
         companyAddress: "संस्थेचा पत्ता",
         companyFirmDetails: "कंपनी / फर्म तपशील",
         companyFirmName: "कंपनी / फर्मचे नाव",
@@ -586,6 +681,99 @@ i18n.use(initReactI18next).init({
         HOUSEWIFE: "गृहिणी",
         OCC1: "निवृत्त",
         OTHER: "इतर",
+
+         // Deposit Master - Tabs
+        generalTab: "जनरल",
+        personalInfoTab: "वैयक्तिक माहिती",
+        financialInfoTab: "आर्थिक माहिती",
+        depositTab: "ठेव",
+        savingsCurrentTab: "बचत आणि चालू खाते माहिती",
+
+        // Tab 1 - General (Exact Match)
+        khatavniKramank: "खतावणी क्रमांक",
+        khateKramank: "खाते क्रमांक",
+        grahakKramank: "ग्राहक क्रमांक",
+        grahakachiMahiti: "ग्राहकाची माहिती",
+        sanchalakKramank: "संचालक क्र.",
+       
+        sabhasadPrakar: "सभासद प्रकार",
+        sabhasadNumber: "सभासद नंबर",
+        prakar: "प्रकार",
+        samayikKhate: "सामाईक खाते",
+        // customerName: "ग्राहकाचे नाव",
+
+        // Tab 2 - Personal Information
+        patta: "पत्ता",
+        shahar: "शहर",
+        // phone: "फोन",
+        visheshShuchna: "विशेष सुचना",
+        varsacheNav: "वारसाचे नाव",
+        varsachiMahiti: "वारसाची माहिती",
+        olakhnaryacheNav: "ओळखणाऱ्याचे नाव",
+        olakhnaryachaPatta: "ओळखणाऱ्याचा पत्ता",
+        olakhnaryacheGavShahar: "ओळखणाऱ्याचे गाव | शहर",
+        checkPustak: "चेक पुस्तक",
+        form15H: "फॉर्म १५ एच",
+        sms: "एस.एम.एस",
+
+        // Tab 3 - Financial Information (Exact Match)
+        suruvatichiDinak: "सुरुवातीची दिनांक",
+        asOnDate: "अॅज ऑन डेट", // Matches Screenshot transliteration
+        kalavadhi: "कालावधी",
+        mahine: "महिने",
+        divas: "दिवस",
+        shevatchiDinak: "शेवटची दिनांक",
+        interestFrequency: "व्याज वर्ग कालावधी",
+        thevnichiRakkam: "ठेवीची रक्कम रु.",
+        vyajachaDar: "व्याजाचा दर %",
+        mudatiantanDeyaRakkam: "मुदतीअंती देय रक्कम",
+        autoRenewal: "पुर्नगुंतवणुक",
+        vyajasaha: "व्याजासह",
+        vyajVargaKhtavni: "व्याज वर्ग खतावणी",
+        vyajVargaKhate: "व्याज वर्ग खाते",
+        vasuliPatrakatGhyayacheKa: "वसुली पत्रकात घ्यावयाचे का ?",
+
+        // Tab 4 - Deposit (Exact Match)
+        thevPavtiKramank: "ठेव पावती क्रमांक",
+        vyajKadhayacheKa: "व्याज काढायचे का ?",
+        chapaiKeli: "छपाई केली",
+
+        // Tab 5 - Savings/Current Account (Exact Match)
+        totalSavings: "एकूण बचत",
+        tatpurteKarj: "तात्पुरते कर्ज",
+        tatpurteKarjMaryada: "तात्पुरते कर्ज मर्यादा",
+        tatpurteKarjVyaj: "तात्पुरते कर्ज व्याज",
+        tatpurteKarjAntimDinak: "तात्पुरते कर्ज अंतीम दिनांक",
+        vasuliKaraychiKa: "वसुली करायची का ?",
+
+        // Common
+        print: "प्रिंट",
+        comingSoon: "लवकरच येत आहे...",
+        renewAccount: "रिन्यू अकाउंट",
+
+        // Deposit Master
+        depositMaster: "ठेव मास्टर",
+        depositInformation: "ठेव माहिती",
+        accountNumber: "खाते क्रमांक",
+        depositType: "ठेव प्रकार",
+        openingDate: "उघडण्याची तारीख",
+        maturityDate: "परिपक्वता तारीख",
+        depositAmount: "ठेव रक्कम",
+        interestRate: "व्याज दर (%)",
+        maturityAmount: "परिपक्वता रक्कम",
+        nomineeName: "नामनिर्देशिताचे नाव",
+        nomineeRelation: "नामनिर्देशिताचे नाते",
+        monthlyInstallment: "मासिक हप्ता",
+        termMonths: "मुदत (महिने)",
+        fixedDeposit: "मुदत ठेव",
+        recurringDeposit: "आवर्ती ठेव",
+        savingsAccount: "बचत खाते",
+        active: "सक्रिय",
+        matured: "परिपक्व",
+        closed: "बंद",
+        agentCode : "प्रतिनिधी क्रमांक",
+        searchgl: "जनरल लेजर शोधा",
+
 
         errors: {
           required: "{{field}} आवश्यक आहे",

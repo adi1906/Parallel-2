@@ -87,29 +87,25 @@ public class CustomerCrudController {
 	    }
 	   
 	   
-	   
-	   
 	@GetMapping("/fullCustomer/{customerId}")
 	public ResponseEntity<CustomerFullViewDto> getFullCustomer(@PathVariable String customerId) {
 //    	CustomerFullViewDto ct= customercrudsevice.getFullCustomer(customerId);
 //    	System.out.println(ct.getAssets());
 		return ResponseEntity.ok(customercrudsevice.getFullCustomer(customerId));
 	}
-	
-	
 
 	// GET ALL COMPANYS
-//	@GetMapping("/fullCompany")
-//	public ResponseEntity<?> getAllCompanys() {
-//
-//		return ResponseEntity.ok(customercrudsevice.getAllCompanys());
-//	}
-	
-	
+	@GetMapping("/fullCompany")
+	public ResponseEntity<?> getAllCompanys() {
+
+		return ResponseEntity.ok(customercrudsevice.getAllCompanys());
+	}
+
 	@GetMapping("/fullCompany/{customerId}")
 	public ResponseEntity<CompanyFullViewDto> getFullCompanyData(@PathVariable String customerId) {
 		return ResponseEntity.ok(customercrudsevice.getFullCompanyData(customerId));
 	}
+
 
 	@GetMapping("/company/search")
 	public ResponseEntity<List<CompanyCustomerDetails>> searchCompanies(
@@ -129,9 +125,6 @@ public class CustomerCrudController {
 
 	    return ResponseEntity.ok(list); // ✅ even if empty
 	}
-
-
-	
 	
 	@DeleteMapping("/kyc")
 	public ResponseEntity<?> deleteKycDocument(@RequestParam String customerId, @RequestParam String docNumber) {

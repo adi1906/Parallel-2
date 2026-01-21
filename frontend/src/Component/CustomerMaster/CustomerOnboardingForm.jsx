@@ -377,6 +377,7 @@ const CustomerOnboardingForm = () => {
         alert("Individual customer created successfully ✅");
         setFormEnabled(false);
         setFormData(initialFormData);
+        setSelectedCustomerId(null);
       } catch (error) {
         console.error("Individual submit error:", error);
         alert("Unable to create individual customer");
@@ -525,6 +526,7 @@ const CustomerOnboardingForm = () => {
     e.stopPropagation();
     setFormData(initialFormData);
     setFormEnabled(true);
+    setSelectedCustomerId(null);  // ✅ ADD THIS LINE!
     setTimeout(() => {
     firstFieldRef.current?.focus();
   }, 0);
@@ -533,6 +535,7 @@ const CustomerOnboardingForm = () => {
   const handleCancel = () => {
     setFormEnabled(false);
     setFormData(initialFormData);
+    setSelectedCustomerId(null);  // Already there
     // ✅ FIXED: Reset errors and touched state
     setErrors({
       customerMaster: {},
@@ -794,6 +797,7 @@ const CustomerOnboardingForm = () => {
       alert("Customer updated successfully ✅");
       setFormEnabled(false);
       setFormData(initialFormData);
+      setSelectedCustomerId(null);  // Already there
 
       // ✅ FIXED: Reset errors and touched state after successful update
       setErrors({
@@ -1173,5 +1177,4 @@ const CustomerOnboardingForm = () => {
     </div>
   );
 };
-
 export default CustomerOnboardingForm;
