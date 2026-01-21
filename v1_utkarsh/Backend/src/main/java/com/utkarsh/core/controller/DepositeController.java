@@ -1,6 +1,8 @@
 package com.utkarsh.core.controller;
 
 
+import java.time.LocalDate;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,4 +37,8 @@ public class DepositeController {
 		return ResponseEntity.ok(depositeservice.searchAddress(customerId));
 	}
 
+	@GetMapping("/startdate")
+	public ResponseEntity<LocalDate> getStartDate(@RequestParam String branchId){
+		return ResponseEntity.ok(depositeservice.getStartDate(branchId));
+	}
 }

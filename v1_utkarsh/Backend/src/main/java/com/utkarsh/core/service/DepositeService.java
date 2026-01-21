@@ -2,6 +2,8 @@ package com.utkarsh.core.service;
 
 
 
+import java.time.LocalDate;
+
 import org.jspecify.annotations.Nullable;
 
 import com.utkarsh.core.dto.DepositDetailsDto;
@@ -17,5 +19,8 @@ public interface DepositeService {
 
 	@Nullable
 	PersonalInfoDto searchAddress(String customerId);
+
+	@Nullable
+	LocalDate getStartDate(String branchId);
 
 }

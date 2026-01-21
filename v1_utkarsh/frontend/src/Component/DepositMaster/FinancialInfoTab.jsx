@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import "../../ComponentCss/DepositMasterForm.css";
+import { useEffect } from "react";
 
 const FinancialInfoTab = ({ data, onChange }) => {
     const { i18n, t } = useTranslation();
@@ -10,6 +11,43 @@ const FinancialInfoTab = ({ data, onChange }) => {
         onChange({ [name]: value });
     };
 
+    useEffect(()=>{
+  if (data.customerNumber) {
+            fetchStartDate();
+        }
+    },[data.customerNumber]);
+
+    const fetchStartDate = async ()=>{
+ try {
+            if (!data.customerNumber) return;
+
+            console.log("branchId is = "+ localStorage.getItem("branchId"))
+            const response = await fetch(`http://localhost:8181/deposite/v1/startdate?branchId=${localStorage.getItem("branchId")}`);
+
+            if (!response.ok) {
+                throw new Error("Failed to fetch start date");
+            }
+
+            // 🔴 BACKEND RETURNS STRING, NOT JSON
+            const startDate = await response.json();;
+
+            handleChange({
+                target: {
+                    name: "openingDate",
+                    value: startDate || ""
+                }
+            });
+
+               handleChange({
+                target: {
+                    name: "asOnDate",
+                    value: startDate || ""
+                }
+            });
+        } catch (err) {
+            console.error("Error fetching member number:", err);
+        }
+    }
     return (
         <div className="tab-panel">
             <div className="personal-info-form">
@@ -27,7 +65,7 @@ const FinancialInfoTab = ({ data, onChange }) => {
                     />
                 </div>
 
-                {/* Age on Date */}
+                {/* As on Date */}
                 <div className="form-row">
                     <label className={isMarathi ? "shivaji-font" : ""}>
                         {t("asOnDate")}

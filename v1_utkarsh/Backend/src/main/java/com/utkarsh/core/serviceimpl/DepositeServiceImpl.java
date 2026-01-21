@@ -1,5 +1,6 @@
 package com.utkarsh.core.serviceimpl;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -9,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.utkarsh.core.dao.AgentMasterDao;
+import com.utkarsh.core.dao.BranchDao;
 import com.utkarsh.core.dao.CityMasterDao;
 import com.utkarsh.core.dao.CustomerAddressDao;
 import com.utkarsh.core.dao.CustomerMasterDao;
@@ -44,7 +46,9 @@ public class DepositeServiceImpl implements DepositeService {
 	CustomerMasterDao customerMasterDao;
 	@Autowired
 	CityMasterDao cityMasterDao;
-
+	@Autowired
+	BranchDao branchDao;
+	
 	@Override
 	public @Nullable DepositDetailsDto allRequiredDetails() {
 		DepositDetailsDto depositDto = new DepositDetailsDto();
@@ -113,7 +117,15 @@ public class DepositeServiceImpl implements DepositeService {
 
 			dto.setIntroducerName(introduceName);
 		}
+		
+//		dto.setAsOnDate(branchDao.getDate());
 		return dto;
+	}
+
+	@Override
+	public @Nullable LocalDate getStartDate(String branchId) {
+		
+		return branchDao.getStartDate(branchId);
 	}
 
 }

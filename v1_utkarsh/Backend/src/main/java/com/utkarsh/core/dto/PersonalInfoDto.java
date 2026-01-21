@@ -7,7 +7,6 @@ public class PersonalInfoDto {
     private String city;
     private String phone;
     private String specialInstruction;
-
     // Nominee
     private String nomineeName;
 
@@ -23,24 +22,29 @@ public class PersonalInfoDto {
 
     // Constructors
     public PersonalInfoDto() {}
-
+  
+    
+ 
     public PersonalInfoDto(String address, String city, String phone, String specialInstruction,
-                           String nomineeName, String introducerName, String introducerAddress,
-                           String introducerCity, String checkBook, String form15H, String smsService) {
-        this.address = address;
-        this.city = city;
-        this.phone = phone;
-        this.specialInstruction = specialInstruction;
-        this.nomineeName = nomineeName;
-        this.introducerName = introducerName;
-        this.introducerAddress = introducerAddress;
-        this.introducerCity = introducerCity;
-        this.checkBook = checkBook;
-        this.form15H = form15H;
-        this.smsService = smsService;
-    }
+			String nomineeName, String introducerName, String introducerAddress, String introducerCity,
+			String checkBook, String form15h, String smsService) {
+		super();
+		this.address = address;
+		this.city = city;
+		this.phone = phone;
+		this.specialInstruction = specialInstruction;
+		this.nomineeName = nomineeName;
+		this.introducerName = introducerName;
+		this.introducerAddress = introducerAddress;
+		this.introducerCity = introducerCity;
+		this.checkBook = checkBook;
+		form15H = form15h;
+		this.smsService = smsService;
+	}
 
-    // Getters & Setters
+
+
+	// Getters & Setters
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
 
