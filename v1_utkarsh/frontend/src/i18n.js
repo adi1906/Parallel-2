@@ -386,6 +386,7 @@ i18n.use(initReactI18next).init({
 
         errors: {
           required: "{{field}} is required",
+          pleaseFillRequired: "Please fill all required fields",
           invalidEmail: "Invalid email format",
           invalidPAN: "Invalid PAN format",
           invalidDOB: "Invalid date of birth",
@@ -777,6 +778,7 @@ i18n.use(initReactI18next).init({
 
         errors: {
           required: "{{field}} आवश्यक आहे",
+          pleaseFillRequired : "कृपया सर्व आवश्यक फील्ड भरा." ,
           invalidEmail: "अवैध ईमेल फॉरमॅट",
           invalidPAN: "अवैध पॅन फॉरमॅट",
           invalidDOB: "अवैध जन्म तारीख",

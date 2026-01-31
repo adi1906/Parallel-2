@@ -3,9 +3,9 @@ package com.utkarsh.core.dao;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.utkarsh.core.model.Deposite;
+import com.utkarsh.core.model.DepositMaster;
 
 @Repository
-public interface DepositeDao extends JpaRepository<Deposite, String>{
+public interface DepositDao extends JpaRepository<DepositMaster, String>{
 
 }

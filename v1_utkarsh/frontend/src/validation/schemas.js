@@ -1,320 +1,3 @@
-// // import {
-// //   required,
-// //   minLength,
-// //   maxLength,
-// //   numberOnly,
-// //   email,
-// //   pattern,
-// //   dateNotFuture,
-// //   ageValidator
-// // } from "./validator";
-
-// // import { t } from "i18next";
-// // export const customerMasterSchema = {
-// //   name: {
-// //     first: required(t("errors.required", { field: t("firstName") })),
-// //     middle: required(t("errors.required", { field: t("middleName") })),
-// //     last: required(t("errors.required", { field: t("lastName") }))
-// //   },
-// //   fatherHusbandName: required(t("errors.required", { field: t("fatherHusbandName") })),
-// //   dob: (value) => {
-// //     let error = required(t("errors.required", { field: t("dob") }))(value);
-// //     if (error) return error;
-// //     error = dateNotFuture(t("errors.futureDOB"))(value);
-// //     if (error) return error;
-// //     return ageValidator(0, t("errors.invalidDOB"))(value);
-// //   },
-// //   phone: (value) => {
-// //     let error = numberOnly(t("errors.numberOnly", { field: t("phone") }))(value);
-// //     if (error) return error;
-// //     error = minLength(10, t("errors.phoneDigits"))(value);
-// //     if (error) return error;
-// //     return maxLength(10, t("errors.phoneDigits"))(value);
-// //   },
-// //   email: email(t("errors.invalidEmail")),
-// //   pan: (value) => {
-// //     let error = required(t("errors.required", { field: t("panNo") }))(value);
-// //     if (error) return error;
-// //     return pattern(/[A-Z]{5}[0-9]{4}[A-Z]{1}/, t("errors.invalidPAN"))(value);
-// //   },
-// //   aadhaar: (value) => {
-// //     let error = required(t("errors.required", { field: t("aadhaar") }))(value);
-// //     if (error) return error;
-// //     error = numberOnly(t("errors.numberOnly", { field: t("aadhaar") }))(value);
-// //     if (error) return error;
-// //     error = minLength(12, t("errors.aadhaarDigits"))(value);
-// //     if (error) return error;
-// //     return maxLength(12, t("errors.aadhaarDigits"))(value);
-// //   }
-// // };
-
-// // export const addressSchema = {
-// //   local: {
-// //     address: [required()],
-// //     mobile1: [
-// //       required(),
-// //       numberOnly(),
-// //       minLength(10),
-// //       maxLength(10)
-// //     ],
-// //     city: [required()],
-// //     state: [required()],
-// //     pincode: [
-// //       numberOnly(),
-// //       minLength(6),
-// //       maxLength(6)
-// //     ]
-// //   },
-// //   permanent: {
-// //     address: [required()],
-// //     mobile1: [
-// //       required(),
-// //       numberOnly(),
-// //       minLength(10),
-// //       maxLength(10)
-// //     ],
-// //     city: [required()],
-// //     state: [required()],
-// //     pincode: [
-// //       numberOnly(),
-// //       minLength(6),
-// //       maxLength(6)
-// //     ]
-// //   }
-// // };
-
-// // export const companySchema = {
-// //   name: [required()],
-// //   constitution: [required()],
-  
-// // };
-
-// // export const partnerSchema = {
-// //   customerId: [required()],
-// //   name: [required()],
-// //   pan: [],
-// //   mobile: [numberOnly(), minLength(10), maxLength(10)]
-// // };
-
-// // export const businessSchema = {
-// //   occupation: [required()],
-// //   // address: [required()],
-// //   email: [email()],
-// // };
-
-// // export const kycSchema = {
-// //   name: [],
-// //   number: [],
-// // };
-
-// // export const assetSchema = {
-// //   name: [],
-// //   amount: [ numberOnly()]
-// // };
-
-// // export const assetsSummarySchema = {
-// //   annualIncome: [numberOnly()],
-// //   netWorth: [numberOnly()],
-// //   usableAcre: [numberOnly()],
-// //   usableGuntha: [numberOnly()],
-// //   totalAcre: [numberOnly()],
-// //   totalGuntha: [numberOnly()],
-// //   eAgreementDate: []
-// // };
-
-// // export const userRegisterSchema = (t) => ({
-// //   bankName: [required(t("invalidBankName"))],
-// //   branchName: [required(t("invalidBranchName"))],
-// //   shortName: [
-// //     required(t("invalidShortName")),
-// //     minLength(2, t("invalidShortNameLength")),
-// //     maxLength(2, t("invalidShortNameLength")),
-// //   ],
-// //   designation: [required(t("invalidDesignation"))],
-// //   userName: [required(t("invalidUserName"))],
-// //   mobile: [
-// //     required(t("invalidMobile")),
-// //     numberOnly(t("invalidMobileDigits")),
-// //     minLength(10, t("invalidMobileDigits")),
-// //     maxLength(10, t("invalidMobileDigits")),
-    
-// //   ],
-// //   debitLimit: [numberOnly(t("invalidDebitLimit"))],
-// //   password: [
-// //     required(t("invalidPassword")),
-// //     minLength(6, t("invalidPasswordLength")),
-// //   ],
-// //   fromDate: [required(t("invalidFromDate"))],
-// //   toDate: [required(t("invalidToDate"))],
-// //   fromTime: [required(t("invalidFromTime"))],
-// //   toTime: [required(t("invalidToTime"))],
-// // });
-
-
-// //================= validation not working ===========================================
-
-// import {
-//   required,
-//   minLength,
-//   maxLength,
-//   numberOnly,
-//   email,
-//   pattern,
-//   dateNotFuture,
-//   ageValidator,
-//   validateField
-// } from "./validator";
-
-// import { t } from "i18next";
-
-// export const customerMasterSchema = {
-//   name: {
-//     first: required(t("errors.required", { field: t("firstName") })),
-//     middle: required(t("errors.required", { field: t("middleName") })),
-//     last: required(t("errors.required", { field: t("lastName") }))
-//   },
-//   fatherHusbandName: required(t("errors.required", { field: t("fatherHusbandName") })),
-//   dob: (value) => {
-//     let error = required(t("errors.required", { field: t("dob") }))(value);
-//     if (error) return error;
-//     error = dateNotFuture(t("errors.futureDOB"))(value);
-//     if (error) return error;
-//     return ageValidator(0, t("errors.invalidDOB"))(value);
-//   },
-//   phone: (value) => {
-//     let error = numberOnly(t("errors.numberOnly", { field: t("phone") }))(value);
-//     if (error) return error;
-//     error = minLength(10, t("errors.phoneDigits"))(value);
-//     if (error) return error;
-//     return maxLength(10, t("errors.phoneDigits"))(value);
-//   },
-//   email: email(t("errors.invalidEmail")),
-//   pan: (value) => {
-//     let error = required(t("errors.required", { field: t("panNo") }))(value);
-//     if (error) return error;
-//     return pattern(/[A-Z]{5}[0-9]{4}[A-Z]{1}/, t("errors.invalidPAN"))(value);
-//   },
-//   aadhaar: (value) => {
-//     let error = required(t("errors.required", { field: t("aadhaar") }))(value);
-//     if (error) return error;
-//     error = numberOnly(t("errors.numberOnly", { field: t("aadhaar") }))(value);
-//     if (error) return error;
-//     error = minLength(12, t("errors.aadhaarDigits"))(value);
-//     if (error) return error;
-//     return maxLength(12, t("errors.aadhaarDigits"))(value);
-//   }
-// };
-
-// // ✅ FIX: Convert array validators to function validators
-// export const addressSchema = {
-//   local: {
-//     address: (value) => validateField(value, [required()]),
-//     mobile1: (value) => validateField(value, [
-//       required(),
-//       numberOnly(),
-//       minLength(10),
-//       maxLength(10)
-//     ]),
-//     city: (value) => validateField(value, [required()]),
-//     state: (value) => validateField(value, [required()]),
-//     pincode: (value) => validateField(value, [
-//       numberOnly(),
-//       minLength(6),
-//       maxLength(6)
-//     ])
-//   },
-//   permanent: {
-//     address: (value) => validateField(value, [required()]),
-//     mobile1: (value) => validateField(value, [
-//       required(),
-//       numberOnly(),
-//       minLength(10),
-//       maxLength(10)
-//     ]),
-//     city: (value) => validateField(value, [required()]),
-//     state: (value) => validateField(value, [required()]),
-//     pincode: (value) => validateField(value, [
-//       numberOnly(),
-//       minLength(6),
-//       maxLength(6)
-//     ])
-//   }
-// };
-
-// export const companySchema = {
-//   companyname: [required()],
-//   dateOfEstablishment: [required()],
-  
-// };
-
-// export  const companyAddressSchema = {
-//   state: [required()],
-//   city:[required()]
-// }
-
-// export const partnerSchema = {
-//   customerId: [],
-//   name: [],
-//   pan: [],
-//   mobile: [numberOnly(), minLength(10), maxLength(10)]
-// };
-
-// export const businessSchema = {
-//   occupation: [required()],
-//   // address: [required()],
-//   email: [email()],
-// };
-
-// export const kycSchema = {
-//   name: [],
-//   number: [],
-// };
-
-// export const assetSchema = {
-//   name: [],
-//   amount: [ numberOnly()]
-// };
-
-// export const assetsSummarySchema = {
-//   annualIncome: [numberOnly()],
-//   netWorth: [numberOnly()],
-//   usableAcre: [numberOnly()],
-//   usableGuntha: [numberOnly()],
-//   totalAcre: [numberOnly()],
-//   totalGuntha: [numberOnly()],
-//   eAgreementDate: []
-// };
-
-// export const userRegisterSchema = (t) => ({
-//   bankName: [required(t("invalidBankName"))],
-//   branchName: [required(t("invalidBranchName"))],
-//   shortName: [
-//     required(t("invalidShortName")),
-//     minLength(2, t("invalidShortNameLength")),
-//     maxLength(2, t("invalidShortNameLength")),
-//   ],
-//   designation: [required(t("invalidDesignation"))],
-//   userName: [required(t("invalidUserName"))],
-//   mobile: [
-//     required(t("invalidMobile")),
-//     numberOnly(t("invalidMobileDigits")),
-//     minLength(10, t("invalidMobileDigits")),
-//     maxLength(10, t("invalidMobileDigits")),
-    
-//   ],
-//   debitLimit: [numberOnly(t("invalidDebitLimit"))],
-//   password: [
-//     required(t("invalidPassword")),
-//     minLength(6, t("invalidPasswordLength")),
-//   ],
-//   fromDate: [required(t("invalidFromDate"))],
-//   toDate: [required(t("invalidToDate"))],
-//   fromTime: [required(t("invalidFromTime"))],
-//   toTime: [required(t("invalidToTime"))],
-// });
-
-
-//===========================================================================
 
 
 import {
@@ -326,7 +9,8 @@ import {
   pattern,
   dateNotFuture,
   ageValidator,
-  validateField
+  validateField,
+  validateCustomer
 } from "./validator";
 
 // ✅ FACTORY FUNCTIONS - These return schemas with proper translations
@@ -480,4 +164,54 @@ export const userRegisterSchema = (t) => ({
   toDate: [required(t("invalidToDate"))],
   fromTime: [required(t("invalidFromTime"))],
   toTime: [required(t("invalidToTime"))],
+});
+
+
+// export const generalTabSchema = {
+//   ledgerNo: [required()],
+//   customerNumber: [required()]
+// };
+
+export const generalTabSchema = (t) => ({
+  ledgerNo: [required(t("errors.required", { field: t("khatavniKramank") }))],
+  customerNumber: [required(t("errors.required", { field: t("grahakKramank") }))]
+});
+
+
+// Add these new schemas to your schemas.js file
+
+// export const financialInfoTabSchema = (t) => ({
+//   termPeriod: (value, data) => {
+//     // Check if either termMonths or termDays has a value
+//     if (!data.termMonths && !data.termDays) {
+//       return t("errors.required", { field: t("kalavadhi") });
+//     }
+//     return "";
+//   },
+//   depositAmount: [required(t("errors.required", { field: t("thevnichiRakkam") }))]
+// });
+
+// ✅ CORRECT - Use a workaround
+export const financialInfoTabSchema = (t) => ({
+  depositAmount: [required(t("errors.required", { field: t("thevnichiRakkam") }))]
+});
+
+// Add separate validation for period
+export const validateFinancialTab = (data, t) => {
+  const errors = {};
+  
+  // Validate period - at least one must be filled
+  if (!data.termMonths && !data.termDays) {
+    errors.termPeriod = t("errors.required", { field: t("kalavadhi") });
+  }
+  
+  // Validate deposit amount
+  const schema = financialInfoTabSchema(t);
+  const amountErrors = validateCustomer(data, schema);
+  
+  return { ...errors, ...amountErrors };
+};
+
+export const savingsCurrentTabSchema = (t) => ({
+  savingsAmount: [required(t("errors.required", { field: t("thevnichiRakkam") }))]
 });

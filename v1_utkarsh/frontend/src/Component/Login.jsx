@@ -1,12 +1,13 @@
 // for jwt errors other wise above code working fine
 
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import '../ComponentCss/Login.css';
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from 'react-redux';
 import { loginSuccess } from '../SessionManagement/authSlice';
 import { getDeviceId } from '../Utils/deviceId.js';
 import { useTranslation } from "react-i18next";
+import { allowNumberOnly } from "../validation/validator";
 
 const Login = () => {
   const deviceId = getDeviceId();
@@ -64,6 +65,8 @@ const Login = () => {
       const data = await response.json();
       localStorage.setItem("role", data.cuserStat);
       localStorage.setItem("branchId", data.branchId);
+      localStorage.setItem("bankId",data.bankId);
+      
       if (data?.userId) {
         dispatch(loginSuccess(data));
         // setStatusMessage("✅ Login successful! Redirecting...");
@@ -105,6 +108,7 @@ const Login = () => {
               value={formData.username}
               onChange={handleChange}
               disabled={isLoading}
+              onKeyDown={e=>allowNumberOnly(e)}
             />
           </div>
 

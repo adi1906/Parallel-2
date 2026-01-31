@@ -293,11 +293,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 		return "Customer updated successfully";
 	}
 
-	@Override
-	@Transactional
-	public @Nullable Object getCustomer(String customerId) {
-		return customerMasterDao.findById(customerId);
-	}
+
 
 	@Override
 	@Transactional
@@ -305,19 +301,7 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 		return customerMasterDao.findAll(PageRequest.of(0, 50)).getContent();
 	}
 
-	@Override
-	@Transactional
-	public @Nullable Object searchByFirstName(String firstName) {
-		List<CustomerMaster> list = customerMasterDao.findByFirstNameContainingIgnoreCase(firstName);
-		return list;
-	}
 
-	@Override
-	@Transactional
-	public @Nullable Object searchByLastName(String lastName) {
-		List<CustomerMaster> list = customerMasterDao.findByLastNameContainingIgnoreCase(lastName);
-		return list;
-	}
 
 	@Override
 	public @Nullable Object createCompanyCustomer(CompanyCreateRequestDTO request) {
@@ -500,7 +484,6 @@ public class CustomerCrudServiceImpl implements CustomerCrudService {
 	@Override
 	public List<CompanyCustomerDetails> getTopCompanies(int limit) {
 	    return companyCustomerDetailsDao.findTopCompanies(PageRequest.of(0, limit));
-//		return companyCustomerDetailsDao.findAll(PageRequest.of(0, 50)).getContent();
 	}   
 
 }

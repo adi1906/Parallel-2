@@ -53,29 +53,12 @@ public class CustomerCrudController {
 		return ResponseEntity.ok(Map.of("message", customercrudsevice.updateCustomer(customerId, request)));
 	}
 
-//	// GET CUSTOMER BY ID
-//	@GetMapping("/{customerId}")
-//	public ResponseEntity<?> getCustomer(@PathVariable String customerId) {
-//		return ResponseEntity.ok(customercrudsevice.getCustomer(customerId));
-//	}
-//
+
 	// GET ALL CUSTOMERS
 	@GetMapping("")
 	public ResponseEntity<?> getAllCustomers() {
 		return ResponseEntity.ok(customercrudsevice.getAllCustomers());
 	}
-
-//	// SEARCH BY FIRST NAME
-//	@GetMapping("/firstname/{firstName}")
-//	public ResponseEntity<?> searchByFirstName(@PathVariable String firstName) {
-//		return ResponseEntity.ok(customercrudsevice.searchByFirstName(firstName));
-//	}
-//
-//	// SEARCH BY LAST NAME
-//	@GetMapping("/lastname/{lastName}")
-//	public ResponseEntity<?> searchByLastName(@PathVariable String lastName) {
-//		return ResponseEntity.ok(customercrudsevice.searchByLastName(lastName));
-//	}
 
 	   @GetMapping("/search")
 	    public ResponseEntity<List<CustomerMaster>> searchCustomers(
@@ -89,8 +72,7 @@ public class CustomerCrudController {
 	   
 	@GetMapping("/fullCustomer/{customerId}")
 	public ResponseEntity<CustomerFullViewDto> getFullCustomer(@PathVariable String customerId) {
-//    	CustomerFullViewDto ct= customercrudsevice.getFullCustomer(customerId);
-//    	System.out.println(ct.getAssets());
+
 		return ResponseEntity.ok(customercrudsevice.getFullCustomer(customerId));
 	}
 

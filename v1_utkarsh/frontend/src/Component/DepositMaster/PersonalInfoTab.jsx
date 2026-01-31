@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import "../../ComponentCss/DepositMasterForm.css";
 import { useEffect, useState } from "react";
+import { allowTextOnly, allowNumberOnly } from "../../validation/validator";
 import CustomerSearchModal from "./CustomerSearchModal";
 const PersonalInfoTab = ({ data, onChange }) => {
     const { i18n, t } = useTranslation();
@@ -68,6 +69,7 @@ const PersonalInfoTab = ({ data, onChange }) => {
                             name="city"
                             value={data.city}
                             onChange={handleChange}
+                            onKeyDown={e => { allowTextOnly(e, isMarathi) }}
                         />
                     </div>
                 </div>
@@ -81,8 +83,15 @@ const PersonalInfoTab = ({ data, onChange }) => {
                         type="text"
                         name="phone"
                         value={data.phone}
-                        onChange={handleChange}
+                        onChange={(e) => {
+                            if (e.target.value.length <= 10) {
+                                handleChange(e);
+                            }
+                        }}
+
                         className="half-width-input"
+                        onKeyDown={e => allowNumberOnly(e)}
+
                     />
                 </div>
 
@@ -174,6 +183,7 @@ const PersonalInfoTab = ({ data, onChange }) => {
                             name="introducerCity"
                             value={data.introducerCity}
                             onChange={handleChange}
+                            onKeyDown={e => { allowTextOnly(e, isMarathi) }}
                         />
 
                     </div>

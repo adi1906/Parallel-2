@@ -22,16 +22,7 @@ public interface CustomerCrudService {
 	Object updateCustomer(String customerId, CustomerUpdateRequest request);
 
 	@Nullable
-	Object getCustomer(String customerId);
-
-	@Nullable
 	Object getAllCustomers();
-
-	@Nullable
-	Object searchByFirstName(String firstName);
-
-	@Nullable
-	Object searchByLastName(String lastName);
 
 	@Nullable
 	Object createCompanyCustomer(CompanyCreateRequestDTO request);
