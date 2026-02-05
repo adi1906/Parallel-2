@@ -165,7 +165,7 @@ const DepositMasterForm = () => {
 
         /* 🔹 Backend request object */
         const payload = {
-            bankId: localStorage.getItem("bankId"),
+            bankId: localStorage.getItem("bankCode"),
             branchId: localStorage.getItem("branchId"),
             ledgerNo: formData.ledgerNo,
             accountNumber: formData.accountNumber,
@@ -319,7 +319,7 @@ const DepositMasterForm = () => {
         const fetchAllDetails = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:8181/deposite/v1/alldetails"
+                    `http://localhost:8181/reqdetails/v1/alldetails?glcode=${23}`
                 );
                 const data = await response.json(); // parse JSON
                 setRequiredDetails(data);

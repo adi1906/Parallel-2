@@ -65,8 +65,8 @@ const Login = () => {
       const data = await response.json();
       localStorage.setItem("role", data.cuserStat);
       localStorage.setItem("branchId", data.branchId);
-      localStorage.setItem("bankId",data.bankId);
-      
+      localStorage.setItem("bankCode",data.cbankId);
+      localStorage.setItem("bankId",data.bankId)
       if (data?.userId) {
         dispatch(loginSuccess(data));
         // setStatusMessage("✅ Login successful! Redirecting...");

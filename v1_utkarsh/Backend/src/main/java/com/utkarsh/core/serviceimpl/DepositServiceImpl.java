@@ -5,7 +5,6 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,11 +22,7 @@ import com.utkarsh.core.dao.DirectorMasterDao;
 import com.utkarsh.core.dao.GlParamDao;
 import com.utkarsh.core.dao.JointCustomerMasterDao;
 import com.utkarsh.core.dao.ShareMasterDao;
-import com.utkarsh.core.dto.AgentDto;
 import com.utkarsh.core.dto.DepositAccountRequest;
-import com.utkarsh.core.dto.DepositDetailsDto;
-import com.utkarsh.core.dto.DirectorDto;
-import com.utkarsh.core.dto.GeneralLedgerCodeDto;
 import com.utkarsh.core.dto.PersonalInfoDto;
 import com.utkarsh.core.mapper.AccountMasterMapper;
 import com.utkarsh.core.mapper.DepositMasterMapper;
@@ -66,47 +61,7 @@ public class DepositServiceImpl implements DepositService {
 	@Autowired
 	JointCustomerMasterDao jointCustomerMasterDao;
 
-	@Override
-	public DepositDetailsDto allRequiredDetails() {
-		DepositDetailsDto depositDto = new DepositDetailsDto();
-		List<GeneralLedgerCodeDto> ledgerDto = glParamDao.fetchLedgerDetails().stream().map(e -> {
-			GeneralLedgerCodeDto dto = new GeneralLedgerCodeDto();
-			dto.setGlcode((String) e[0]);
-			dto.setGlname((String) e[1]);
-			dto.setShortcode((String) e[2]);
-			return dto;
-		}).collect(Collectors.toList());
-
-		List<AgentDto> agentDto = agentMasterDao.fetchAgentDetails().stream().map(e -> {
-			AgentDto dto = new AgentDto();
-			dto.setAgentName((String) e[0]);
-			dto.setAgentCode((String) e[1]);
-			return dto;
-		}).collect(Collectors.toList());
-
-		List<DirectorDto> directorDto = directorMasterDao.fetchDirectorDetails().stream().map(e -> {
-			DirectorDto dto = new DirectorDto();
-			dto.setDirectorCode(String.valueOf(e[0]));
-			dto.setDirectorName((String) e[1]);
-			return dto;
-		}).collect(Collectors.toList());
-		depositDto.setDirectors(directorDto);
-		depositDto.setAgents(agentDto);
-		depositDto.setGldetails(ledgerDto);
-		return depositDto;
-	}
-
-	@Override
-	public String searchByCustomerId(String customerId) {
-
-		String accountNo = shareMasterDao.findAccountNoByCustomerId(customerId);
-
-		if (accountNo == null) {
-			return null;
-		}
-		return accountNo.length() > 8 ? accountNo.substring(accountNo.length() - 8) : accountNo;
-	}
-
+	
 	@Override
 	public PersonalInfoDto searchAddress(String customerId) {
 		PersonalInfoDto dto = new PersonalInfoDto();
@@ -288,6 +243,9 @@ public class DepositServiceImpl implements DepositService {
 			String lastAccountNo = accountMasterDao.getLastAccountNo(prefix);
 
 			String newAccountNo;
+			if(request.getLedgerNo().equals("230080")) {
+				
+			}
 			if (lastAccountNo == null || lastAccountNo.isBlank()) {
 				newAccountNo = prefix + "00000001";
 			} else {
@@ -325,9 +283,7 @@ public class DepositServiceImpl implements DepositService {
 	        }
 
 		} catch (Exception e) {
-//			System.out.println("Deposit account creation failed" + e);
-//			throw new RuntimeException("Deposit account creation failed", e);
-			e.printStackTrace(); // 🔥 THIS IS CRITICAL
+			e.printStackTrace();
 		    throw e;
 		}
 	}

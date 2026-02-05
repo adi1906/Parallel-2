@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.utkarsh.core.dto.DepositAccountRequest;
-import com.utkarsh.core.dto.DepositDetailsDto;
 import com.utkarsh.core.dto.PersonalInfoDto;
 import com.utkarsh.core.model.AccountMaster;
 import com.utkarsh.core.service.DepositService;
@@ -28,17 +27,7 @@ public class DepositController {
 	@Autowired
 	DepositService depositservice;
 
-	@GetMapping("/alldetails")
-	public ResponseEntity<DepositDetailsDto> allRequiredDetails() {
-		return ResponseEntity.ok(depositservice.allRequiredDetails());
-	}
-
-	@GetMapping("/share")
-	public ResponseEntity<String> searchCustomersShare(@RequestParam String customerId) {
-
-		return ResponseEntity.ok(depositservice.searchByCustomerId(customerId));
-	}
-
+	
 	@GetMapping("/address")
 	public ResponseEntity<PersonalInfoDto> searchCustomerAddress(@RequestParam String customerId) {
 		return ResponseEntity.ok(depositservice.searchAddress(customerId));

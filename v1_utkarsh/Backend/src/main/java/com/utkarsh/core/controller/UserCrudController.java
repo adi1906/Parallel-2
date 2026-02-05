@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,9 +29,6 @@ public class UserCrudController {
 	
 	@PostMapping("/register")
 	public ResponseEntity<String> registerUser(@RequestBody User user) {
-		
-
-		
 		boolean status = usercrudservice.registerUser(user);
 		if(status) return ResponseEntity.ok("user register successfully") ;
 		else return ResponseEntity.ok("user register failed");
@@ -58,15 +54,7 @@ public class UserCrudController {
 		}
 		return ResponseEntity.ok(user);
 	}
-	
-//	@GetMapping("/username/{username}")
-//	public ResponseEntity<UserDTO> getByUserName(@PathVariable String username){
-//		UserDTO user = usercrudservice.getByUserName(username);
-//		if(user == null) {
-//			 return ResponseEntity.noContent().build();
-//		}
-//		return ResponseEntity.ok(user);
-//	}
+
 	
 	@GetMapping("/username/{username}")
 	public ResponseEntity<List<User>> getByUserName(@PathVariable String username) {
@@ -81,21 +69,12 @@ public class UserCrudController {
 
 	
 	@PatchMapping("/update")
-	public String updateUser(@RequestBody UpdateUserDTO dto) {
+	public ResponseEntity<String> updateUser(@RequestBody UpdateUserDTO dto) {
 		 UserDTO updated = usercrudservice.updateUser( dto);
 		 if(updated!=null)
-		    return "User updated successfully";
+		    return ResponseEntity.ok("updated successfully");
 		 else 
-			 return "user updation failed";
+			 return ResponseEntity.ok("user updation failed");
 	}
-	
-	@DeleteMapping("/delete/{userid}")
-	public String deleteUser(@PathVariable int userid) {
-		boolean status = usercrudservice.deleteUser(userid);
-		if(status) return "User deleted successfully";
-		else return "user deletion failed";
-	}
-	
-	
 	
 }

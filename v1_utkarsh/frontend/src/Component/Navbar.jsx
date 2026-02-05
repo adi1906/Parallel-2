@@ -77,6 +77,9 @@ const Navbar = () => {
                   <button className="dropdown-item" onClick={() => navigate("/deposit-master")}>
                     {t("depositMaster")}
                   </button>
+                   <button className="dropdown-item" onClick={() => navigate("/loan-master")}>
+                    {t("loanMaster")}
+                  </button>
                 </li>
               </ul>
             </div>

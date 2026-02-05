@@ -31,8 +31,8 @@ i18n.use(initReactI18next).init({
         controls: "Controls",
         logout: "Logout",
         hello: "Hello",
-        sessionTimeout:"Session timed out due to inactivity. Please login again.",
-        pleaseLoginAgain:"Please login again to continue.",
+        sessionTimeout: "Session timed out due to inactivity. Please login again.",
+        pleaseLoginAgain: "Please login again to continue.",
 
         // User Master
         addNewUser: "ADD NEW USER",
@@ -57,12 +57,8 @@ i18n.use(initReactI18next).init({
         allowExtraTime: "Allow for Extra Time",
 
         //Buttons
-        new: "New",
-        search: "Search",
         submit: "Submit",
         update: "Update",
-        delete: "Delete",
-        close: "Close",
         confirm: "Confirm",
 
 
@@ -140,7 +136,6 @@ i18n.use(initReactI18next).init({
         parentName: "Parent Name",
 
         // Address
-        address: "Address",
         localAddress: "Local Address",
         permanentAddress: "Permanent Address",
         city: "City",
@@ -169,7 +164,6 @@ i18n.use(initReactI18next).init({
         assetName: "Asset Name",
         assetAmount: "Amount",
         annualIncome: "Annual Income",
-        netWorth: "Net Worth",
         assetsSection: "Assets",
         amount: "Amount",
         add: "Add",
@@ -291,7 +285,7 @@ i18n.use(initReactI18next).init({
         OCC1: "Retired",
         OTHER: "Other",
 
-         // Deposit Master - Tabs
+        // Deposit Master - Tabs
         generalTab: "General",
         personalInfoTab: "Personal Information",
         financialInfoTab: "Financial Information",
@@ -349,9 +343,9 @@ i18n.use(initReactI18next).init({
 
         // Tab 5 - Savings/Current Account (Exact Match)
         totalSavings: "Total Savings",
-        tatpurteKarj: "Allow TOD ", // Tatpurte Karj
-        tatpurteKarjMaryada: "TOD Limit ", // Tatpurte Karj Maryada
-        tatpurteKarjVyaj: "TOD Int ", // Tatpurte Karj Vyaj
+        tatpurteKarj: "Allow TOD ",
+        tatpurteKarjMaryada: "TOD Limit ",
+        tatpurteKarjVyaj: "TOD Int ",
         tatpurteKarjAntimDinak: "TOD Due Date ", // Tatpurte Karj Antim Dinak
         vasuliKaraychiKa: "Process Recovery?", // Vasuli karaychi ka?
 
@@ -368,10 +362,6 @@ i18n.use(initReactI18next).init({
         openingDate: "Opening Date",
         maturityDate: "Maturity Date",
         depositAmount: "Deposit Amount",
-        interestRate: "Interest Rate (%)",
-        maturityAmount: "Maturity Amount",
-        nomineeName: "Nominee Name",
-        nomineeRelation: "Nominee Relation",
         monthlyInstallment: "Monthly Installment",
         termMonths: "Term (Months)",
         fixedDeposit: "Fixed Deposit",
@@ -379,10 +369,111 @@ i18n.use(initReactI18next).init({
         savingsAccount: "Savings Account",
         active: "Active",
         matured: "Matured",
-        closed: "Closed",
-        agentCode : "Agent Code",
-        searchgl : "Find General Ledger",
+        agentCode: "Agent Code",
+        searchgl: "Find General Ledger",
+        // Loan Master
+        loanMaster: "Loan Master", // Karjache Khate
+        goldInfoTab: "Gold Info",
+        depositInfoTab: "Deposit Info",
+        otherInfoTab: "Other Info",
+        guarantorInfoTab: "Guarantor Info",
+        insuranceInfoTab: "Insurance Info",
+        securityTab: "Security",
+        coBorrower: "Co-Borrower",
+        addCoBorrowerDetails: "Add Co-borrower Details",
+        masterBtn: "Master",
+        newBtn: "New",
+        shodhBtn: "Search",
+        changeBtn: "Change",
+        exitBtn: "Exit",
 
+        // Gold Info Table
+        ornamentName: "Ornament Name",
+        dag: "Items",
+        purity: "Purity",
+        totalWeight: "Total Weight",
+        netWeight: "Net Weight",
+        rate: "Rate",
+        goldAmount: "Gold Amount",
+        valuation: "Valuation",
+        loanDepositAmount: "Deposit Amount",
+        loanInterestRate: "Interest Rate",
+        manjurRakkam: "Sanctioned Amount Rs.",
+        previousInformation: "Previous Information",
+        haptyachiKalavadhi: "Installment Duration",
+        moratoriumPeriod: "Moratorium Period",
+        pahilyaHaptyachiDinak: "First Installment Date",
+        pavtiKramank: "Receipt No",
+        haptaRupaye: "Installment Rs.",
+        reason: "Reason",
+        mortgage: "Mortgage",
+        mortgageAmount: "Mortgage Amount",
+        unsecuredAmount: "Unsecured Amount",
+        category: "Category",
+        depositLedger: "Deposit Ledger",
+        saveBtn: "Save",
+        sanctionAuthority: "Sanction Authority",
+        depositAccount: "Deposit Account",
+        removeBtn: "Remove",
+        resolutionNo: "Resolution No",
+        resolutionDate: "Resolution Date",
+        nomineeInfo: "Nominee Info",
+        specialNote: "Special Note",
+
+        // Guarantor Info Tab
+        fillGuarantorInfo: "Fill Guarantor Info",
+        guarantorId: "Guarantor ID",
+        guarantorName: "Guarantor Name",
+        netWorth: "Net Worth",
+        income: "Income",
+        memberNo: "Member No",
+        policyNo: "Policy No",
+        address: "Address",
+        mobileNo: "Mobile No",
+        date: "Date",
+
+        // Insurance Info Tab
+        fillInsuranceInfo: "Fill Insurance Info",
+        insuranceCompanyName: "Company Name",
+        policyAmount: "Policy Amount",
+        policyPremium: "Premium",
+        insuranceTerm: "Term",
+        installmentMode: "Installment Mode",
+        renewalDate: "Renewal Date",
+
+        // Security Tab
+        addSecurityDetails: "Add Security Details",
+        securityName: "Name",
+        securityValue: "Value",
+
+        // Find General Ledger Modal
+        findGeneralLedger: "Find General Ledger",
+        search: "Search",
+        glCode: "GL Code",
+        shortCode: "Short Code",
+        ledgerName: "Ledger Name",
+        close: "Close",
+        delete: "Delete",
+        ok: "Ok",
+
+        // Co-Borrower Modal
+        coBorrowerId: "Co-borrower ID",
+        coBorrowerName: "Co-borrower Name",
+        joinDate: "Join Date",
+        isOperated: "Is Operated",
+        priority: "Priority",
+
+        // Customer Search Modal
+        byCustomerName: "By Customer Name",
+        new: "New",
+        newIndividualAcc: "New Individual Acc.",
+
+        // Deposit Master
+        interestRate: "Interest Rate (%)",
+        maturityAmount: "Maturity Amount",
+        nomineeName: "Nominee Name",
+        nomineeRelation: "Nominee Relation",
+        closed: "Closed",
 
         errors: {
           required: "{{field}} is required",
@@ -427,8 +518,8 @@ i18n.use(initReactI18next).init({
         logout: "लॉगआउट",
         hello: "नमस्कार",
         customerName: "ग्राहकाचे नाव",
-        sessionTimeout:"क्रियाशीलता नसल्यामुळे सत्र संपले. कृपया पुन्हा लॉगिन करा.",
-        pleaseLoginAgain:"सुरू ठेवण्यासाठी कृपया पुन्हा लॉगिन करा.",
+        sessionTimeout: "क्रियाशीलता नसल्यामुळे सत्र संपले. कृपया पुन्हा लॉगिन करा.",
+        pleaseLoginAgain: "सुरू ठेवण्यासाठी कृपया पुन्हा लॉगिन करा.",
 
         addNewUser: "नवीन वापरकर्ता जोडा",
         editUser: "वापरकर्ता संपादित करा",
@@ -534,7 +625,6 @@ i18n.use(initReactI18next).init({
 
 
         // Address
-        address: "पत्ता",
         localAddress: "स्थानिक पत्ता",
         permanentAddress: "कायमचा पत्ता",
         city: "शहर",
@@ -683,7 +773,7 @@ i18n.use(initReactI18next).init({
         OCC1: "निवृत्त",
         OTHER: "इतर",
 
-         // Deposit Master - Tabs
+        // Deposit Master - Tabs
         generalTab: "जनरल",
         personalInfoTab: "वैयक्तिक माहिती",
         financialInfoTab: "आर्थिक माहिती",
@@ -696,7 +786,7 @@ i18n.use(initReactI18next).init({
         grahakKramank: "ग्राहक क्रमांक",
         grahakachiMahiti: "ग्राहकाची माहिती",
         sanchalakKramank: "संचालक क्र.",
-       
+
         sabhasadPrakar: "सभासद प्रकार",
         sabhasadNumber: "सभासद नंबर",
         prakar: "प्रकार",
@@ -753,17 +843,8 @@ i18n.use(initReactI18next).init({
         renewAccount: "रिन्यू अकाउंट",
 
         // Deposit Master
-        depositMaster: "ठेव मास्टर",
-        depositInformation: "ठेव माहिती",
-        accountNumber: "खाते क्रमांक",
-        depositType: "ठेव प्रकार",
-        openingDate: "उघडण्याची तारीख",
-        maturityDate: "परिपक्वता तारीख",
-        depositAmount: "ठेव रक्कम",
         interestRate: "व्याज दर (%)",
         maturityAmount: "परिपक्वता रक्कम",
-        nomineeName: "नामनिर्देशिताचे नाव",
-        nomineeRelation: "नामनिर्देशिताचे नाते",
         monthlyInstallment: "मासिक हप्ता",
         termMonths: "मुदत (महिने)",
         fixedDeposit: "मुदत ठेव",
@@ -772,13 +853,112 @@ i18n.use(initReactI18next).init({
         active: "सक्रिय",
         matured: "परिपक्व",
         closed: "बंद",
-        agentCode : "प्रतिनिधी क्रमांक",
+        agentCode: "प्रतिनिधी क्रमांक",
         searchgl: "जनरल लेजर शोधा",
+        // Loan Master
+        loanMaster: "कर्जाचे खाते", // Karjache Khate
+        goldInfoTab: "सोन्याची माहिती",
+        depositInfoTab: "ठेवीची माहिती",
+        otherInfoTab: "इतर माहिती",
+        guarantorInfoTab: "जामिनदार विषयी माहिती",
+        insuranceInfoTab: "विमा विषयी माहिती",
+        securityTab: "सिक्युरीटी",
+        coBorrower: "सह-कर्जदार",
+        addCoBorrowerDetails: "सह-कर्जदार तपशील जोडा",
 
+        masterBtn: "मास्टर",
+        newBtn: "नविन",
+        shodhBtn: "शोध",
+        changeBtn: "बदल",
+        exitBtn: "बाहेर",
+
+        // Gold Info Table
+        ornamentName: "दागिन्याचे नाव",
+        dag: "डाग",
+        purity: "शुद्धता",
+        totalWeight: "एकूण वजन",
+        netWeight: "निव्वळ वजन",
+        rate: "दर",
+        goldAmount: "सोन्याची रक्कम",
+        valuation: "संस्था मूल्यांकन",
+        loanDepositAmount: "ठेवीची रक्कम",
+        loanInterestRate: "व्याजाचा दर",
+        manjurRakkam: "मंजुर रक्कम रु.",
+        previousInformation: "Previous Information",
+        haptyachiKalavadhi: "हप्त्याची कलावधी",
+        moratoriumPeriod: "मोरोटेरीयम पीरीअड",
+        pahilyaHaptyachiDinak: "पहिल्या हप्त्याची दिनांक",
+        pavtiKramank: "पावती क्र",
+        haptaRupaye: "हप्ता रु.",
+        reason: "कारण",
+        mortgage: "तारण",
+        mortgageAmount: "तारण रक्कम",
+        unsecuredAmount: "विनातारण रक्कम",
+        priority: "प्राधान्य",
+        category: "मागास",
+        depositLedger: "ठेव खतावणी",
+        saveBtn: "साठवा",
+        sanctionAuthority: "मंजुरी अधिकार",
+        depositAccount: "ठेव खाते",
+        removeBtn: "काढणे",
+        resolutionNo: "ठराव नंबर",
+        resolutionDate: "ठराव दिनांक",
+        nomineeName: "वारसाचे नाव",
+        nomineeInfo: "वारसाची माहिती",
+        specialNote: "विशेष सुचना",
+
+        // Guarantor Info Tab
+        fillGuarantorInfo: "जामिनदाराची माहिती भरा",
+        guarantorId: "जामिनदार आय.डी.",
+        guarantorName: "जामिनदाराचे नाव",
+        income: "उत्पन्न",
+        memberNo: "सभासद नं.",
+        policyNo: "पॉलिसी नं.",
+        address: "पत्ता",
+        mobileNo: "मोबाईल नं.",
+        date: "दिनांक",
+
+        // Insurance Info Tab
+        fillInsuranceInfo: "विम्याची माहिती भरा",
+        insuranceCompanyName: "कंपनीचे नाव",
+        policyAmount: "पॉलिसी रक्कम",
+        policyPremium: "पॉलिसी प्रीमीअम",
+        insuranceTerm: "मुदत",
+        installmentMode: "हप्ताची पद्धत",
+        renewalDate: "रिन्युअल दिनांक",
+
+        // Security Tab
+        addSecurityDetails: "Add Security Details", // Keeping English as per screenshot
+        securityName: "नाव",
+        securityValue: "मुल्य",
+
+        // Find General Ledger Modal
+        findGeneralLedger: "जनरल लेजर शोधा",
+        glCode: "जी.एल. कोड",
+        shortCode: "शॉर्ट कोड",
+        ledgerName: "लेजरचे नाव",
+        ok: "ठीक आहे",
+
+        // Co-Borrower Modal
+        coBorrowerId: "सह-कर्जदार आयडी",
+        coBorrowerName: "सह-कर्जदार नाव",
+        joinDate: "सामील झाल्याची तारीख",
+        isOperated: "चालवले आहे का",
+
+        // Customer Search Modal
+        byCustomerName: "ग्राहकाच्या नावाने",
+        newIndividualAcc: "नवीन वैयक्तिक खाते",
+
+        // Deposit Master
+        depositType: "ठेव प्रकार",
+        openingDate: "उघडण्याची तारीख",
+        maturityDate: "परिपक्वता तारीख",
+        depositAmount: "ठेव रक्कम",
+        nomineeRelation: "नामनिर्देशिताचे नाते",
 
         errors: {
           required: "{{field}} आवश्यक आहे",
-          pleaseFillRequired : "कृपया सर्व आवश्यक फील्ड भरा." ,
+          pleaseFillRequired: "कृपया सर्व आवश्यक फील्ड भरा.",
           invalidEmail: "अवैध ईमेल फॉरमॅट",
           invalidPAN: "अवैध पॅन फॉरमॅट",
           invalidDOB: "अवैध जन्म तारीख",

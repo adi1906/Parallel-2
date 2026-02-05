@@ -9,21 +9,38 @@ import jakarta.persistence.Table;
 @Table(name = "bank_mst")
 public class Bank {
 
-	@Id @Column(name = "cbank_code", length = 3, nullable = false) 
+	@Id @Column(name = "bank_id", length = 3, nullable = false)
+	private String bankId;
+	
+	 @Column(name = "cbank_code", length = 3, nullable = false) 
 	private String cbankCode;
 	
 	@Column(name = "cbank_name", length = 100, nullable = false)
 	private String cbankName;
 
-	public Bank(String cbankCode, String cbankName) {
+
+	public Bank(String bankId, String cbankCode, String cbankName) {
 		super();
+		this.bankId = bankId;
 		this.cbankCode = cbankCode;
 		this.cbankName = cbankName;
 	}
 
+
 	public Bank() {
 		super();
 	}
+
+	
+	public String getBankId() {
+		return bankId;
+	}
+
+
+	public void setBankId(String bankId) {
+		this.bankId = bankId;
+	}
+
 
 	public String getCbankCode() {
 		return cbankCode;

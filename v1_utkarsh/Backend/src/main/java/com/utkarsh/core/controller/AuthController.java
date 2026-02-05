@@ -52,10 +52,11 @@ public class AuthController {
         LoginResponseDto dto = new LoginResponseDto();
         dto.setUserId(user.getCuserId());
         dto.setUserName(user.getCuserName());
-        dto.setBankId(user.getCbankId());
+        dto.setCbankId(user.getCbankId());
         dto.setBranchId(user.getCbranId());
         dto.setPhoto(user.getPhoto());
         dto.setCuserStat(user.getCuserStat());
+        dto.setBankId(user.getBankId());
         return ResponseEntity.ok(dto);
     }
 

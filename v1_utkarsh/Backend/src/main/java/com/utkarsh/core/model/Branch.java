@@ -35,9 +35,13 @@ public class Branch {
     @Column(name = "cday_beg", length = 1)
     private String cdayBeg;
 
+    @Column(name = "bank_id", length = 3)
+    private String bankId;
 	
+
+
 	public Branch(String cbranCode, String cbranName, String cbankCode, String ncrLstNo, String ndrLstNo,
-			LocalDate dstartDt, LocalDate dendDt, LocalDate dcurrentD, String cdayBeg) {
+			LocalDate dstartDt, LocalDate dendDt, LocalDate dcurrentD, String cdayBeg, String bankId) {
 		super();
 		this.cbranCode = cbranCode;
 		this.cbranName = cbranName;
@@ -48,10 +52,20 @@ public class Branch {
 		this.dendDt = dendDt;
 		this.dcurrentD = dcurrentD;
 		this.cdayBeg = cdayBeg;
+		this.bankId = bankId;
 	}
 
 	public Branch() {
 		super();
+	}
+
+	
+	public String getBankId() {
+		return bankId;
+	}
+
+	public void setBankId(String bankId) {
+		this.bankId = bankId;
 	}
 
 	public String getCbranCode() {

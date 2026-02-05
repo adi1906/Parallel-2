@@ -1,0 +1,328 @@
+.loan-master-container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: #f5f5f5;
+}
+
+.loan-master-header {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.loan-master-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.loan-tabs-wrapper {
+    background: white;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+    display: flex;
+    background-color: #e8f0f7;
+    border-bottom: 2px solid #4a90e2;
+    overflow-x: auto;
+}
+
+.tab-button {
+    flex: 1;
+    min-width: 140px;
+    /* Slightly smaller min-width to fit 8 tabs */
+    padding: 10px 15px;
+    border: none;
+    background-color: transparent;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-right: 1px solid #d0d0d0;
+    white-space: nowrap;
+}
+
+.tab-button:last-child {
+    border-right: none;
+}
+
+.tab-button:hover {
+    background-color: #d4e5f5;
+}
+
+.tab-button.active {
+    background-color: #4a90e2;
+    color: white;
+    font-weight: 600;
+}
+
+/* Tab Content */
+.tab-content {
+    padding: 30px;
+    min-height: 500px;
+}
+
+.general-form-layout {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-column-main {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 900px;
+    /* Slightly wider */
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    /* Reduced from 220px */
+    align-items: start;
+    gap: 8px;
+    /* Slightly increased for readability */
+    margin-bottom: 5px;
+}
+
+.form-row label {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    flex-wrap: nowrap;
+
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+    text-align: right;
+
+    white-space: nowrap;
+}
+
+.form-row input,
+.form-row select {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 14px;
+    background-color: white;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Input Group (Dropdown + Disabled Input) */
+.input-group {
+    display: flex;
+    gap: 10px;
+    max-width: 550px;
+}
+
+.input-group .form-select {
+    flex: 1;
+}
+
+.extra-input {
+    width: 150px !important;
+    background-color: #e9ecef !important;
+}
+
+/* Input with Button */
+.input-with-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 600px;
+}
+
+.input-with-button input {
+    flex: 1;
+}
+
+.info-btn {
+    padding: 6px 15px;
+    background-color: #e0e0e0;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    color: #333;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+/* Split Row for Director etc */
+.split-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.split-row select,
+.split-row input {
+    flex: 1;
+}
+
+/* Button Group & Footer */
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-left {
+    display: flex;
+    gap: 10px;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-secondary {
+    padding: 8px 15px;
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    color: #495057;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    min-width: 120px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-action {
+    padding: 8px 30px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f0f0f0;
+    color: #333;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    min-width: 120px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-action:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-1px);
+}
+
+.btn-close {
+    color: #dc3545;
+    border-color: #dc3545;
+    background-color: #fff;
+    /* Removed min-width override to match other buttons */
+    height: 42px !important;
+    padding: 8px 30px !important;
+}
+
+
+
+.required-asterisk {
+    color: red;
+    font-weight: bold;
+    margin-left: 0;
+    /* Align handled by flex gap now */
+}
+
+.coming-soon {
+    text-align: center;
+    padding: 50px;
+    color: #999;
+    font-size: 18px;
+    font-style: italic;
+}
+
+/* Table Section */
+.table-section {
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.data-table thead {
+    background-color: #d0d0d0;
+    /* Header backgound from screenshot */
+    border-bottom: 2px solid #999;
+}
+
+.data-table th {
+    padding: 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    color: #333;
+    border-right: 1px solid #999;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    border-right: 1px solid #999;
+}
+
+.empty-table-body {
+    height: 300px;
+    background-color: #a0a0a0;
+    /* Grey background as shown */
+}
+
+/* Margin helper */
+.mb-3 {
+    margin-bottom: 15px;
+}
+
+/* Other Info Tab Font Size Overrides - excluding .form-row labels */
+.tab-panel label:not(.form-row label) {
+    font-size: 15px !important;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Ensure .form-row labels maintain their flex layout */
+.form-row label {
+    font-size: 14px !important;
+    /* Override with correct size */
+}
+
+.tab-panel input,
+.tab-panel select {
+    font-size: 15px !important;
+}
+
+.tab-panel button {
+    font-size: 14px !important;
+}

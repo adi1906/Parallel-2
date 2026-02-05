@@ -177,7 +177,7 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
             if (!data.customerNumber) return;
 
             const response = await fetch(
-                `http://localhost:8181/deposite/v1/share?customerId=${data.customerNumber}`
+                `http://localhost:8181/reqdetails/v1/share?customerId=${data.customerNumber}`
             );
 
             if (!response.ok) {
@@ -289,9 +289,9 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
                     {/* Row 1: Khatavni Kramank */}
                     <div className="form-row">
                         <label className={isMarathi ? "shivaji-font" : ""}>
-                            {t("khatavniKramank")} <span style={{ color: 'red' }}> *</span>
+                          <span>  {t("khatavniKramank")} <span style={{ color: 'red' }}> *</span></span>
                         </label>
-                        <div style={{ flex: 1 }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
                             <div className="input-group" style={{ position: "relative" }}>
 
                                 <input
@@ -315,92 +315,95 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
 
                                 />
 
-
-                                <input
+                                 <input
                                     type="text"
                                     className={`extra-input ${isMarathi ? "shivaji-font" : ""}`}
                                     name="ledgerName"
                                     value={data.ledgerName || ""}
                                     disabled
                                 />
-
-                                {/* Modal Table */}
-                                {showModal && (
-                                    <div className="ledger-modal">
-                                        <div className="ledger-modal-content">
-
-                                            {/* 🔹 HEADER */}
-                                            <div className="ledger-modal-header">
-                                                <h3 className={isMarathi ? "shivaji-font" : ""}>
-                                                    {t("searchgl")}
-                                                </h3>
-                                            </div>
-
-                                            {/* 🔹 SEARCH */}
-                                            <input
-                                                ref={searchInputRef}
-                                                type="text"
-                                                placeholder={t("search")}
-                                                value={searchText}
-                                                onChange={handleSearchChange}
-                                                className="ledger-search-box"
-                                            />
-
-                                            {/* 🔹 SCROLLABLE TABLE */}
-                                            <div className="ledger-table-wrapper">
-                                                <table className="ledger-table">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>GL Code</th>
-                                                            <th>Short Code</th>
-                                                            <th>Ledger Name</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {filteredLedgers.map((ledger) => (
-                                                            <tr
-                                                                key={ledger.glcode}
-                                                                onClick={() => handleLedgerSelect(ledger)}
-                                                            >
-                                                                <td>{ledger.glcode}</td>
-                                                                <td>{ledger.shortcode}</td>
-                                                                <td className={isMarathi ? "shivaji-font" : ""}>
-                                                                    {ledger.glname}
-                                                                </td>
-                                                            </tr>
-                                                        ))}
-
-                                                        {filteredLedgers.length === 0 && (
-                                                            <tr>
-                                                                <td colSpan={3} style={{ textAlign: "center" }}>
-                                                                    {t("noRecordFound")}
-                                                                </td>
-                                                            </tr>
-                                                        )}
-                                                    </tbody>
-                                                </table>
-                                            </div>
-
-                                            {/* 🔹 FOOTER */}
-                                            <div className="ledger-modal-footer">
-                                                <button
-                                                    className="ledger-modal-close"
-                                                    onClick={() => setShowModal(false)}
-                                                >
-                                                    {t("close")}
-                                                </button>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                )}
-
+                                
                             </div>
+                           
+
                             {errors.ledgerNo && (
-                                <span style={{ color: 'red', fontSize: '12px', display: 'block', marginTop: '4px' }}>
+                                <span style={{ color: 'red', fontSize: '12px', marginTop: '4px' }}>
                                     {errors.ledgerNo}
                                 </span>
                             )}
+
+                            {/* Modal Table */}
+                            {showModal && (
+                                <div className="ledger-modal">
+                                    <div className="ledger-modal-content">
+
+                                        {/* 🔹 HEADER */}
+                                        <div className="ledger-modal-header">
+                                            <h3 className={isMarathi ? "shivaji-font" : ""}>
+                                                {t("searchgl")}
+                                            </h3>
+                                        </div>
+
+                                        {/* 🔹 SEARCH */}
+                                        <input
+                                            ref={searchInputRef}
+                                            type="text"
+                                            placeholder={t("search")}
+                                            value={searchText}
+                                            onChange={handleSearchChange}
+                                            className="ledger-search-box"
+                                        />
+
+                                        {/* 🔹 SCROLLABLE TABLE */}
+                                        <div className="ledger-table-wrapper">
+                                            <table className="ledger-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>GL Code</th>
+                                                        <th>Short Code</th>
+                                                        <th>Ledger Name</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {filteredLedgers.map((ledger) => (
+                                                        <tr
+                                                            key={ledger.glcode}
+                                                            onClick={() => handleLedgerSelect(ledger)}
+                                                        >
+                                                            <td>{ledger.glcode}</td>
+                                                            <td>{ledger.shortcode}</td>
+                                                            <td className={isMarathi ? "shivaji-font" : ""}>
+                                                                {ledger.glname}
+                                                            </td>
+                                                        </tr>
+                                                    ))}
+
+                                                    {filteredLedgers.length === 0 && (
+                                                        <tr>
+                                                            <td colSpan={3} style={{ textAlign: "center" }}>
+                                                                {t("noRecordFound")}
+                                                            </td>
+                                                        </tr>
+                                                    )}
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        {/* 🔹 FOOTER */}
+                                        <div className="ledger-modal-footer">
+                                            <button
+                                                className="ledger-modal-close"
+                                                onClick={() => setShowModal(false)}
+                                            >
+                                                {t("close")}
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            )}
+
+
 
                         </div>
                     </div>
@@ -472,7 +475,7 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
                         <label className={isMarathi ? "shivaji-font" : ""}>
                             <span> {t("grahakKramank")} <span style={{ color: 'red' }}>*</span></span>
                         </label>
-                        <div style={{ flex: 1 }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
                             <div className="input-with-button">
                                 <input
                                     type="text"
@@ -522,12 +525,11 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
                                         className="english-name-input"
                                         disabled={!showAgentFields}
                                     />
-                                </div>)}
-
-
+                                </div>
+                                )}
                             </div>
                             {errors.customerNumber && (
-                                <span style={{ color: 'red', fontSize: '12px', display: 'block', marginTop: '4px' }}>
+                                <span style={{ color: 'red', fontSize: '12px', marginTop: '4px' }}>
                                     {errors.customerNumber}
                                 </span>
                             )}
@@ -545,156 +547,156 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
                                 />
                             )}
                         </div>
-                       </div>
+                    </div>
 
 
-                        {/* Row 4: Sanchalak Kramank + English Name */}
-                        <div className="form-row">
-                            <label className={isMarathi ? "shivaji-font" : ""}>
-                                {t("sanchalakKramank")}
-                            </label>
-                            <div className="split-row three-items">
-                                <input
-                                    type="text"
-                                    className="extra-dropdown"
-                                    value={data.directorCode || ""}
-                                    disabled
-                                />
-                                <select
-                                    name="directorNo"
-                                    value={data.directorName || ""}
-                                    onChange={(e) => {
-                                        const selectedName = e.target.value;
-                                        const director = requiredDetails.directors.find(
-                                            (d) => d.directorName === selectedName
-                                        );
-                                        if (director) {
-                                            onChange({
-                                                directorName: director.directorName, // update directorName
-                                                directorCode: director.directorCode
-                                            });
-                                        } else {
-                                            onChange({ directorName: "", directorCode: "" });
-                                        }
-                                    }}
-                                    className={`director-select ${isMarathi ? "shivaji-font" : ""}`}
-                                >
-                                    <option value="">{t("select")}</option>
-                                    {requiredDetails.directors.map((d) => (
-                                        <option
-                                            key={d.directorCode}
-                                            value={d.directorName}
-                                            className={isMarathi ? "shivaji-font" : ""}
-                                        >
-                                            {d.directorName}
-                                        </option>
-                                    ))}
-                                </select>
-
-                            </div>
-                        </div>
-
-                        {/* Row 5: Sabhasad Prakar */}
-                        <div className="form-row">
-                            <label className={isMarathi ? "shivaji-font" : ""}>
-                                {t("sabhasadNumber")}
-                            </label>
-
-                            {/* <div className="input-group"> */}
-                            <div className="form-row">
-                                {/* Share No (click opens table) */}
-                                <input
-                                    type="text"
-                                    name="memberNo"
-                                    value={data.memberNo || ""}
-                                    disabled
-                                />
-                            </div>
-                        </div>
-
-                        {/* Row 7: Prakar */}
-                        <div className="form-row">
-                            <label className={isMarathi ? "shivaji-font" : ""}>
-                                {t("prakar")}
-                            </label>
+                    {/* Row 4: Sanchalak Kramank + English Name */}
+                    <div className="form-row">
+                        <label className={isMarathi ? "shivaji-font" : ""}>
+                            {t("sanchalakKramank")}
+                        </label>
+                        <div className="split-row three-items">
+                            <input
+                                type="text"
+                                className="extra-dropdown"
+                                value={data.directorCode || ""}
+                                disabled
+                            />
                             <select
-                                name="depositType"
-                                value={data.depositType}
-                                onChange={handleChange}
+                                name="directorNo"
+                                value={data.directorName || ""}
+                                onChange={(e) => {
+                                    const selectedName = e.target.value;
+                                    const director = requiredDetails.directors.find(
+                                        (d) => d.directorName === selectedName
+                                    );
+                                    if (director) {
+                                        onChange({
+                                            directorName: director.directorName, // update directorName
+                                            directorCode: director.directorCode
+                                        });
+                                    } else {
+                                        onChange({ directorName: "", directorCode: "" });
+                                    }
+                                }}
+                                className={`director-select ${isMarathi ? "shivaji-font" : ""}`}
                             >
                                 <option value="">{t("select")}</option>
-                                <option value="General">General</option>
-                                <option value="Staff">Staff</option>
-                                <option value="Senior_Citizen">Senior Citizen</option>
-                                <option value="Society">Society</option>
-                                <option value="Special_Offer">Special Offer</option>
+                                {requiredDetails.directors.map((d) => (
+                                    <option
+                                        key={d.directorCode}
+                                        value={d.directorName}
+                                        className={isMarathi ? "shivaji-font" : ""}
+                                    >
+                                        {d.directorName}
+                                    </option>
+                                ))}
                             </select>
-                        </div>
 
-                        {/* Row 8: Samayik Khate */}
-                        <div className="form-row">
-                            <label className={isMarathi ? "shivaji-font" : ""}>
-                                {t("samayikKhate")}
-                            </label>
-                            <select
-                                name="jointAccount"
-                                value={data.jointAccount}
-                                onChange={handleJointAccountChange}
-                            >
-                                <option value="">{t("select")}</option>
-                                <option value="Yes">Yes</option>
-                                <option value="No">No</option>
-                            </select>
-                            {data.jointAccount === "Yes" && (<button type="button" className="btn-action" onClick={() => setShowCustomerModal(true)}>Joint Acc. </button>)}
                         </div>
                     </div>
-                </div>
 
-                {/* Customer Table */}
-                <div className="table-section">
-                    <table className="data-table">
-                        <thead>
-                            <tr>
-                                <th className={isMarathi ? "shivaji-font" : ""}>
-                                    {t("grahakKramank")}
-                                </th>
-                                <th className={isMarathi ? "shivaji-font" : ""}>
-                                    {t("customerName")}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {tableCustomers.length === 0 && (
-                                <tr>
-                                    <td colSpan={2} style={{ textAlign: "center", fontStyle: "italic" }}>
-                                        No customers selected
-                                    </td>
-                                </tr>
-                            )}
-                            {tableCustomers.map((c) => (
-                                <tr key={c.customerId}>
-                                    <td>{c.customerId}</td>
-                                    <td className={isMarathi ? "shivaji-font" : ""}>
-                                        {c.firstName} {c.lastName}
-                                    </td>
-                                </tr>
-                            ))}
+                    {/* Row 5: Sabhasad Prakar */}
+                    <div className="form-row">
+                        <label className={isMarathi ? "shivaji-font" : ""}>
+                            {t("sabhasadNumber")}
+                        </label>
 
-                        </tbody>
-                    </table>
+                        {/* <div className="input-group"> */}
+                        <div className="form-row">
+                            {/* Share No (click opens table) */}
+                            <input
+                                type="text"
+                                name="memberNo"
+                                value={data.memberNo || ""}
+                                disabled
+                            />
+                        </div>
+                    </div>
+
+                    {/* Row 7: Prakar */}
+                    <div className="form-row">
+                        <label className={isMarathi ? "shivaji-font" : ""}>
+                            {t("prakar")}
+                        </label>
+                        <select
+                            name="depositType"
+                            value={data.depositType}
+                            onChange={handleChange}
+                        >
+                            <option value="">{t("select")}</option>
+                            <option value="General">General</option>
+                            <option value="Staff">Staff</option>
+                            <option value="Senior_Citizen">Senior Citizen</option>
+                            <option value="Society">Society</option>
+                            <option value="Special_Offer">Special Offer</option>
+                        </select>
+                    </div>
+
+                    {/* Row 8: Samayik Khate */}
+                    <div className="form-row">
+                        <label className={isMarathi ? "shivaji-font" : ""}>
+                            {t("samayikKhate")}
+                        </label>
+                        <select
+                            name="jointAccount"
+                            value={data.jointAccount}
+                            onChange={handleJointAccountChange}
+                        >
+                            <option value="">{t("select")}</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                        {data.jointAccount === "Yes" && (<button type="button" className="btn-action" onClick={() => setShowCustomerModal(true)}>Joint Acc. </button>)}
+                    </div>
                 </div>
-                {/* Customer Search Modal */}
-                {showCustomerModal && (
-                    <CustomerSearchModal
-                        onClose={() => setShowCustomerModal(false)}
-                        onSelect={(customer) => {
-                            handleCustomerSelect(customer);
-                            setShowCustomerModal(false); // close modal after selection
-                        }}
-                    />
-                )}
             </div>
-            );
+
+            {/* Customer Table */}
+            <div className="table-section">
+                <table className="data-table">
+                    <thead>
+                        <tr>
+                            <th className={isMarathi ? "shivaji-font" : ""}>
+                                {t("grahakKramank")}
+                            </th>
+                            <th className={isMarathi ? "shivaji-font" : ""}>
+                                {t("customerName")}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {tableCustomers.length === 0 && (
+                            <tr>
+                                <td colSpan={2} style={{ textAlign: "center", fontStyle: "italic" }}>
+                                    No customers selected
+                                </td>
+                            </tr>
+                        )}
+                        {tableCustomers.map((c) => (
+                            <tr key={c.customerId}>
+                                <td>{c.customerId}</td>
+                                <td className={isMarathi ? "shivaji-font" : ""}>
+                                    {c.firstName} {c.lastName}
+                                </td>
+                            </tr>
+                        ))}
+
+                    </tbody>
+                </table>
+            </div>
+            {/* Customer Search Modal */}
+            {showCustomerModal && (
+                <CustomerSearchModal
+                    onClose={() => setShowCustomerModal(false)}
+                    onSelect={(customer) => {
+                        handleCustomerSelect(customer);
+                        setShowCustomerModal(false); // close modal after selection
+                    }}
+                />
+            )}
+        </div>
+    );
 };
 
-            export default GeneralTab;
+export default GeneralTab;

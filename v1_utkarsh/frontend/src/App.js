@@ -13,6 +13,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import UserRegister from "./Component/UserMaster/UserRegister";
 import i18n from "./i18n";
+import LoanMaster from "./Component/LoanMaster/LoanMaster";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -72,8 +73,9 @@ const App = () => {
       {/* PROTECTED ROUTES */}
       <Route element={<ProtectedRoute><Navbar /></ProtectedRoute>}>
         <Route path="/navbar" element={<div />} />
-<Route path="/deposit-master" element={<DepositMasterForm />} />
+        <Route path="/deposit-master" element={<DepositMasterForm />} />
         <Route path="/customer-master" element={<CustomerOnboardingForm />} />
+        <Route path="/loan-master" element={<LoanMaster />} />
         <Route path="/add-user" element={<UserRegister />} />
       </Route>
 

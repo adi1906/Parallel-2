@@ -37,7 +37,7 @@ public class User {
     @Column(name = "cuser_name", length = 50)
     private String cuserName;
 
-    @Column(name = "nuser_dr_c", precision = 10, scale = 2, nullable = false)
+    @Column(name = "nuser_dr_c", precision = 10, scale = 2, nullable = true)
     private BigDecimal nuserDrC;
 
     @Column(name = "ccashier", length = 1, nullable = false)
@@ -88,6 +88,10 @@ public class User {
 
     @Column(name = "device_id", length = 255 , nullable = true)
     private String deviceId;
+    
+    @Column(name = "bank_id", length = 3)
+    private String bankId;
+    
 	public String getDeviceId() {
 		return deviceId;
 	}
@@ -98,10 +102,11 @@ public class User {
 		super();
 	}
  
+	
 	public User(String cbankId, String cbranId, Integer cuserId, String cuserInit, String cuserStat, String cuserName,
 			BigDecimal nuserDrC, String ccashier, String cteller, String cpassword, String mpassword,
 			String fingerprint, LocalDate frDate, LocalDate toDate, String frTime, String toTime, String etime,
-			String mobno, byte[] photo, String pass, String logOn, String deviceId) {
+			String mobno, byte[] photo, String pass, String logOn, String deviceId, String bankId) {
 		super();
 		this.cbankId = cbankId;
 		this.cbranId = cbranId;
@@ -125,6 +130,13 @@ public class User {
 		this.pass = pass;
 		this.logOn = logOn;
 		this.deviceId = deviceId;
+		this.bankId = bankId;
+	}
+	public String getBankId() {
+		return bankId;
+	}
+	public void setBankId(String bankId) {
+		this.bankId = bankId;
 	}
 	public String getCbankId() {
 		return cbankId;

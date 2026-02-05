@@ -120,12 +120,13 @@ const UserRegister = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:8181/users/v1/register", {
+      const response = await fetch(`http://localhost:8181/users/v1/register`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          cbankId: user.bankName,
+          bankId: user.bankName,
+          cbankId: "001",
           cbranId: user.branchName,
           cuserId: user.userNumber,
           cuserName: user.userName,
@@ -350,7 +351,7 @@ const UserRegister = () => {
                 >
                   <option value="">{t("selectBank")}</option>
                   {banks.map((b) => (
-                    <option key={b.cbankCode} value={b.cbankCode}>
+                    <option key={b.bankId} value={b.bankId}>
                       {b.cbankName}
                     </option>
                   ))}

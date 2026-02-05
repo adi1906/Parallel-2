@@ -1,16 +1,15 @@
 package com.utkarsh.core.dto;
 
 public class BankDto {
+	private String bankId;
     private String cbankCode;
     private String cbankName;
     
-    public BankDto() {
-		super();
+	public String getBankId() {
+		return bankId;
 	}
-	public BankDto(String cbankCode, String cbankName) {
-		super();
-		this.cbankCode = cbankCode;
-		this.cbankName = cbankName;
+	public void setBankId(String bankId) {
+		this.bankId = bankId;
 	}
 	public String getCbankCode() { return cbankCode; }
     public void setCbankCode(String cbankCode) { this.cbankCode = cbankCode; }

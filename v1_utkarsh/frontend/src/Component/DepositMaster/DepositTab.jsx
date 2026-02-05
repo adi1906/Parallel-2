@@ -22,12 +22,13 @@ const DepositTab = ({ data, onChange }) => {
                         <input
                             type="text"
                             name="depositReceiptNo"
-                            value={data.depositReceiptNo}
+                            value={data.depositReceiptNo || ""}
                             onChange={handleChange}
                             className="medium-input"
                         />
                     </div>
-                    <div className="field-group">
+
+                    {/* <div className="field-group">
                         <label className={isMarathi ? "shivaji-font" : ""}>
                             {t("vyajKadhayacheKa")}
                         </label>
@@ -40,8 +41,31 @@ const DepositTab = ({ data, onChange }) => {
                             <option value="Y">Y</option>
                             <option value="N">N</option>
                         </select>
-                    </div>
+                    </div> */}
+
                 </div>
+
+                {/* Vyaj Kadhayache Ka (Deduct Interest) - DROPDOWN VERSION */}
+                <div className="form-row">
+                    <label className={isMarathi ? "shivaji-font" : ""}>
+                        {t("vyajKadhayacheKa")}
+                    </label>
+                    <select
+                        name="deductInterest"
+                        value={data.deductInterest ? "Yes" : "No"}
+                        onChange={(e) => {
+                            onChange({
+                                deductInterest: e.target.value === "Yes"
+                            });
+                        }}
+                        className="small-select"
+                    >
+                        <option value="">{t("select")}</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
 
                 {/* Row 2: Chapai Keli */}
                 <div className="form-row">
@@ -55,7 +79,7 @@ const DepositTab = ({ data, onChange }) => {
                         onChange={handleChange}
                         className="small-input"
                         disabled
-                        // placeholder="N"
+                    // placeholder="N"
                     />
                 </div>
             </div>

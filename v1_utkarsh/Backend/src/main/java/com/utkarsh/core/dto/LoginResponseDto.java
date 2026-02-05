@@ -4,11 +4,19 @@ public class LoginResponseDto {
 
 	    private Integer userId;
 	    private String userName;
-	    private String bankId;
+	    private String cbankId;
 	    private String branchId;
 	    private byte[] photo;
 	    private String cuserStat;
+	    private String bankId;
 	    
+	    
+		public String getCbankId() {
+			return cbankId;
+		}
+		public void setCbankId(String cbankId) {
+			this.cbankId = cbankId;
+		}
 		public String getCuserStat() {
 			return cuserStat;
 		}

@@ -25,7 +25,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource())) // configure CORS properly
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/v1/**", "/customers/v1/**","/bank/v1/**","/users/v1/**", "/deposite/v1/**").permitAll()
+                .requestMatchers("/auth/v1/**", "/customers/v1/**","/bank/v1/**","/users/v1/**", "/deposite/v1/**","/reqdetails/v1/**","/loan/v1/**").permitAll()
                 .anyRequest().authenticated()
             )
 //            .addFilterBefore(new JwtFilter(), UsernamePasswordAuthenticationFilter.class);

@@ -26,6 +26,7 @@ public class BankServiceImpl implements BankService {
 		return bankdao.findAll().stream() 
 				.map(bank -> {
 					BankDto dto = new BankDto(); 
+					dto.setBankId(bank.getBankId());
 					dto.setCbankCode(bank.getCbankCode()); 
 					dto.setCbankName(bank.getCbankName()); 
 					return dto; 
@@ -41,6 +42,7 @@ public class BankServiceImpl implements BankService {
 					dto.setCbranCode(branch.getCbranCode()); 
 					dto.setCbranName(branch.getCbranName()); 
 					dto.setCbankCode(branch.getCbankCode()); 
+					dto.setBankId(branch.getBankId());
 					return dto; 
 					}) 
 				.collect(Collectors.toList());

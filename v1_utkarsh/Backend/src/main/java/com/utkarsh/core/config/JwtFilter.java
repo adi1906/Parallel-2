@@ -144,7 +144,9 @@ public class JwtFilter extends OncePerRequestFilter {
 	        || relativePath.startsWith("/auth/v1/")
 	        || relativePath.startsWith("/users/v1/register")
 	        || relativePath.startsWith("/customers/v1/")
-	        || relativePath.startsWith("/deposite/v1/");
+	        || relativePath.startsWith("/deposite/v1/")
+	        || relativePath.startsWith("/reqdetails/v1")
+	        || relativePath.startsWith("/loan/v1");
 	    
 	}
 

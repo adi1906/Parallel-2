@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.utkarsh.core.dao.BankDao;
 import com.utkarsh.core.dao.UserCrudDao;
 import com.utkarsh.core.dto.UpdateUserDTO;
 import com.utkarsh.core.dto.UserDTO;
@@ -20,10 +21,10 @@ public class UserCrudServiceImpl implements UserCrudService{
 
 	@Autowired
 	UserCrudDao usercruddao;
-	
 	@Autowired
 	PasswordEncoder passwordEncoder;
-
+	@Autowired
+	BankDao bankDao;
 	@Override
 	public List<User> getAllUsers() {
 		return usercruddao.findAll();
@@ -33,41 +34,56 @@ public class UserCrudServiceImpl implements UserCrudService{
 	@Override
 	public boolean registerUser(User user) {
 	    String branchId = user.getCbranId();  
+	    String bankId = user.getBankId();
+	    
 	    User sameUser = usercruddao.findSameUser(user.getCuserName(), user.getMobno());
-	    User lastUser = usercruddao.findLastUserInBranch(branchId);
+	    User lastUser = usercruddao.findLastUserInBranch(branchId , bankId);
 
 	    if (sameUser != null) return false;
 
 	    int nextEmpNumber = 1;
 
-	    // DEFAULT USER STATUS
 	    if (user.getCuserStat() == null || user.getCuserStat().isBlank()) {
-	        user.setCuserStat("A"); // Active
+	        user.setCuserStat("L"); // Active
 	    }
 
-	    if (lastUser != null) {
-	        // ------------------ CHANGED PART ------------------
-	        // Ensure lastUser ID is treated as 4-digit string
-	        String lastIdStr = String.format("%04d", lastUser.getCuserId());
+//	    if (lastUser != null) {
+//	        String lastIdStr = String.format("%04d", lastUser.getCuserId());
+//
+//	        String numericPart = lastIdStr.substring(lastIdStr.length() - 2);
+//	        nextEmpNumber = Integer.parseInt(numericPart) + 1;
+//	    }
 
-	        // Extract the numeric part correctly (last 2 digits)
+	
+	    //String newIdStr = branchId + String.format("%02d", nextEmpNumber);
+	    
+	    if (lastUser != null) {
+	        String lastIdStr = String.valueOf(lastUser.getCuserId());
+	        
+	        // Extract only the last 2 digits (employee number part)
 	        String numericPart = lastIdStr.substring(lastIdStr.length() - 2);
 	        nextEmpNumber = Integer.parseInt(numericPart) + 1;
-	        // --------------------------------------------------
 	    }
 
-	    // Generate new cuser_id
-	    String newIdStr = branchId + String.format("%02d", nextEmpNumber);
+	    // Extract last two digits of bankId as STRING (preserve leading zeros)
+	    String bankIdLastTwo = bankId.length() >= 2 
+	        ? bankId.substring(bankId.length() - 2) 
+	        : String.format("%02d", Integer.parseInt(bankId));
 
-	    System.out.println("branch-id : "+branchId+" new gen id : "+ newIdStr);
+	    // Extract last two digits of branchId as STRING (preserve leading zeros)
+	    String branchIdLastTwo = branchId.length() >= 2 
+	        ? branchId.substring(branchId.length() - 2) 
+	        : String.format("%02d", Integer.parseInt(branchId));
+
+	    // Construct: [bankId last 2] + [branchId last 2] + [2-digit employee number]
+	    String newIdStr = bankIdLastTwo + branchIdLastTwo + String.format("%02d", nextEmpNumber);
+
+	    System.out.println("bank-id: " + bankId + " branch-id: " + branchId + " new gen id: " + newIdStr);
+
+
 	    
-	    // ------------------ CHANGED PART ------------------
-	    // Safely parse new ID
 	    int newUserId = Integer.parseInt(newIdStr);
 	    user.setCuserId(newUserId);
-	    // --------------------------------------------------
-
-	    // Encode password
 	    String hashed = passwordEncoder.encode(user.getCpassword());
 	    user.setCpassword(hashed);
 
@@ -83,19 +99,9 @@ public class UserCrudServiceImpl implements UserCrudService{
 		if(user == null) {
 			return null;
 		}
-//		return UserDTOMapper.mapToUserDTO(user);
 		return user;
 	}
 
-//	@Override
-//	public UserDTO getByUserName(String username) {
-//        User user = usercruddao.getByUserName(username);
-//		
-//		if(user == null) {
-//			return null;
-//		}
-//		return UserDTOMapper.mapToUserDTO(user);
-//	}
 	
 	@Override
 	public List<User> getByUserName(String username) {
@@ -105,7 +111,6 @@ public class UserCrudServiceImpl implements UserCrudService{
 	        return Collections.emptyList();
 	    }
 
-	    // Map each User to UserDTO
 	    return users;
 	}
 
@@ -113,7 +118,7 @@ public class UserCrudServiceImpl implements UserCrudService{
 	@Override
 	public UserDTO updateUser(UpdateUserDTO dto) {
 		
-	    User user = usercruddao.getByUserId(dto.getCuserId());
+	    User user = usercruddao.updateUserId(dto.getCuserId(),dto.getBankId(),dto.getBranchId());
 
 	    if (user == null) {
 	        return null;   
@@ -128,15 +133,5 @@ public class UserCrudServiceImpl implements UserCrudService{
 	    return UserDTOMapper.mapToUserDTO(savedUser);
 	}
 
-	@Override
-	public boolean deleteUser(int userid) {
-		
-		User user = usercruddao.getByUserId(userid);
-
-	    if (user == null) {
-	        return false;   
-	    }
-		 usercruddao.delete(user);
-		 return true;
-	}
+	
 }

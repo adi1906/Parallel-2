@@ -12,11 +12,7 @@ public interface UserCrudService {
 
 	User getByUserId(int userid);
 
-//	UserDTO getByUserName(String username);
-
 	UserDTO updateUser( UpdateUserDTO dto);
-
-	boolean deleteUser(int userid);
 	
 	boolean registerUser(User user);
 

@@ -4,14 +4,14 @@ public class BranchDto {
     private String cbranCode;
     private String cbranName;
     private String cbankCode;
-	public BranchDto(String cbranCode, String cbranName, String cbankCode) {
-		super();
-		this.cbranCode = cbranCode;
-		this.cbranName = cbranName;
-		this.cbankCode = cbankCode;
+    private String bankId;
+    
+    
+	public String getBankId() {
+		return bankId;
 	}
-	public BranchDto() {
-		super();
+	public void setBankId(String bankId) {
+		this.bankId = bankId;
 	}
 	public String getCbranCode() {
 		return cbranCode;

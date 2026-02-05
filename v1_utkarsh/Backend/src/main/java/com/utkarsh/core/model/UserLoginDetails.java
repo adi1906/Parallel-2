@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 public class UserLoginDetails {
 
     @Id
-    @Column(name = "user_id", length = 4)
+    @Column(name = "user_id", length = 6)
     private String userId;
 
     @Column(name = "pasword", length = 45, nullable = false)

@@ -4,6 +4,8 @@ import java.time.LocalDate;
 
 public class UpdateUserDTO {
 
+	    private String bankId;
+	    private String branchId;
 	    private Integer cuserId;
 	    private String cuserName;
 	    private String mobno;
@@ -16,34 +18,24 @@ public class UpdateUserDTO {
 	    private LocalDate toDate;
 	    private String frTime;
 	    private String toTime;
-	   
-//	    private LocalTime frTime;       
-//	    private LocalTime toTime;
-	    
 	    private String etime;
 	    private byte[] photo;
-		public UpdateUserDTO() {
-			super();
+
+	    
+		public String getBankId() {
+			return bankId;
 		}
-		
-		public UpdateUserDTO(Integer cuserId, String cuserName, String mobno, String cuserInit, String cuserStat,
-				String ccashier, String cteller, LocalDate frDate, LocalDate toDate, String frTime, String toTime,
-				String cpassword, String etime, byte[] photo) {
-			super();
-			this.cuserId = cuserId;
-			this.cuserName = cuserName;
-			this.mobno = mobno;
-			this.cuserInit = cuserInit;
-			this.cuserStat = cuserStat;
-			this.ccashier = ccashier;
-			this.cteller = cteller;
-			this.frDate = frDate;
-			this.toDate = toDate;
-			this.frTime = frTime;
-			this.toTime = toTime;
-			this.cpassword = cpassword;
-			this.etime = etime;
-			this.photo = photo;
+
+		public void setBankId(String bankId) {
+			this.bankId = bankId;
+		}
+
+		public String getBranchId() {
+			return branchId;
+		}
+
+		public void setBranchId(String branchId) {
+			this.branchId = branchId;
 		}
 
 		public String getCpassword() {
