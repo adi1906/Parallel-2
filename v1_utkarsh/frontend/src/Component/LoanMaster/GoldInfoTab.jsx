@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
-
-const GoldInfoTab = ({ t }) => {
+import React, { useState, useRef } from 'react';
+import "../../ComponentCss/LoanMaster.css";
+const GoldInfoTab = ({ data, onChange, t }) => {
     const [rows, setRows] = useState([]);
     const firstInputRef = useRef(null);
 
@@ -16,9 +16,9 @@ const GoldInfoTab = ({ t }) => {
             goldAmount: '',
             valuation: ''
         };
+
         setRows([...rows, newRow]);
 
-        // Focus first input after state update
         setTimeout(() => {
             if (firstInputRef.current) {
                 firstInputRef.current.focus();
@@ -47,15 +47,19 @@ const GoldInfoTab = ({ t }) => {
 
     return (
         <div className="tab-panel">
-            {/* Top New Button - Left Aligned */}
-            <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
-                <button className="btn-secondary mb-3" onClick={handleNew} style={{ minWidth: '80px' }}>
+            {/* New Button */}
+            <div className="gold-toolbar">
+                <button
+                    type="button"
+                    className="btn-secondary mb-3 gold-new-btn"
+                    onClick={handleNew}
+                >
                     {t("newBtn")}
                 </button>
             </div>
 
             <div className="table-section">
-                <table className="data-table">
+                <table className="data-table gold-table">
                     <thead>
                         <tr>
                             <th>{t("ornamentName")}</th>
@@ -84,13 +88,6 @@ const GoldInfoTab = ({ t }) => {
                                             onChange={(e) => handleInputChange(row.id, 'ornamentName', e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(e, rowIndex, 0)}
                                             className="gold-table-input"
-                                            style={{
-                                                width: '100%',
-                                                border: 'none',
-                                                padding: '8px',
-                                                fontSize: '13px',
-                                                backgroundColor: 'transparent'
-                                            }}
                                         />
                                     </td>
                                     <td>
@@ -100,13 +97,6 @@ const GoldInfoTab = ({ t }) => {
                                             onChange={(e) => handleInputChange(row.id, 'dag', e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(e, rowIndex, 1)}
                                             className="gold-table-input"
-                                            style={{
-                                                width: '100%',
-                                                border: 'none',
-                                                padding: '8px',
-                                                fontSize: '13px',
-                                                backgroundColor: 'transparent'
-                                            }}
                                         />
                                     </td>
                                     <td>
@@ -116,13 +106,6 @@ const GoldInfoTab = ({ t }) => {
                                             onChange={(e) => handleInputChange(row.id, 'purity', e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(e, rowIndex, 2)}
                                             className="gold-table-input"
-                                            style={{
-                                                width: '100%',
-                                                border: 'none',
-                                                padding: '8px',
-                                                fontSize: '13px',
-                                                backgroundColor: 'transparent'
-                                            }}
                                         />
                                     </td>
                                     <td>
@@ -132,13 +115,6 @@ const GoldInfoTab = ({ t }) => {
                                             onChange={(e) => handleInputChange(row.id, 'totalWeight', e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(e, rowIndex, 3)}
                                             className="gold-table-input"
-                                            style={{
-                                                width: '100%',
-                                                border: 'none',
-                                                padding: '8px',
-                                                fontSize: '13px',
-                                                backgroundColor: 'transparent'
-                                            }}
                                         />
                                     </td>
                                     <td>
@@ -148,13 +124,6 @@ const GoldInfoTab = ({ t }) => {
                                             onChange={(e) => handleInputChange(row.id, 'netWeight', e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(e, rowIndex, 4)}
                                             className="gold-table-input"
-                                            style={{
-                                                width: '100%',
-                                                border: 'none',
-                                                padding: '8px',
-                                                fontSize: '13px',
-                                                backgroundColor: 'transparent'
-                                            }}
                                         />
                                     </td>
                                     <td>
@@ -164,13 +133,6 @@ const GoldInfoTab = ({ t }) => {
                                             onChange={(e) => handleInputChange(row.id, 'rate', e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(e, rowIndex, 5)}
                                             className="gold-table-input"
-                                            style={{
-                                                width: '100%',
-                                                border: 'none',
-                                                padding: '8px',
-                                                fontSize: '13px',
-                                                backgroundColor: 'transparent'
-                                            }}
                                         />
                                     </td>
                                     <td>
@@ -180,13 +142,6 @@ const GoldInfoTab = ({ t }) => {
                                             onChange={(e) => handleInputChange(row.id, 'goldAmount', e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(e, rowIndex, 6)}
                                             className="gold-table-input"
-                                            style={{
-                                                width: '100%',
-                                                border: 'none',
-                                                padding: '8px',
-                                                fontSize: '13px',
-                                                backgroundColor: 'transparent'
-                                            }}
                                         />
                                     </td>
                                     <td>
@@ -196,13 +151,6 @@ const GoldInfoTab = ({ t }) => {
                                             onChange={(e) => handleInputChange(row.id, 'valuation', e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(e, rowIndex, 7)}
                                             className="gold-table-input"
-                                            style={{
-                                                width: '100%',
-                                                border: 'none',
-                                                padding: '8px',
-                                                fontSize: '13px',
-                                                backgroundColor: 'transparent'
-                                            }}
                                         />
                                     </td>
                                 </tr>

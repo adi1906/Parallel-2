@@ -1,11 +1,12 @@
 import React from 'react';
-import LoanMasterForm from './LoanMasterForm';
+import GeneralTabFields from './GeneralTabFields';
 import FindLedgerModal from './FindLedgerModal';
 import CoBorrowerModal from './CoBorrowerModal';
-
+import "../../ComponentCss/LoanMaster.css";
 const GeneralTab = ({
     formData,
     handleChange,
+    firstFieldRef,
     t,
     isMarathi,
     isLedgerModalOpen,
@@ -13,19 +14,22 @@ const GeneralTab = ({
     onLedgerSelect,
     isCoBorrowerModalOpen,
     setIsCoBorrowerModalOpen,
+    formEnabled,
     requiredDetails
 }) => {
     return (
         <div className="tab-panel">
             <div className="general-form-layout">
                 <div className="form-column-main">
-                    <LoanMasterForm
-                        formData={formData}
-                        handleChange={handleChange}
+                    <GeneralTabFields
+                        data={formData}
+                        onChange={handleChange}
                         t={t}
                         isMarathi={isMarathi}
                         setIsLedgerModalOpen={setIsLedgerModalOpen}
                         setIsCoBorrowerModalOpen={setIsCoBorrowerModalOpen}
+                        firstFieldRef={firstFieldRef}
+                        formEnabled={formEnabled}
                     />
                 </div>
             </div>

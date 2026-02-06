@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import CustomerSearchModal from './CustomerSearchModal';
-
-const GuarantorInfoTab = ({ t }) => {
+import "../../ComponentCss/LoanMaster.css";
+const GuarantorInfoTab = ({ data, onChange, t }) => {
     const [isCustomerSearchOpen, setIsCustomerSearchOpen] = useState(false);
 
     const handleFillGuarantorInfo = () => {
@@ -16,39 +16,39 @@ const GuarantorInfoTab = ({ t }) => {
 
     return (
         <>
-            <div className="tab-panel" style={{ padding: '10px 20px', height: '100%' }}>
+            <div className="tab-panel guarantor-tab-panel">
                 {/* Top Action Button */}
-                <div style={{ marginBottom: '10px' }}>
+                <div className="guarantor-action">
                     <button
+                        type="button"
                         className="btn-secondary"
                         onClick={handleFillGuarantorInfo}
-                        style={{ padding: '5px 15px', fontSize: '14px', border: '1px solid #999', borderRadius: '4px' }}
                     >
                         {t("fillGuarantorInfo")}
                     </button>
                 </div>
 
                 {/* Data Grid */}
-                <div className="table-container" style={{ width: '100%', height: '350px', overflowY: 'auto', borderRadius: '0' }}>
-                    <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #ccc' }}>
-                        <thead style={{ position: 'sticky', top: 0, backgroundColor: '#e0e0e0', zIndex: 1 }}>
+                <div className="table-container guarantor-table-container">
+                    <table className="data-table guarantor-table">
+                        <thead>
                             <tr>
-                                <th style={{ width: '30px', borderRight: '1px solid #999', backgroundColor: '#d0d0d0', borderRadius: '0', borderTop: '1px solid #999' }}></th> {/* Empty col */}
-                                <th style={{ borderRight: '1px solid #999', padding: '5px', borderTop: '1px solid #999' }}>{t("guarantorId")}</th>
-                                <th style={{ borderRight: '1px solid #999', padding: '5px', borderTop: '1px solid #999' }}>{t("guarantorName")}</th>
-                                <th style={{ borderRight: '1px solid #999', padding: '5px', borderTop: '1px solid #999' }}>{t("date")}</th>
-                                <th style={{ borderRight: '1px solid #999', padding: '5px', borderTop: '1px solid #999' }}>{t("netWorth")}</th>
-                                <th style={{ borderRight: '1px solid #999', padding: '5px', borderTop: '1px solid #999' }}>{t("income")}</th>
-                                <th style={{ borderRight: '1px solid #999', padding: '5px', borderTop: '1px solid #999' }}>{t("memberNo")}</th>
-                                <th style={{ borderRight: '1px solid #999', padding: '5px', borderTop: '1px solid #999' }}>{t("policyNo")}</th>
-                                <th style={{ borderRight: '1px solid #999', padding: '5px', borderTop: '1px solid #999' }}>{t("address")}</th>
-                                <th style={{ padding: '5px', borderTop: '1px solid #999' }}>{t("mobileNo")}</th>
+                                <th></th>
+                                <th>{t("guarantorId")}</th>
+                                <th>{t("guarantorName")}</th>
+                                <th>{t("date")}</th>
+                                <th>{t("netWorth")}</th>
+                                <th>{t("income")}</th>
+                                <th>{t("memberNo")}</th>
+                                <th>{t("policyNo")}</th>
+                                <th>{t("address")}</th>
+                                <th>{t("mobileNo")}</th>
                             </tr>
                         </thead>
-                        <tbody style={{ backgroundColor: '#a0a0a0', height: '300px' }}>
+                        <tbody>
                             {/* Grey empty body as requested */}
-                            <tr>
-                                <td colSpan="10" style={{ height: '300px' }}></td>
+                            <tr className="guarantor-empty-row">
+                                <td colSpan="10"></td>
                             </tr>
                         </tbody>
                     </table>

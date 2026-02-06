@@ -1,6 +1,5 @@
-import React from 'react';
-
-const DepositInfoTab = ({ t }) => {
+import "../../ComponentCss/LoanMaster.css";
+const DepositInfoTab = ({ data, onChange, t }) => {
     return (
         <div className="tab-panel">
             <div className="table-section" style={{ marginTop: '10px' }}>

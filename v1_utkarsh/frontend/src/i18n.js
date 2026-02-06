@@ -372,7 +372,7 @@ i18n.use(initReactI18next).init({
         agentCode: "Agent Code",
         searchgl: "Find General Ledger",
         // Loan Master
-        loanMaster: "Loan Master", // Karjache Khate
+        loanAccount: "Loan Account", // Karjache Khate
         goldInfoTab: "Gold Info",
         depositInfoTab: "Deposit Info",
         otherInfoTab: "Other Info",
@@ -382,10 +382,6 @@ i18n.use(initReactI18next).init({
         coBorrower: "Co-Borrower",
         addCoBorrowerDetails: "Add Co-borrower Details",
         masterBtn: "Master",
-        newBtn: "New",
-        shodhBtn: "Search",
-        changeBtn: "Change",
-        exitBtn: "Exit",
 
         // Gold Info Table
         ornamentName: "Ornament Name",
@@ -856,7 +852,7 @@ i18n.use(initReactI18next).init({
         agentCode: "प्रतिनिधी क्रमांक",
         searchgl: "जनरल लेजर शोधा",
         // Loan Master
-        loanMaster: "कर्जाचे खाते", // Karjache Khate
+        loanAccount: "कर्जाचे खाते", // Karjache Khate
         goldInfoTab: "सोन्याची माहिती",
         depositInfoTab: "ठेवीची माहिती",
         otherInfoTab: "इतर माहिती",
@@ -867,10 +863,6 @@ i18n.use(initReactI18next).init({
         addCoBorrowerDetails: "सह-कर्जदार तपशील जोडा",
 
         masterBtn: "मास्टर",
-        newBtn: "नविन",
-        shodhBtn: "शोध",
-        changeBtn: "बदल",
-        exitBtn: "बाहेर",
 
         // Gold Info Table
         ornamentName: "दागिन्याचे नाव",
