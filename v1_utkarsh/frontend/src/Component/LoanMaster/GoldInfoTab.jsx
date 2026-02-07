@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import "../../ComponentCss/LoanMaster.css";
+
 const GoldInfoTab = ({ data, onChange, t }) => {
     const [rows, setRows] = useState([]);
     const firstInputRef = useRef(null);
@@ -17,13 +18,9 @@ const GoldInfoTab = ({ data, onChange, t }) => {
             valuation: ''
         };
 
-        setRows([...rows, newRow]);
+        setRows(prev => [...prev, newRow]);
 
-        setTimeout(() => {
-            if (firstInputRef.current) {
-                firstInputRef.current.focus();
-            }
-        }, 0);
+        setTimeout(() => firstInputRef.current?.focus(), 0);
     };
 
     const handleInputChange = (id, field, value) => {
@@ -32,29 +29,29 @@ const GoldInfoTab = ({ data, onChange, t }) => {
         ));
     };
 
+    const handleDeleteRow = (id) => {
+        setRows(rows.filter(row => row.id !== id));
+    };
+
     const handleKeyDown = (e, rowIndex, cellIndex) => {
         if (e.key === 'Tab') {
             e.preventDefault();
             const inputs = document.querySelectorAll('.gold-table-input');
             const currentIndex = rowIndex * 8 + cellIndex;
             const nextIndex = currentIndex + 1;
-
-            if (nextIndex < inputs.length) {
-                inputs[nextIndex].focus();
-            }
+            if (inputs[nextIndex]) inputs[nextIndex].focus();
         }
     };
 
     return (
         <div className="tab-panel">
-            {/* New Button */}
             <div className="gold-toolbar">
                 <button
                     type="button"
                     className="btn-secondary mb-3 gold-new-btn"
                     onClick={handleNew}
                 >
-                    {t("newBtn")}
+                    {t("new")}
                 </button>
             </div>
 
@@ -70,88 +67,44 @@ const GoldInfoTab = ({ data, onChange, t }) => {
                             <th>{t("rate")}</th>
                             <th>{t("goldAmount")}</th>
                             <th>{t("valuation")}</th>
+                            <th>{t("action")}</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         {rows.length === 0 ? (
                             <tr className="empty-table-body">
-                                <td colSpan="8"></td>
+                                <td colSpan="9"></td>
                             </tr>
                         ) : (
                             rows.map((row, rowIndex) => (
                                 <tr key={row.id}>
+                                    {[
+                                        'ornamentName','dag','purity','totalWeight',
+                                        'netWeight','rate','goldAmount','valuation'
+                                    ].map((field, i) => (
+                                        <td key={field}>
+                                            <input
+                                                ref={rowIndex === rows.length - 1 && i === 0 ? firstInputRef : null}
+                                                type="text"
+                                                value={row[field]}
+                                                onChange={(e) =>
+                                                    handleInputChange(row.id, field, e.target.value)
+                                                }
+                                                onKeyDown={(e) => handleKeyDown(e, rowIndex, i)}
+                                                className="gold-table-input"
+                                            />
+                                        </td>
+                                    ))}
+
                                     <td>
-                                        <input
-                                            ref={rowIndex === rows.length - 1 ? firstInputRef : null}
-                                            type="text"
-                                            value={row.ornamentName}
-                                            onChange={(e) => handleInputChange(row.id, 'ornamentName', e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(e, rowIndex, 0)}
-                                            className="gold-table-input"
-                                        />
-                                    </td>
-                                    <td>
-                                        <input
-                                            type="text"
-                                            value={row.dag}
-                                            onChange={(e) => handleInputChange(row.id, 'dag', e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(e, rowIndex, 1)}
-                                            className="gold-table-input"
-                                        />
-                                    </td>
-                                    <td>
-                                        <input
-                                            type="text"
-                                            value={row.purity}
-                                            onChange={(e) => handleInputChange(row.id, 'purity', e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(e, rowIndex, 2)}
-                                            className="gold-table-input"
-                                        />
-                                    </td>
-                                    <td>
-                                        <input
-                                            type="text"
-                                            value={row.totalWeight}
-                                            onChange={(e) => handleInputChange(row.id, 'totalWeight', e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(e, rowIndex, 3)}
-                                            className="gold-table-input"
-                                        />
-                                    </td>
-                                    <td>
-                                        <input
-                                            type="text"
-                                            value={row.netWeight}
-                                            onChange={(e) => handleInputChange(row.id, 'netWeight', e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(e, rowIndex, 4)}
-                                            className="gold-table-input"
-                                        />
-                                    </td>
-                                    <td>
-                                        <input
-                                            type="text"
-                                            value={row.rate}
-                                            onChange={(e) => handleInputChange(row.id, 'rate', e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(e, rowIndex, 5)}
-                                            className="gold-table-input"
-                                        />
-                                    </td>
-                                    <td>
-                                        <input
-                                            type="text"
-                                            value={row.goldAmount}
-                                            onChange={(e) => handleInputChange(row.id, 'goldAmount', e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(e, rowIndex, 6)}
-                                            className="gold-table-input"
-                                        />
-                                    </td>
-                                    <td>
-                                        <input
-                                            type="text"
-                                            value={row.valuation}
-                                            onChange={(e) => handleInputChange(row.id, 'valuation', e.target.value)}
-                                            onKeyDown={(e) => handleKeyDown(e, rowIndex, 7)}
-                                            className="gold-table-input"
-                                        />
+                                        <button
+                                            type="button"
+                                            className="delete-row-btn"
+                                            onClick={() => handleDeleteRow(row.id)}
+                                        >
+                                            ✕
+                                        </button>
                                     </td>
                                 </tr>
                             ))

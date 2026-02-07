@@ -1,15 +1,19 @@
-import React, { useState } from 'react';
-import CustomerSearchModal from './CustomerSearchModal';
+import React, { useState } from "react";
+import CustomerSearchModal from "./CustomerSearchModal";
 import "../../ComponentCss/LoanMaster.css";
+
 const CoBorrowerModal = ({ t, isMarathi, onClose }) => {
     const [isCustomerSearchOpen, setIsCustomerSearchOpen] = useState(false);
+    const [coBorrowers, setCoBorrowers] = useState([]); // ✅ TABLE DATA
 
     const handleSearch = () => {
         setIsCustomerSearchOpen(true);
     };
 
-    const handleDelete = () => {
-        console.log('Delete clicked');
+    const handleDelete = (customerId) => {
+        setCoBorrowers(prev =>
+            prev.filter(cb => cb.customerId !== customerId)
+        );
     };
 
     const handleOk = () => {
@@ -17,7 +21,25 @@ const CoBorrowerModal = ({ t, isMarathi, onClose }) => {
     };
 
     const handleCustomerSelect = (customer) => {
-        console.log('Customer selected:', customer);
+        setCoBorrowers(prev => {
+            // ❌ prevent duplicate entries
+            const exists = prev.some(
+                cb => cb.customerId === customer.customerId
+            );
+            if (exists) return prev;
+
+            return [
+                ...prev,
+                {
+                    customerId: customer.customerId,
+                    name: `${customer.firstName} ${customer.middleName || ""} ${customer.lastName || ""}`.trim(),
+                    joinDate: new Date().toLocaleDateString(),
+                    isOperated: "N",
+                    priority: prev.length + 1
+                }
+            ];
+        });
+
         setIsCustomerSearchOpen(false);
     };
 
@@ -40,7 +62,7 @@ const CoBorrowerModal = ({ t, isMarathi, onClose }) => {
                         </button>
                     </div>
 
-                    {/* Button Row */}
+                    {/* Toolbar */}
                     <div className="modal-toolbar">
                         <button
                             type="button"
@@ -48,14 +70,6 @@ const CoBorrowerModal = ({ t, isMarathi, onClose }) => {
                             className="btn-secondary"
                         >
                             {t("search")}
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={handleDelete}
-                            className="btn-secondary"
-                        >
-                            {t("delete")}
                         </button>
                     </div>
 
@@ -69,12 +83,40 @@ const CoBorrowerModal = ({ t, isMarathi, onClose }) => {
                                     <th>{t("joinDate")}</th>
                                     <th>{t("isOperated")}</th>
                                     <th>{t("priority")}</th>
+                                    <th>{t("delete")}</th>
                                 </tr>
                             </thead>
-                        </table>
 
-                        {/* Empty Grey Area */}
-                        <div className="table-empty-area"></div>
+                            <tbody>
+                                {coBorrowers.length === 0 && (
+                                    <tr>
+                                        <td colSpan="6" style={{ textAlign: "center" }}>
+                                            No co-borrowers added
+                                        </td>
+                                    </tr>
+                                )}
+
+                                {coBorrowers.map(cb => (
+                                    <tr key={cb.customerId}>
+                                        <td>{cb.customerId}</td>
+                                        <td className={isMarathi ? "shivaji-font" : ""}>
+                                            {cb.name}
+                                        </td>
+                                        <td>{cb.joinDate}</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>
+                                            <button
+                                                className="btn-link danger"
+                                                onClick={() => handleDelete(cb.customerId)}
+                                            >
+                                                ✖
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
 
                     {/* Footer */}

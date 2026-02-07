@@ -781,6 +781,11 @@ fieldset:disabled select {
     border: 1px solid #ccc;
 }
 
+.customer-search-modal.loading {
+  pointer-events: none;
+  opacity: 0.95;
+}
+
 /* =========================
    Table Wrapper
    ========================= */
@@ -1091,4 +1096,37 @@ fieldset:disabled select {
 .security-empty-row td {
     background-color: #a0a0a0;
     height: 300px;
+}
+
+/*================================
+         depsoit tab
+==================================*/
+.deposit-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.deposit-table th,
+.deposit-table td {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.deposit-table .action-col {
+    width: 80px;
+    text-align: center;
+}
+
+/* Inputs */
+.table-input {
+    width: 100%;
+    padding: 4px 6px;
+    box-sizing: border-box;
+}
+
+
+/* Empty Table Body */
+.empty-table-body td {
+    height: 150px;
+    background: #f2f2f2;
 }

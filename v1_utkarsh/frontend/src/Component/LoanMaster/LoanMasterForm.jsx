@@ -67,7 +67,6 @@ const LoanMasterForm = () => {
     const isMarathi = i18n.language === "mr";
     const navigate = useNavigate();
     const firstFieldRef = useRef(null);
-
     const [activeTab, setActiveTab] = useState(0);
     const [message, setMessage] = useState("");
     const [formData, setFormData] = useState(initialFormData);
@@ -82,7 +81,7 @@ const LoanMasterForm = () => {
         directors: []
     });
     const showSubmitBar = formEnabled && !selectedLoanId;
-
+    const [isCustomerSearchModalOpen, setIsCustomerSearchModalOpen] = useState(false);
     const updateSection = (updates) => {
         setFormData(prev => ({ ...prev, ...updates }));
     };
@@ -191,10 +190,28 @@ const LoanMasterForm = () => {
         setFormData({
             ...formData,
             ledgerNo: ledger.glcode,
-            ledgerType: ledger.glname,
-            accountNumber: "" // Auto-fetch logic
+            ledgerType: ledger.glname
         });
         setIsLedgerModalOpen(false);
+    };
+
+    const handleCustomerSelect = (customer) => {
+        const fullName = [
+            customer.firstName,
+            customer.middleName,
+            customer.lastName
+        ]
+            .filter(Boolean)   // removes undefined / empty values
+            .join(" ");
+
+        setFormData({
+            ...formData,
+            customerName: fullName,
+            customerNumber: customer.customerId
+        });
+
+        setIsCustomerSearchModalOpen(false);
+        console.log(customer);
     };
 
     const tabs = [
@@ -248,6 +265,36 @@ const LoanMasterForm = () => {
             console.error("Error fetching account number:", error);
         }
     }
+
+    useEffect(() => {
+        if (formData.customerNumber) {
+            fetchMemberNumber();
+        }
+    }, [formData.customerNumber])
+    const fetchMemberNumber = async () => {
+        try {
+            if (!formData.customerNumber) return;
+
+            const response = await fetch(
+                `http://localhost:8181/reqdetails/v1/share?customerId=${formData.customerNumber}`
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to fetch member number");
+            }
+
+            // 🔴 BACKEND RETURNS STRING, NOT JSON
+            const memberno = await response.text();
+
+            setFormData(prev => ({
+                ...prev,
+                memberNo: memberno
+            }));
+
+        } catch (err) {
+            console.error("Error fetching member number:", err);
+        }
+    };
     return (
         <div className="loan-master-container">
             <div className="loan-master-header">
@@ -306,6 +353,9 @@ const LoanMasterForm = () => {
                                             setIsCoBorrowerModalOpen={setIsCoBorrowerModalOpen}
                                             formEnabled={formEnabled}
                                             requiredDetails={requiredDetails}
+                                            isCustomerSearchModalOpen={isCustomerSearchModalOpen}
+                                            setIsCustomerSearchModalOpen={setIsCustomerSearchModalOpen}
+                                            onCustomerSelect={handleCustomerSelect}
                                         />
                                     )}
                                     {activeTab === 1 && <GoldInfoTab data={formData} onChange={updateSection} t={t} />}

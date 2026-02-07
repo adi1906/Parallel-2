@@ -1,11 +1,11 @@
-import React from 'react';
 import GeneralTabFields from './GeneralTabFields';
 import FindLedgerModal from './FindLedgerModal';
 import CoBorrowerModal from './CoBorrowerModal';
 import "../../ComponentCss/LoanMaster.css";
+import CustomerSearchModal from './CustomerSearchModal';
 const GeneralTab = ({
     data,
-    handleChange,
+    onChange,
     firstFieldRef,
     t,
     isMarathi,
@@ -15,6 +15,9 @@ const GeneralTab = ({
     isCoBorrowerModalOpen,
     setIsCoBorrowerModalOpen,
     formEnabled,
+    isCustomerSearchModalOpen,
+    setIsCustomerSearchModalOpen,
+    onCustomerSelect,
     requiredDetails
 }) => {
     return (
@@ -23,14 +26,15 @@ const GeneralTab = ({
                 <div className="form-column-main">
                     <GeneralTabFields
                         data={data}
-                        onChange={handleChange}
+                        onChange={onChange}
                         t={t}
                         isMarathi={isMarathi}
                         setIsLedgerModalOpen={setIsLedgerModalOpen}
                         setIsCoBorrowerModalOpen={setIsCoBorrowerModalOpen}
                         firstFieldRef={firstFieldRef}
                         formEnabled={formEnabled}
-                        
+                        setIsCustomerSearchModalOpen={setIsCustomerSearchModalOpen}
+                        directors={requiredDetails.directors}
                     />
                 </div>
             </div>
@@ -52,6 +56,16 @@ const GeneralTab = ({
                     onClose={() => setIsCoBorrowerModalOpen(false)}
                 />
             )}
+
+            {isCustomerSearchModalOpen && (
+                <CustomerSearchModal
+                    t={t}
+                    isMarathi={isMarathi}
+                    onClose={() => setIsCustomerSearchModalOpen(false)}
+                    onSelect={onCustomerSelect}
+                />
+            )}
+
         </div>
     );
 };

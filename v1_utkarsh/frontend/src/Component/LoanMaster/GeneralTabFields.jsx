@@ -8,7 +8,9 @@ const GeneralTabFields = ({
     setIsLedgerModalOpen,
     setIsCoBorrowerModalOpen,
     firstFieldRef,
-    formEnabled
+    formEnabled,
+    setIsCustomerSearchModalOpen,
+    directors
 }) => {
 
     // ✅ FIX: pass event directly
@@ -74,14 +76,14 @@ const GeneralTabFields = ({
                         name="customerNumber"
                         value={data.customerNumber || ""}
                         onChange={handleChange}
+                        onClick={() => setIsCustomerSearchModalOpen(true)}
                     />
-                    <select
+                    <input
                         name="customerName"
                         value={data.customerName || ""}
                         onChange={handleChange}
-                    >
-                        <option value="">{t("select")}</option>
-                    </select>
+                        disabled
+                    />
                 </div>
             </div>
 
@@ -91,40 +93,40 @@ const GeneralTabFields = ({
                     {t("sanchalakKramank")}
                 </label>
                 <div className="split-row">
-                    <select
+                    <input
                         name="directorNo"
                         value={data.directorNo || ""}
                         onChange={handleChange}
                         className="form-select"
-                    >
-                        <option value="">{t("select")}</option>
-                    </select>
+                        disabled
+                    />
                     <select
                         name="directorName"
                         value={data.directorName || ""}
-                        onChange={handleChange}
-                        className="form-select"
-                    >
-                        <option value="">{t("select")}</option>
-                    </select>
-                </div>
-            </div>
+                        onChange={(e) => {
+                            const selectedName = e.target.value;
 
-            {/* Member Type */}
-            <div className="form-row">
-                <label className={isMarathi ? "shivaji-font" : ""}>
-                    {t("sabhasadPrakar")}
-                </label>
-                <div className="input-group">
-                    <select
-                        name="memberType"
-                        value={data.memberType || ""}
-                        onChange={handleChange}
+                            const selectedDirector = directors?.find(
+                                d => d.directorName === selectedName
+                            );
+
+                            onChange({
+                                directorName: selectedName,
+                                directorNo: selectedDirector
+                                    ? selectedDirector.directorCode
+                                    : ""
+                            });
+                        }}
                         className="form-select"
                     >
                         <option value="">{t("select")}</option>
+
+                        {directors?.map((d, index) => (
+                            <option key={index} value={d.directorName}>
+                                {d.directorName}
+                            </option>
+                        ))}
                     </select>
-                    <input type="text" className="extra-input" disabled />
                 </div>
             </div>
 
@@ -134,17 +136,13 @@ const GeneralTabFields = ({
                     {t("sabhasadNumber")}
                 </label>
                 <div className="input-group">
-                    <select
+                    <input
                         name="memberNo"
                         value={data.memberNo || ""}
                         onChange={handleChange}
                         className="form-select"
-                    >
-                        <option value="">{t("select")}</option>
-                    </select>
-                    <select className="extra-input">
-                        <option value=""></option>
-                    </select>
+                        disabled
+                    />
                 </div>
             </div>
 
@@ -159,7 +157,10 @@ const GeneralTabFields = ({
                     onChange={handleChange}
                     className="form-select"
                 >
-                    <option value="">{t("select")}</option>
+                    <option value="">Select</option>
+                    <option value="">Staff</option>
+                    <option value="">General</option>
+                    <option value="">Society</option>
                 </select>
             </div>
 

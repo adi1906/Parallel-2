@@ -285,6 +285,9 @@ i18n.use(initReactI18next).init({
         OCC1: "Retired",
         OTHER: "Other",
 
+        customerRegister: "Customer Register",
+        depositAccount: "Deposit Account",
+
         // Deposit Master - Tabs
         generalTab: "General",
         personalInfoTab: "Personal Information",
@@ -293,61 +296,59 @@ i18n.use(initReactI18next).init({
         savingsCurrentTab: "Savings | Current Account",
 
         // Tab 1 - General (Exact Match)
-        khatavniKramank: "Ledger Number", // Khatavni Kramank
-        khateKramank: "Account Number", // Khate Kramank
-        grahakKramank: "Customer Number", // Grahak Kramank
-        grahakachiMahiti: "Customer Info", // Grahakachi Mahiti
-        sanchalakKramank: "Director No", // Sanchalak Kramank
+        khatavniKramank: "Ledger Number",
+        khateKramank: "Account Number",
+        grahakKramank: "Customer Number",
+        grahakachiMahiti: "Customer Info",
+        sanchalakKramank: "Director No",
         englishName: "English Name",
-        sabhasadPrakar: "Member Type", // Sabhasad Prakar
-        sabhasadNumber: "Member Number", // Sabhasad Number
-        prakar: "Type", // Prakar
-        samayikKhate: "Joint Account", // Samayik Khate
-        // customerName: "Customer Name", // Grahakache Nav
+        sabhasadPrakar: "Member Type",
+        sabhasadNumber: "Member Number",
+        prakar: "Type",
+        samayikKhate: "Joint Account",
 
-        // Tab 2 - Personal Information (Exact Match)
-        patta: "Address", // Patta
-        shahar: "City", // Shahar
-        // phone: "Phone",
-        visheshShuchna: "Special Instruction", // Vishesh Shuchna
-        varsacheNav: "Nominee Name", // Varsache Nav
-        varsachiMahiti: "Nominee Info", // Varsachi Mahiti (Button)
-        olakhnaryacheNav: "Introducer Name", // Olkahnarycahe nav
-        olakhnaryachaPatta: "Introducer Address", // Olakhnaryracha patta
-        olakhnaryacheGavShahar: "Introducer City", // Olkahnarycaha gav/ shahar
-        checkPustak: "Check Book", // Check pustak
+        // Tab 2 - Personal Information 
+        patta: "Address",
+        shahar: "City",
+        visheshShuchna: "Special Instruction",
+        varsacheNav: "Nominee Name",
+        varsachiMahiti: "Nominee Info",
+        olakhnaryacheNav: "Introducer Name",
+        olakhnaryachaPatta: "Introducer Address",
+        olakhnaryacheGavShahar: "Introducer City",
+        checkPustak: "Check Book",
         form15H: "Form 15 H",
         sms: "S.M.S.",
 
-        // Tab 3 - Financial Information (Exact Match)
-        suruvatichiDinak: "Start Date", // Suruvatichi Dinak
+        // Tab 3 - Financial Information 
+        suruvatichiDinak: "Start Date",
         asOnDate: "As on Date",
-        kalavadhi: "Period", // Kalavadhi
+        kalavadhi: "Period",
         mahine: "Months",
         divas: "Days",
-        shevatchiDinak: "End Date", // Shevatchi Dinak
-        interestFrequency: "Interest Frequency", // Vyaj Varga Kalavadhi
-        thevnichiRakkam: "Deposit Amount Rs.", // Thevnichi Rakkam Ru.
-        vyajachaDar: "Interest Rate %", // Vyajacha Dar %
-        mudatiantanDeyaRakkam: "Maturity Amount", // Mudatiantan Deya Rakkam
-        autoRenewal: "Auto Renewal", // Purnaguntavnuk
-        vyajasaha: "With Interest", // Vyajasaha
-        vyajVargaKhtavni: "Interest TRF. GL", // Vyaj Varga Khtavni
-        vyajVargaKhate: "Interest TRF. SL", // Vyaj Varga Khate
-        vasuliPatrakatGhyayacheKa: "Process in Recovery ", // Vasuli patrakat ghyayache ka?
+        shevatchiDinak: "End Date",
+        interestFrequency: "Interest Frequency",
+        thevnichiRakkam: "Deposit Amount Rs.",
+        vyajachaDar: "Interest Rate %",
+        mudatiantanDeyaRakkam: "Maturity Amount",
+        autoRenewal: "Auto Renewal",
+        vyajasaha: "With Interest",
+        vyajVargaKhtavni: "Interest TRF. GL",
+        vyajVargaKhate: "Interest TRF. SL",
+        vasuliPatrakatGhyayacheKa: "Process in Recovery ",
 
         // Tab 4 - Deposit (Exact Match)
-        thevPavtiKramank: "FD Receipt No ", // Thev Pavti Kramank
-        vyajKadhayacheKa: "Interest Applicable ", // Vyaj Kadhayache Ka?
-        chapaiKeli: "Print FD ", // Chapai Keli
+        thevPavtiKramank: "FD Receipt No ",
+        vyajKadhayacheKa: "Interest Applicable ",
+        chapaiKeli: "Print FD ",
 
         // Tab 5 - Savings/Current Account (Exact Match)
         totalSavings: "Total Savings",
         tatpurteKarj: "Allow TOD ",
         tatpurteKarjMaryada: "TOD Limit ",
         tatpurteKarjVyaj: "TOD Int ",
-        tatpurteKarjAntimDinak: "TOD Due Date ", // Tatpurte Karj Antim Dinak
-        vasuliKaraychiKa: "Process Recovery?", // Vasuli karaychi ka?
+        tatpurteKarjAntimDinak: "TOD Due Date ",
+        vasuliKaraychiKa: "Process Recovery?",
 
         // Common
         print: "Print",
@@ -372,7 +373,7 @@ i18n.use(initReactI18next).init({
         agentCode: "Agent Code",
         searchgl: "Find General Ledger",
         // Loan Master
-        loanAccount: "Loan Account", // Karjache Khate
+        loanAccount: "Loan Account",
         goldInfoTab: "Gold Info",
         depositInfoTab: "Deposit Info",
         otherInfoTab: "Other Info",
@@ -409,7 +410,6 @@ i18n.use(initReactI18next).init({
         depositLedger: "Deposit Ledger",
         saveBtn: "Save",
         sanctionAuthority: "Sanction Authority",
-        depositAccount: "Deposit Account",
         removeBtn: "Remove",
         resolutionNo: "Resolution No",
         resolutionDate: "Resolution Date",
@@ -463,7 +463,7 @@ i18n.use(initReactI18next).init({
         byCustomerName: "By Customer Name",
         new: "New",
         newIndividualAcc: "New Individual Acc.",
-
+        action: "Action",
         // Deposit Master
         interestRate: "Interest Rate (%)",
         maturityAmount: "Maturity Amount",
@@ -537,7 +537,8 @@ i18n.use(initReactI18next).init({
         fromTime: "पासून वेळ",
         toTime: "पर्यंत वेळ",
         allowExtraTime: "अतिरिक्त वेळ परवानगी द्या",
-
+        depositAccount: "ठेव खाते",
+        customerRegister: "ग्राहक नोंदणी",
         // Buttons
         new: "नवीन",
         search: "शोधा",
@@ -891,14 +892,13 @@ i18n.use(initReactI18next).init({
         depositLedger: "ठेव खतावणी",
         saveBtn: "साठवा",
         sanctionAuthority: "मंजुरी अधिकार",
-        depositAccount: "ठेव खाते",
         removeBtn: "काढणे",
         resolutionNo: "ठराव नंबर",
         resolutionDate: "ठराव दिनांक",
         nomineeName: "वारसाचे नाव",
         nomineeInfo: "वारसाची माहिती",
         specialNote: "विशेष सुचना",
-
+        action: "क्रिया",
         // Guarantor Info Tab
         fillGuarantorInfo: "जामिनदाराची माहिती भरा",
         guarantorId: "जामिनदार आय.डी.",

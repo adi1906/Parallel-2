@@ -70,15 +70,15 @@ const Navbar = () => {
               <ul className="dropdown-menu">
                 <li>
                   <button className="dropdown-item" onClick={() => navigate("/customer-master")}>
-                    {t("customerMaster")}
+                    {t("customerRegister")}
                   </button>
                 </li>
                 <li>
                   <button className="dropdown-item" onClick={() => navigate("/deposit-master")}>
-                    {t("depositMaster")}
+                    {t("depositAccount")}
                   </button>
                    <button className="dropdown-item" onClick={() => navigate("/loan-master")}>
-                    {t("loanMaster")}
+                    {t("loanAccount")}
                   </button>
                 </li>
               </ul>
