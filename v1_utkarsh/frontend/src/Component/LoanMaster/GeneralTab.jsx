@@ -4,7 +4,7 @@ import FindLedgerModal from './FindLedgerModal';
 import CoBorrowerModal from './CoBorrowerModal';
 import "../../ComponentCss/LoanMaster.css";
 const GeneralTab = ({
-    formData,
+    data,
     handleChange,
     firstFieldRef,
     t,
@@ -22,7 +22,7 @@ const GeneralTab = ({
             <div className="general-form-layout">
                 <div className="form-column-main">
                     <GeneralTabFields
-                        data={formData}
+                        data={data}
                         onChange={handleChange}
                         t={t}
                         isMarathi={isMarathi}
@@ -30,6 +30,7 @@ const GeneralTab = ({
                         setIsCoBorrowerModalOpen={setIsCoBorrowerModalOpen}
                         firstFieldRef={firstFieldRef}
                         formEnabled={formEnabled}
+                        
                     />
                 </div>
             </div>

@@ -23,6 +23,7 @@ const initialFormData = {
     memberNo: "",
     loanType: "",
     coBorrower: "",
+    ledgerType: "",
 
     // Gold Information Tab
     goldItems: [],
@@ -75,7 +76,7 @@ const LoanMasterForm = () => {
     const [showSearch, setShowSearch] = useState(false);
     const [isLedgerModalOpen, setIsLedgerModalOpen] = useState(false);
     const [isCoBorrowerModalOpen, setIsCoBorrowerModalOpen] = useState(false);
-const [requiredDetails, setRequiredDetails] = useState({
+    const [requiredDetails, setRequiredDetails] = useState({
         gldetails: [],
         agents: [],
         directors: []
@@ -189,8 +190,9 @@ const [requiredDetails, setRequiredDetails] = useState({
     const handleLedgerSelect = (ledger) => {
         setFormData({
             ...formData,
-            ledgerNo: ledger.ledgerName,
-            accountNumber: "1234567890" // Auto-fetch logic
+            ledgerNo: ledger.glcode,
+            ledgerType: ledger.glname,
+            accountNumber: "" // Auto-fetch logic
         });
         setIsLedgerModalOpen(false);
     };
@@ -206,7 +208,7 @@ const [requiredDetails, setRequiredDetails] = useState({
         { id: 7, label: t("securityTab") }
     ];
 
-     useEffect(() => {
+    useEffect(() => {
         const fetchAllDetails = async () => {
             try {
                 const response = await fetch(
@@ -222,6 +224,30 @@ const [requiredDetails, setRequiredDetails] = useState({
         fetchAllDetails();
     }, []);
 
+    useEffect(() => {
+        if (formData.ledgerNo) {
+            fetchAccountNumber();
+        }
+
+    }, [formData.ledgerNo])
+    const fetchAccountNumber = async () => {
+        try {
+            const response = await fetch(`http://localhost:8181/reqdetails/v1/accountnumber?bankId=${localStorage.getItem("bankCode")}&branchId=${localStorage.getItem("branchId")}&glCode=${formData.ledgerNo}`);
+            if (!response.ok) {
+                throw new Error("Failed to fetch account number");
+            }
+
+            const accountNumber = await response.text(); // backend returns String
+
+            setFormData(prev => ({
+                ...prev,
+                accountNumber: accountNumber
+            }));
+
+        } catch (error) {
+            console.error("Error fetching account number:", error);
+        }
+    }
     return (
         <div className="loan-master-container">
             <div className="loan-master-header">

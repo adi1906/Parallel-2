@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import "../../ComponentCss/LoanMaster.css";
-const FindLedgerModal = ({ t, isMarathi, onClose, onSelect, gldetails }) => {
+const FindLedgerModal = ({ t, isMarathi, onClose, onSelect, gldetails, }) => {
     const [searchTerm, setSearchTerm] = useState("");
 
     const filteredLedgers = gldetails.filter(l =>

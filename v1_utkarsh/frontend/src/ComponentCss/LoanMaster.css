@@ -858,20 +858,6 @@ fieldset:disabled select {
 .modal-header {
     background: linear-gradient(to bottom, #ffffff, #f8fafc);
 }
-@keyframes headerDrop {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.modal-header {
-    animation: headerDrop 0.25s ease-out;
-}
 
 /* =========================
    Gold Info Tab

@@ -72,9 +72,11 @@ public class RequiredDetailsServiceImpl implements RequiredDetailsService {
 
 	@Override
 	public ResponseEntity<String> getAccountNumber(String bankId, String branchId, String glCode) {
-		String accountNumber = glParamDao.getAccountNumber(bankId,branchId,glCode);
-		accountNumber = bankId+branchId+glCode+accountNumber+1;
-		int accNo = Integer.parseInt(accountNumber);
+
+	    String accountNumber = glParamDao.getAccountNumber(bankId, branchId, glCode);
+	    // accountNumber is assumed to be the running numeric part
+
+	    int accNo = Integer.parseInt(accountNumber);
 	    accNo = accNo + 1;
 
 	    String newAccNo = String.format("%08d", accNo);
@@ -83,5 +85,4 @@ public class RequiredDetailsServiceImpl implements RequiredDetailsService {
 
 	    return ResponseEntity.ok(finalAccountNumber);
 	}
-
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+
 import "../../ComponentCss/LoanMaster.css";
 const GeneralTabFields = ({
     t,
@@ -31,20 +31,17 @@ const GeneralTabFields = ({
                         type="text"
                         name="ledgerNo"
                         value={data.ledgerNo || ""}
-                        readOnly
-                        placeholder={t("select")}
                         onClick={() => setIsLedgerModalOpen(true)}
                         className="form-control"
                         style={{ cursor: 'pointer', backgroundColor: 'white' }}
                     />
-                    <select
+                    <input
                         name="ledgerType"
                         value={data.ledgerType || ""}
                         onChange={handleChange}
                         className="form-select"
-                    >
-                        <option value="">{t("select")}</option>
-                    </select>
+                        disabled
+                    />
                 </div>
             </div>
 

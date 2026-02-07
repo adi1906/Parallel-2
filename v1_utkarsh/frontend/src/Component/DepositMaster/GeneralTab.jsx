@@ -153,12 +153,6 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
         onChange({ [name]: value });
     };
 
-
-
-    // Fetch ledger & customer details from backend
-
-
-
     const openLedgerModal = () => {
         setShowModal(true);
 
@@ -281,6 +275,32 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
         setShowCustomerPopup(true);
     };
 
+    useEffect(() => {
+        if (data.ledgerNo) {
+            fetchAccountNumber();
+        }
+
+    }, [data.ledgerNo])
+    const fetchAccountNumber = async () => {
+        try {
+            const response = await fetch(`http://localhost:8181/reqdetails/v1/accountnumber?bankId=${localStorage.getItem("bankCode")}&branchId=${localStorage.getItem("branchId")}&glCode=${data.ledgerNo}`);
+            if (!response.ok) {
+                throw new Error("Failed to fetch account number");
+            }
+
+            const accountnumber = await response.text(); // backend returns String
+
+            handleChange({
+                target: {
+                    name: "accountNumber",
+                    value: accountnumber
+                }
+            });
+
+        } catch (error) {
+            console.error("Error fetching account number:", error);
+        }
+    }
 
     return (
         <div className="tab-panel">
@@ -289,7 +309,7 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
                     {/* Row 1: Khatavni Kramank */}
                     <div className="form-row">
                         <label className={isMarathi ? "shivaji-font" : ""}>
-                          <span>  {t("khatavniKramank")} <span style={{ color: 'red' }}> *</span></span>
+                            <span>  {t("khatavniKramank")} <span style={{ color: 'red' }}> *</span></span>
                         </label>
                         <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
                             <div className="input-group" style={{ position: "relative" }}>
@@ -315,16 +335,16 @@ const GeneralTab = ({ data, onChange, firstFieldRef, requiredDetails, setTableCu
 
                                 />
 
-                                 <input
+                                <input
                                     type="text"
                                     className={`extra-input ${isMarathi ? "shivaji-font" : ""}`}
                                     name="ledgerName"
                                     value={data.ledgerName || ""}
                                     disabled
                                 />
-                                
+
                             </div>
-                           
+
 
                             {errors.ledgerNo && (
                                 <span style={{ color: 'red', fontSize: '12px', marginTop: '4px' }}>
