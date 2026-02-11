@@ -1,3 +1,9 @@
+/* ============================================
+   LOAN MASTER CSS - SCOPED STYLES
+   All styles scoped under .loan-master-container 
+   to prevent conflicts with other components
+   ============================================ */
+
 .loan-master-container {
     padding: 20px;
     max-width: 1400px;
@@ -5,52 +11,50 @@
     background-color: #f5f5f5;
 }
 
-.loan-form-wrapper {
+.loan-master-container .loan-form-wrapper {
     padding-bottom: 90px; 
 }
 
-.loan-master-header {
+
+
+.loan-master-container .loan-master-header {
     background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
     color: white;
     padding: 15px 20px;
-    /* Restored original padding */
     border-radius: 8px 8px 0 0;
     margin-bottom: -10px !important;
     box-shadow: none;
     position: relative;
     z-index: 20;
-    /* Keep header on top */
 }
 
-.loan-master-header h2 {
+.loan-master-container .loan-master-header h2 {
     margin: 0;
     font-size: 20px;
     font-weight: 600;
 }
 
-.message {
+.loan-master-container .message {
     padding: 12px 20px;
     border-radius: 6px;
     margin: 15px 0;
     font-weight: 500;
 }
 
-.message.success {
+.loan-master-container .message.success {
     background-color: #d4edda;
     color: #155724;
     border: 1px solid #c3e6cb;
 }
 
-.message.error {
+.loan-master-container .message.error {
     background-color: #f8d7da;
     color: #721c24;
     border: 1px solid #f5c6cb;
 }
 
-
-
 /* Tab Navigation */
-.tab-navigation {
+.loan-master-container .tab-navigation {
     display: flex;
     background-color: #e8f0f7;
     border-bottom: 2px solid #4a90e2;
@@ -59,13 +63,10 @@
     padding: 0;
 }
 
-.tab-button {
+.loan-master-container .tab-button {
     flex: 1;
-    /* Allow to grow and shrink evenly */
     min-width: 120px;
-    /* Safe minimum width */
     padding: 14px 5px;
-    /* Increased height */
     border: none !important;
     border-radius: 0 !important;
     background-color: transparent;
@@ -80,15 +81,15 @@
     overflow: visible;
 }
 
-.tab-button:last-child {
+.loan-master-container .tab-button:last-child {
     border-right: none !important;
 }
 
-.tab-button:hover {
+.loan-master-container .tab-button:hover {
     background-color: #d4e5f5;
 }
 
-.tab-button.active {
+.loan-master-container .tab-button.active {
     background-color: #4a90e2 !important;
     color: white !important;
     font-weight: 600;
@@ -96,27 +97,24 @@
 }
 
 /* Tab Content */
-.tab-content {
+.loan-master-container .tab-content {
     padding: 30px 20px 10px 20px;
-    /* Increased top padding to push fields down */
     min-height: 100px;
 }
 
-
-
-.general-form-layout {
+.loan-master-container .general-form-layout {
     display: flex;
     flex-direction: column;
 }
 
-.form-column-main {
+.loan-master-container .form-column-main {
     display: flex;
     flex-direction: column;
     gap: 15px;
     max-width: 900px;
 }
 
-.form-row {
+.loan-master-container .form-row {
     display: grid;
     grid-template-columns: 170px 1fr;
     align-items: start;
@@ -124,24 +122,22 @@
     margin-bottom: 5px;
 }
 
-.form-row label {
+.loan-master-container .form-row label {
     display: flex;
     width: 100%;
     align-items: center;
     justify-content: flex-end;
     gap: 4px;
     flex-wrap: nowrap;
-
     font-weight: 500;
     color: #333;
     font-size: 14px;
     text-align: right;
-
     white-space: nowrap;
 }
 
-.form-row input,
-.form-row select {
+.loan-master-container .form-row input,
+.loan-master-container .form-row select {
     padding: 6px 10px;
     border: 1px solid #ccc;
     border-radius: 3px;
@@ -152,34 +148,34 @@
 }
 
 /* Input Group (Dropdown + Disabled Input) */
-.input-group {
+.loan-master-container .input-group {
     display: flex;
     gap: 10px;
     max-width: 550px;
 }
 
-.input-group .form-select {
+.loan-master-container .input-group .form-select {
     flex: 1;
 }
 
-.extra-input {
+.loan-master-container .extra-input {
     width: 150px !important;
     background-color: #e9ecef !important;
 }
 
 /* Input with Button */
-.input-with-button {
+.loan-master-container .input-with-button {
     display: flex;
     align-items: center;
     gap: 10px;
     max-width: 600px;
 }
 
-.input-with-button input {
+.loan-master-container .input-with-button input {
     flex: 1;
 }
 
-.info-btn {
+.loan-master-container .info-btn {
     padding: 6px 15px;
     background-color: #e0e0e0;
     border: 1px solid #ccc;
@@ -191,20 +187,20 @@
 }
 
 /* Split Row for Director etc */
-.split-row {
+.loan-master-container .split-row {
     display: flex;
     gap: 10px;
     width: 100%;
     max-width: 600px;
 }
 
-.split-row select,
-.split-row input {
+.loan-master-container .split-row select,
+.loan-master-container .split-row input {
     flex: 1;
 }
 
 /* Button Group & Footer */
-.form-footer {
+.loan-master-container .form-footer {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -215,26 +211,24 @@
     flex-wrap: wrap;
 }
 
-.fixed-footer {
+.loan-master-container .fixed-footer {
     position: sticky;
     bottom: 0;
     z-index: 100;
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
 }
 
-
-.footer-left {
+.loan-master-container .footer-left {
     display: flex;
     gap: 10px;
 }
 
-.button-group {
+.loan-master-container .button-group {
     display: flex;
     gap: 12px;
 }
 
-
-.btn-secondary {
+.loan-master-container .btn-secondary {
     padding: 8px 15px;
     background-color: #e9ecef;
     border: 1px solid #ced4da;
@@ -247,7 +241,7 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.btn-action {
+.loan-master-container .btn-action {
     padding: 8px 30px;
     border: 1px solid #ccc;
     border-radius: 4px;
@@ -265,12 +259,12 @@
     justify-content: center;
 }
 
-.btn-action:hover {
+.loan-master-container .btn-action:hover {
     background-color: #e0e0e0;
     transform: translateY(-1px);
 }
 
-.btn-close {
+.loan-master-container .btn-close {
     color: #dc3545;
     border-color: #dc3545;
     background-color: #fff;
@@ -278,17 +272,17 @@
     padding: 8px 30px !important;
 }
 
-.shivaji-font {
+.loan-master-container .shivaji-font {
     font-family: 'Noto Sans Devanagari', 'Shivaji', 'Mangal', sans-serif;
 }
 
-.required-asterisk {
+.loan-master-container .required-asterisk {
     color: red;
     font-weight: bold;
     margin-left: 0;
 }
 
-.coming-soon {
+.loan-master-container .coming-soon {
     text-align: center;
     padding: 50px;
     color: #999;
@@ -297,7 +291,7 @@
 }
 
 /* Table Section */
-.table-section {
+.loan-master-container .table-section {
     margin-top: 20px;
     border: 1px solid #ccc;
     border-radius: 4px;
@@ -305,18 +299,18 @@
     max-width: 100%;
 }
 
-.data-table {
+.loan-master-container .data-table {
     width: 100%;
     border-collapse: collapse;
     background-color: white;
 }
 
-.data-table thead {
+.loan-master-container .data-table thead {
     background-color: #d0d0d0;
     border-bottom: 2px solid #999;
 }
 
-.data-table th {
+.loan-master-container .data-table th {
     padding: 10px;
     text-align: left;
     font-weight: 600;
@@ -326,121 +320,115 @@
     white-space: nowrap;
 }
 
-.data-table td {
+.loan-master-container .data-table td {
     padding: 10px;
     border-bottom: 1px solid #ddd;
     border-right: 1px solid #999;
 }
 
-.empty-table-body {
+.loan-master-container .empty-table-body {
     height: 300px;
     background-color: #a0a0a0;
 }
 
 /* Margin helper */
-.mb-3 {
+.loan-master-container .mb-3 {
     margin-bottom: 15px;
 }
 
-/* Other Info Tab Font Size Overrides - excluding .form-row labels */
-.tab-panel label:not(.form-row label) {
+/* Other Info Tab Font Size Overrides */
+.loan-master-container .tab-panel label:not(.form-row label) {
     font-size: 15px !important;
     font-weight: 500;
     color: #333;
 }
 
-/* Ensure .form-row labels maintain their flex layout */
-.form-row label {
+.loan-master-container .form-row label {
     font-size: 14px !important;
 }
 
-.tab-panel input,
-.tab-panel select {
+.loan-master-container .tab-panel input,
+.loan-master-container .tab-panel select {
     font-size: 15px !important;
 }
 
-.tab-panel button {
+.loan-master-container .tab-panel button {
     font-size: 14px !important;
 }
 
 /* Financial Tab Specific Classes */
-.financial-row-with-button {
+.loan-master-container .financial-row-with-button {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.duration-input {
+.loan-master-container .duration-input {
     display: flex;
     align-items: center;
     gap: 5px;
 }
 
-.inline-label {
+.loan-master-container .inline-label {
     font-weight: 500;
     white-space: nowrap;
     margin-left: 10px;
 }
 
-.amount-input {
+.loan-master-container .amount-input {
     width: 150px !important;
     text-align: right;
 }
 
-.rate-input {
+.loan-master-container .rate-input {
     width: 80px !important;
     text-align: right;
 }
 
-.small-input {
+.loan-master-container .small-input {
     width: 60px !important;
 }
 
-.medium-input {
+.loan-master-container .medium-input {
     width: 120px !important;
 }
 
-.tiny-select {
+.loan-master-container .tiny-select {
     width: 60px !important;
 }
 
 /* Disabled Fieldset Styling */
-fieldset:disabled {
+.loan-master-container fieldset:disabled {
     opacity: 0.7;
 }
 
-fieldset:disabled input:not(.always-disabled-field),
-fieldset:disabled select {
+.loan-master-container fieldset:disabled input:not(.always-disabled-field),
+.loan-master-container fieldset:disabled select {
     background-color: #f5f5f5;
     cursor: not-allowed;
     color: #6c757d;
 }
 
-/* Always Disabled Field (Account Number) */
-.always-disabled-field {
+.loan-master-container .always-disabled-field {
     background-color: #e9ecef !important;
     cursor: not-allowed !important;
     color: #6c757d !important;
 }
 
-
-/* =========================
-   Other Info Tab Styling
-   ========================= */
-
-.other-info-tab {
+/* Other Info Tab Styling */
+.loan-master-container .other-info-tab {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.other-row {
+.loan-master-container .other-row {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.other-row label {
+.loan-master-container .other-row label {
     width: 120px;
     text-align: right;
     font-weight: 500;
@@ -448,67 +436,63 @@ fieldset:disabled select {
     white-space: nowrap;
 }
 
-.other-row .form-control {
+.loan-master-container .other-row .form-control {
     width: 400px;
     height: 35px;
     font-size: 15px;
 }
 
-/* Inline groups (mortgage, deposit ledger/account) */
-.inline-group {
+.loan-master-container .inline-group {
     display: flex;
     align-items: center;
     gap: 6px;
     margin-left: 10px;
 }
 
-.inline-group label {
+.loan-master-container .inline-group label {
     width: auto;
     font-size: 15px;
     font-weight: 500;
 }
 
-/* Inputs & selects sizing */
-.amount-input {
+.loan-master-container .amount-input {
     width: 120px !important;
     text-align: right;
 }
 
-.small-select {
+.loan-master-container .small-select {
     width: 120px !important;
 }
 
-.medium-select {
+.loan-master-container .medium-select {
     width: 180px !important;
 }
 
-.large-input {
+.loan-master-container .large-input {
     width: 300px !important;
 }
 
-.xlarge-input {
+.loan-master-container .xlarge-input {
     width: 450px !important;
 }
 
-/* Split layout */
-.other-split {
+.loan-master-container .other-split {
     display: flex;
     align-items: flex-start;
     margin-top: 12px;
 }
 
-.other-left {
+.loan-master-container .other-left {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.other-right {
+.loan-master-container .other-right {
     margin-left: 20px;
 }
 
-/* Grey placeholder box */
-.grey-box {
+.loan-master-container .grey-box {
     width: 400px;
     height: 165px;
     background-color: #a0a0a0;
@@ -516,12 +500,8 @@ fieldset:disabled select {
     border-radius: 4px;
 }
 
-
-/* =========================
-   Common Modal Styles
-   ========================= */
-
-.modal-content {
+/* Common Modal Styles */
+.loan-master-container .modal-content {
     background: #fff;
     border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -529,66 +509,91 @@ fieldset:disabled select {
     flex-direction: column;
 }
 
-/* =========================
-   Co-Borrower Modal
-   ========================= */
-
-.co-borrower-modal {
+/* Co-Borrower Modal */
+.loan-master-container .co-borrower-modal {
     width: 700px;
     max-height: 600px;
 }
 
-/* Header */
-.modal-header {
+.loan-master-container .modal-header {
     padding: 12px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-radius: 4px 4px 0 0;
+    background: linear-gradient(to bottom, #ffffff, #f8fafc);
+    animation: loanHeaderDrop 0.25s ease-out;
 }
 
-.blue-header {
+@keyframes loanHeaderDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loan-master-container .blue-header {
     background-color: #4a90e2;
     color: #fff;
 }
 
-.modal-header h3 {
+.loan-master-container .modal-header h3 {
     margin: 0;
     font-size: 16px;
     font-weight: 600;
 }
 
-.modal-close-btn {
+.loan-master-container .modal-close-btn {
     background: none;
     border: none;
     color: #fff;
     font-size: 20px;
     cursor: pointer;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #0d6efd;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    padding: 0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Toolbar */
-.modal-toolbar {
+.loan-master-container .modal-close-btn:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.4);
+}
+
+.loan-master-container .modal-toolbar {
     padding: 15px 20px;
     display: flex;
     gap: 10px;
     border-bottom: 1px solid #e0e0e0;
 }
 
-/* Body */
-.modal-body {
+.loan-master-container .modal-body {
     flex: 1;
     padding: 20px;
     overflow: auto;
 }
 
-/* Table */
-.co-borrower-table {
+.loan-master-container .co-borrower-table {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid #999;
 }
 
-.co-borrower-table th {
+.loan-master-container .co-borrower-table th {
     background: #d0d0d0;
     padding: 10px;
     font-size: 13px;
@@ -599,87 +604,77 @@ fieldset:disabled select {
     text-align: left;
 }
 
-.co-borrower-table th:last-child {
+.loan-master-container .co-borrower-table th:last-child {
     border-right: none;
 }
 
-/* Empty area below table */
-.table-empty-area {
+.loan-master-container .table-empty-area {
     height: 300px;
     background-color: #a0a0a0;
     border: 1px solid #999;
     border-top: none;
 }
 
-/* Footer */
-.modal-footer {
+.loan-master-container .modal-footer {
     padding: 15px 20px;
     border-top: 1px solid #e0e0e0;
     display: flex;
 }
 
-.modal-footer.left-align {
+.loan-master-container .modal-footer.left-align {
     justify-content: flex-start;
 }
-/* =========================
-   Z-index override
-   ========================= */
-.higher-zindex {
+
+.loan-master-container .higher-zindex {
     z-index: 1001;
 }
 
-/* =========================
-   Customer Search Modal
-   ========================= */
-
-.customer-search-modal {
+/* Customer Search Modal */
+.loan-master-container .customer-search-modal {
     width: 600px;
     max-height: 600px;
 }
 
-/* Search section */
-.search-section {
+.loan-master-container .search-section {
     padding: 20px;
     border-bottom: 1px solid #e0e0e0;
 }
 
-.search-row {
+.loan-master-container .search-row {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 15px;
 }
 
-.search-label {
+.loan-master-container .search-label {
     min-width: 150px;
     font-weight: 500;
     font-size: 14px;
 }
 
-.search-input {
+.loan-master-container .search-input {
     flex: 1;
     padding: 6px 10px;
     font-size: 14px;
 }
 
-/* Buttons */
-.search-actions {
+.loan-master-container .search-actions {
     display: flex;
     gap: 10px;
 }
 
-.nowrap {
+.loan-master-container .nowrap {
     white-space: nowrap;
 }
 
-/* Table */
-.customer-search-table {
+.loan-master-container .customer-search-table {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid #999;
 }
 
-.customer-search-table th {
+.loan-master-container .customer-search-table th {
     background: #d0d0d0;
     padding: 10px;
     font-size: 13px;
@@ -690,13 +685,12 @@ fieldset:disabled select {
     text-align: left;
 }
 
-.customer-search-table th:last-child {
+.loan-master-container .customer-search-table th:last-child {
     border-right: none;
 }
-/* =========================
-   Modal Overlay
-   ========================= */
-.modal-overlay {
+
+/* Modal Overlay */
+.loan-master-container .modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -709,11 +703,9 @@ fieldset:disabled select {
     z-index: 1000;
 }
 
-/* =========================
-   Modal Content
-   ========================= */
-.ledger-modal {
-    position: relative; /* IMPORTANT for close button */
+/* Ledger Modal */
+.loan-master-container .ledger-modal {
+    position: relative;
     width: 550px;
     max-width: 90%;
     max-height: 75vh;
@@ -724,72 +716,18 @@ fieldset:disabled select {
     padding: 0;
 }
 
-/* =========================
-   Modal Header
-   ========================= */
-.modal-header {
-    padding: 16px 48px 12px 16px; /* space for close button */
-    border-bottom: 1px solid #ddd;
-    text-align: center;
-}
-
-.modal-header h3 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-}
-
-/* =========================
-   Close (×) Button
-   ========================= */
-.modal-close-btn {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-
-    background-color: #0d6efd;
-    color: #fff;
-    border: none;
-
-    font-size: 18px;
-    font-weight: bold;
-    line-height: 1;
-    padding: 0;
-
-    cursor: pointer;
-}
-
-.modal-close-btn:hover {
-    background-color: #0b5ed7;
-}
-
-/* =========================
-   Search Box
-   ========================= */
-.modal-search {
+.loan-master-container .modal-search {
     padding: 12px 16px;
 }
 
-.modal-search .form-control {
+.loan-master-container .modal-search .form-control {
     width: 520px;
     padding: 10px;
     border-radius: 4px;
     border: 1px solid #ccc;
 }
 
-.customer-search-modal.loading {
-  pointer-events: none;
-  opacity: 0.95;
-}
-
-/* =========================
-   Table Wrapper
-   ========================= */
-.modal-table-wrapper {
+.loan-master-container .modal-table-wrapper {
     flex: 1;
     overflow-y: auto;
     margin: 0 16px 16px;
@@ -797,24 +735,21 @@ fieldset:disabled select {
     border-radius: 4px;
 }
 
-/* =========================
-   Ledger Table
-   ========================= */
-.ledger-table {
+.loan-master-container .ledger-table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
 }
 
-.ledger-table thead {
+.loan-master-container .ledger-table thead {
     position: sticky;
     top: 0;
     background-color: #f1f5f9;
     z-index: 1;
 }
 
-.ledger-table th,
-.ledger-table td {
+.loan-master-container .ledger-table th,
+.loan-master-container .ledger-table td {
     padding: 10px;
     border-bottom: 1px solid #ddd;
     text-align: left;
@@ -824,61 +759,36 @@ fieldset:disabled select {
     text-overflow: ellipsis;
 }
 
-.ledger-table th {
+.loan-master-container .ledger-table th {
     font-weight: 600;
 }
 
-/* =========================
-   Table Rows
-   ========================= */
-.ledger-row {
+.loan-master-container .ledger-row {
     cursor: pointer;
-}
-
-.ledger-row:nth-child(even) {
-    background-color: #fafafa;
-}
-
-.ledger-row:hover {
-    background-color: #e7f1ff;
-}
-
-.ledger-row {
     transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.ledger-row:hover {
+.loan-master-container .ledger-row:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.loan-master-container .ledger-row:hover {
+    background-color: #e7f1ff;
     transform: translateX(4px);
     box-shadow: inset 4px 0 0 #0d6efd;
 }
 
-.modal-close-btn {
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.modal-close-btn:hover {
-    transform: scale(1.1) rotate(90deg);
-    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.4);
-}
-.modal-header {
-    background: linear-gradient(to bottom, #ffffff, #f8fafc);
-}
-
-/* =========================
-   Gold Info Tab
-   ========================= */
-
-.gold-toolbar {
+/* Gold Info Tab */
+.loan-master-container .gold-toolbar {
     display: flex;
     justify-content: flex-start;
 }
 
-.gold-new-btn {
+.loan-master-container .gold-new-btn {
     min-width: 80px;
 }
 
-/* Gold table inputs */
-.gold-table-input {
+.loan-master-container .gold-table-input {
     width: 100%;
     border: none;
     padding: 8px;
@@ -887,65 +797,44 @@ fieldset:disabled select {
     outline: none;
 }
 
-/* Highlight row on focus */
-.gold-table-input:focus {
+.loan-master-container .gold-table-input:focus {
     background-color: #f0f8ff;
 }
 
-/* Ensure table cells look editable */
-.gold-table td {
+.loan-master-container .gold-table td {
     padding: 0;
 }
 
-/* ===== Guarantor Info Tab ===== */
-
-.guarantor-tab-panel {
+/* Guarantor Info Tab */
+.loan-master-container .guarantor-tab-panel {
     padding: 10px 20px;
     height: 100%;
 }
 
-/* Top button container */
-.guarantor-action {
+.loan-master-container .guarantor-action {
     margin-bottom: 10px;
 }
 
-/* Fill Guarantor Info button */
-.btn-secondary {
-    padding: 5px 15px;
-    font-size: 14px;
-    border: 1px solid #999;
-    border-radius: 4px;
-    background-color: #f0f0f0;
-    cursor: pointer;
-}
-
-.btn-secondary:hover {
-    background-color: #e0e0e0;
-}
-
-/* Table container */
-.guarantor-table-container {
+.loan-master-container .guarantor-table-container {
     width: 100%;
     height: 350px;
     overflow-y: auto;
 }
 
-/* Table base */
-.guarantor-table {
+.loan-master-container .guarantor-table {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid #ccc;
 }
 
-/* Table header */
-.guarantor-table thead {
+.loan-master-container .guarantor-table thead {
     position: sticky;
     top: 0;
     background-color: #e0e0e0;
     z-index: 1;
 }
 
-.guarantor-table th {
+.loan-master-container .guarantor-table th {
     padding: 5px;
     border-right: 1px solid #999;
     border-top: 1px solid #999;
@@ -953,180 +842,185 @@ fieldset:disabled select {
     text-align: left;
 }
 
-.guarantor-table th:first-child {
+.loan-master-container .guarantor-table th:first-child {
     width: 30px;
 }
 
-/* Table body */
-.guarantor-table tbody {
+.loan-master-container .guarantor-table tbody {
     background-color: #a0a0a0;
 }
 
-.guarantor-table td {
+.loan-master-container .guarantor-table td {
     padding: 5px;
     border-right: 1px solid #999;
 }
 
-/* Empty grey space */
-.guarantor-empty-row td {
+.loan-master-container .guarantor-empty-row td {
     height: 300px;
 }
 
 /* Insurance Tab Panel */
-.insurance-tab-panel {
+.loan-master-container .insurance-tab-panel {
     padding: 10px 20px;
     height: 100%;
 }
 
-/* Top Button */
-.insurance-action {
+.loan-master-container .insurance-action {
     margin-bottom: 10px;
 }
 
-.insurance-action .btn-secondary {
+.loan-master-container .insurance-action .btn-secondary {
     padding: 5px 15px;
     font-size: 14px;
     border: 1px solid #999;
     border-radius: 4px;
 }
 
-/* Table Container */
-.insurance-table-container {
+.loan-master-container .insurance-table-container {
     width: 100%;
     height: 350px;
     overflow-y: auto;
     border-radius: 0;
 }
 
-/* Table */
-.insurance-table {
+.loan-master-container .insurance-table {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid #ccc;
 }
 
-/* Table Header */
-.insurance-table thead {
+.loan-master-container .insurance-table thead {
     position: sticky;
     top: 0;
     background-color: #e0e0e0;
     z-index: 1;
 }
 
-.insurance-table th {
+.loan-master-container .insurance-table th {
     padding: 5px;
     border-right: 1px solid #999;
     border-top: 1px solid #999;
 }
 
-.insurance-table th:first-child {
+.loan-master-container .insurance-table th:first-child {
     width: 30px;
     background-color: #d0d0d0;
 }
 
-/* Empty Grey Body */
-.insurance-empty-row td {
+.loan-master-container .insurance-empty-row td {
     background-color: #a0a0a0;
     height: 300px;
 }
 
 /* Security Tab Panel */
-.security-tab-panel {
+.loan-master-container .security-tab-panel {
     padding: 10px 20px;
     height: 100%;
 }
 
-/* Top Button */
-.security-action {
+.loan-master-container .security-action {
     margin-bottom: 10px;
 }
 
-.security-action .btn-secondary {
+.loan-master-container .security-action .btn-secondary {
     padding: 5px 15px;
     font-size: 14px;
     border: 1px solid #999;
     border-radius: 4px;
 }
 
-/* Table Container */
-.security-table-container {
+.loan-master-container .security-table-container {
     width: 100%;
     height: 350px;
     overflow-y: auto;
     border-radius: 0;
 }
 
-/* Table */
-.security-table {
+.loan-master-container .security-table {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid #ccc;
 }
 
-/* Table Header */
-.security-table thead {
+.loan-master-container .security-table thead {
     position: sticky;
     top: 0;
     background-color: #e0e0e0;
     z-index: 1;
 }
 
-.security-table th {
+.loan-master-container .security-table th {
     padding: 5px;
     border-right: 1px solid #999;
     border-top: 1px solid #999;
 }
 
-.security-table th:first-child {
+.loan-master-container .security-table th:first-child {
     width: 30px;
     background-color: #d0d0d0;
 }
 
-/* Column Widths */
-.security-name-col {
+.loan-master-container .security-name-col {
     width: 50%;
 }
 
-.security-value-col {
+.loan-master-container .security-value-col {
     width: 50%;
     border-right: none;
 }
 
-/* Empty Grey Body */
-.security-empty-row td {
+.loan-master-container .security-empty-row td {
     background-color: #a0a0a0;
     height: 300px;
 }
 
-/*================================
-         depsoit tab
-==================================*/
-.deposit-table {
+
+/* ==================== SPLIT ROWS ==================== */
+.split-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
     width: 100%;
-    table-layout: fixed;
 }
 
-.deposit-table th,
-.deposit-table td {
-    overflow: hidden;
-    white-space: nowrap;
+.split-row input,
+.split-row select {
+    flex: 1;
+    min-width: 100px;
 }
 
-.deposit-table .action-col {
-    width: 80px;
-    text-align: center;
+.split-row .small-select {
+    flex: 0 0 140px;
 }
 
-/* Inputs */
-.table-input {
+.split-row .form-select {
+    flex: 2;
+    min-width: 180px;
+}
+
+.split-row .flex-1 {
+    flex: 1;
+}
+
+.split-row.three-items {
+    display: grid;
+    grid-template-columns: 140px 180px 1fr;
+    gap: 10px;
     width: 100%;
-    padding: 4px 6px;
-    box-sizing: border-box;
+    align-items: center;
 }
 
+.split-row.three-items .extra-dropdown {
+    width: 100%;
+}
 
-/* Empty Table Body */
-.empty-table-body td {
-    height: 150px;
-    background: #f2f2f2;
+.split-row.three-items .director-select {
+    width: 100%;
+}
+
+.split-row.three-items .input-with-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
 }

@@ -18,6 +18,24 @@ const GeneralTabFields = ({
         onChange(e);
     };
 
+    const handleStartDate = async () => {
+        try {
+            const response = await fetch(`http://localhost:8181/deposite/v1/startdate?branchId=${localStorage.getItem("branchId")}&bankId=${localStorage.getItem("bankId")}`)
+            if (!response.ok) {
+                throw new Error("Failed to fetch start date");
+            }
+
+            // 🔴 BACKEND RETURNS STRING, NOT JSON
+            const startDate = await response.json();;
+
+            onChange({
+                startDate: startDate,
+                firstInstallmentDate: startDate,
+            });
+        } catch (error) {
+          console.error(error)
+        }
+    }
     return (
         <>
             {/* Ledger No */}
@@ -75,7 +93,8 @@ const GeneralTabFields = ({
                         type="text"
                         name="customerNumber"
                         value={data.customerNumber || ""}
-                        onChange={handleChange}
+                        onChange={handleChange && handleStartDate()}
+
                         onClick={() => setIsCustomerSearchModalOpen(true)}
                     />
                     <input

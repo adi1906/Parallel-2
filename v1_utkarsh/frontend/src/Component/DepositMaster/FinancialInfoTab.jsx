@@ -127,7 +127,7 @@ const FinancialInfoTab = ({ data, onChange, requiredDetails }) => {
             if (!data.customerNumber) return;
 
             // console.log("branchId is = " + localStorage.getItem("branchId"))
-            const response = await fetch(`http://localhost:8181/deposite/v1/startdate?branchId=${localStorage.getItem("branchId")}`);
+            const response = await fetch(`http://localhost:8181/deposite/v1/startdate?branchId=${localStorage.getItem("branchId")}&bankId=${localStorage.getItem("bankId")}`);
 
             if (!response.ok) {
                 throw new Error("Failed to fetch start date");
@@ -208,21 +208,21 @@ const FinancialInfoTab = ({ data, onChange, requiredDetails }) => {
 
     /* 🔹 Fetch when modal opens or search text changes */
     useEffect(() => {
-        if (!showAccountModal || !data.interestLedgerNo) return;
+        if (!showAccountModal || !data.ledgerNo) return;
 
         const timer = setTimeout(() => {
             fetchAccounts(searchText);
         }, 200);
 
         return () => clearTimeout(timer);
-    }, [searchText, showAccountModal, data.interestLedgerNo]);
+    }, [searchText, showAccountModal, data.ledgerNo]);
 
     /* 🔹 Fetch default 50 when ledger changes AND modal is open */
     useEffect(() => {
-        if (data.interestLedgerNo && showAccountModal) {
+        if (data.ledgerNo && showAccountModal) {
             fetchAccounts("");
         }
-    }, [data.interestLedgerNo, showAccountModal]);
+    }, [data.ledgerNo, showAccountModal]);
 
     const fetchAccounts = async (text = "") => {
         setLoading(true);
@@ -237,15 +237,15 @@ const FinancialInfoTab = ({ data, onChange, requiredDetails }) => {
             const baseUrl = "http://localhost:8181/deposite/v1/accountsforglcode";
 
             const url = trimmedText
-                ? `${baseUrl}?branchId=${localStorage.getItem("branchId")}&glCode=${data.interestLedgerNo}&searchBy=${searchBy}&searchValue=${encodeURIComponent(trimmedText)}&limit=50`
-                : `${baseUrl}?branchId=${localStorage.getItem("branchId")}&glCode=${data.interestLedgerNo}&limit=50`;
+                ? `${baseUrl}?branchId=${localStorage.getItem("branchId")}&glCode=${data.ledgerNo}&searchBy=${searchBy}&searchValue=${encodeURIComponent(trimmedText)}&limit=50`
+                : `${baseUrl}?branchId=${localStorage.getItem("branchId")}&glCode=${data.ledgerNo}&limit=50`;
 
             const res = await fetch(url);
             if (!res.ok) throw new Error("Account fetch failed");
 
             const result = await res.json();
             setAccounts(Array.isArray(result) ? result : []);
-            console.log("Accounts:", result);
+            // console.log("Accounts:", result);
         } catch (err) {
             console.error("Error fetching accounts:", err);
             setAccounts([]);
@@ -522,7 +522,8 @@ const FinancialInfoTab = ({ data, onChange, requiredDetails }) => {
                     <div className="split-row">
                         <GeneralLedgerModal
                             requiredDetails={requiredDetails.gldetails}
-                            data={data}
+                            ledgerNo={data.ledgerNo}
+                            ledgerName={data.ledgerName}
                             handleChange={(e) => {
                                 handleChange(e);
                                 handleChange({
@@ -544,31 +545,6 @@ const FinancialInfoTab = ({ data, onChange, requiredDetails }) => {
                         />
                     </div>
                 </div>
-
-                {/* Vyaj Varga Khate (Interest Account) */}
-                {/* <div className="form-row">
-                    <label className={isMarathi ? "shivaji-font" : ""}>
-                        {t("vyajVargaKhate")}
-                    </label>
-                    <div className="split-row">
-                        <select
-                            name="interestAccountNo"
-                            value={data.interestAccountNo}
-                            onChange={handleChange}
-                            className="small-select"
-                        >
-                            <option value="">{t("select")}</option>
-                        </select>
-                        <select
-                            name="interestAccountName"
-                            value={data.interestAccountName}
-                            onChange={handleChange}
-                            className="form-select flex-1"
-                        >
-                            <option value="">{t("select")}</option>
-                        </select>
-                    </div>
-                </div> */}
                 <div className="form-row">
                     <label className={isMarathi ? "shivaji-font" : ""}>
                         {t("vyajVargaKhate")}

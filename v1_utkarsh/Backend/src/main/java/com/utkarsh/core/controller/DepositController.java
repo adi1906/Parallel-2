@@ -34,8 +34,8 @@ public class DepositController {
 	}
 
 	@GetMapping("/startdate")
-	public ResponseEntity<LocalDate> getStartDate(@RequestParam String branchId) {
-		return ResponseEntity.ok(depositservice.getStartDate(branchId));
+	public ResponseEntity<LocalDate> getStartDate(@RequestParam String branchId, @RequestParam String bankId) {
+		return ResponseEntity.ok(depositservice.getStartDate(branchId,bankId));
 	}
 
 	@GetMapping("/interest")

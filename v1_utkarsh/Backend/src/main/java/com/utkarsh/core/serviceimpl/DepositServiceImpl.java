@@ -95,9 +95,9 @@ public class DepositServiceImpl implements DepositService {
 	}
 
 	@Override
-	public LocalDate getStartDate(String branchId) {
+	public LocalDate getStartDate(String branchId,String bankId) {
 
-		return branchDao.getStartDate(branchId);
+		return branchDao.getStartDate(branchId,bankId);
 	}
 
 	public BigDecimal getInterest(String glCode, Integer forTime, String dayOrMonth) {

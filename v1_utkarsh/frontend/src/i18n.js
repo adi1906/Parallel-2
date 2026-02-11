@@ -60,7 +60,7 @@ i18n.use(initReactI18next).init({
         submit: "Submit",
         update: "Update",
         confirm: "Confirm",
-
+        searchAccount: "Search Account",
 
         // User Search
         find: "Find",
@@ -407,7 +407,7 @@ i18n.use(initReactI18next).init({
         mortgageAmount: "Mortgage Amount",
         unsecuredAmount: "Unsecured Amount",
         category: "Category",
-        depositLedger: "Deposit Ledger",
+        ledgerNo: "Deposit Ledger",
         saveBtn: "Save",
         sanctionAuthority: "Sanction Authority",
         removeBtn: "Remove",
@@ -503,7 +503,7 @@ i18n.use(initReactI18next).init({
         loginSuccess: "✅ लॉगिन यशस्वी! पुनर्निर्देशित करत आहे...",
         loginFailed: "❌ लॉगिन अयशस्वी.",
         serverError: "❌ सर्व्हर त्रुटी.",
-
+        searchAccount: "खाते शोधा",
         operation: "ऑपरेशन",
         master: "मास्टर",
         customerMaster: "ग्राहक मास्टर",
@@ -889,7 +889,7 @@ i18n.use(initReactI18next).init({
         unsecuredAmount: "विनातारण रक्कम",
         priority: "प्राधान्य",
         category: "मागास",
-        depositLedger: "ठेव खतावणी",
+        ledgerNo: "ठेव खतावणी",
         saveBtn: "साठवा",
         sanctionAuthority: "मंजुरी अधिकार",
         removeBtn: "काढणे",

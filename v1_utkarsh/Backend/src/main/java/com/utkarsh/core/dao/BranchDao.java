@@ -13,7 +13,7 @@ public interface BranchDao extends JpaRepository<Branch, String>{
 	@Query(value = "select * from bran_mst where bank_id =:cbankCode",nativeQuery = true)
 	List<Branch> findByCbankCode(String cbankCode);
 
-	@Query(value = "select dcurrent_d from bran_mst where cbran_code =:branchId",nativeQuery = true)
-	LocalDate getStartDate(String branchId);
+	@Query(value = "select dcurrent_d from bran_mst where cbran_code =:branchId and bank_id =:bankId",nativeQuery = true)
+	LocalDate getStartDate(String branchId,String bankId);
 
 }

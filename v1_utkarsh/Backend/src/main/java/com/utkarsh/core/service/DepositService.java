@@ -17,7 +17,7 @@ public interface DepositService {
 	PersonalInfoDto searchAddress(String customerId);
 
 	@Nullable
-	LocalDate getStartDate(String branchId);
+	LocalDate getStartDate(String branchId,String bankId);
 
 	@Nullable
 	BigDecimal getInterest( String glCode, Integer forTime, String dayOrMonth);  //BigDecimal depositAmount,

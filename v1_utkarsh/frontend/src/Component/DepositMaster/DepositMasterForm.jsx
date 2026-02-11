@@ -51,8 +51,8 @@ const initialFormData = {
     maturityAmount: "",
     autoRenewal: "",
     withInterest: "",
-    interestLedgerNo: "",
-    interestLedgerName: "",
+    ledgerNo: "",
+    ledgerName: "",
     interestAccountNo: "",
     interestAccountName: "",
     includeInRecovery: "",
@@ -195,8 +195,8 @@ const DepositMasterForm = () => {
             interestRate: Number(formData.interestRate),
             maturityAmount: Number(formData.maturityAmount),
 
-            interestLedgerNo: formData.interestLedgerNo,
-            interestLedgerName: formData.interestLedgerName,
+            ledgerNo: formData.ledgerNo,
+            ledgerName: formData.ledgerName,
             interestAccountNo: formData.interestAccountNo,
             interestAccountName: formData.interestAccountName,
 

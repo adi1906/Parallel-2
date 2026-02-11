@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-
-const GeneralLedgerModal = ({ data, requiredDetails, handleChange, t, isMarathi }) => {
+import "../../ComponentCss/DepositMasterForm.css";
+const GeneralLedgerModal = ({ ledgerNo, ledgerName,  requiredDetails, handleChange, t, isMarathi }) => {
     const [showModal, setShowModal] = useState(false);
     const [searchText, setSearchText] = useState("");
     const [filteredLedgers, setFilteredLedgers] = useState([]);
@@ -9,8 +9,11 @@ const GeneralLedgerModal = ({ data, requiredDetails, handleChange, t, isMarathi 
     // Example: Replace with your API or local ledger list
     const allLedgers = requiredDetails;
 
+    console.log("from other info tab",allLedgers)
+
     useEffect(() => {
         if (!searchText) {
+            
             setFilteredLedgers(allLedgers);
         } else {
             setFilteredLedgers(
@@ -25,8 +28,8 @@ const GeneralLedgerModal = ({ data, requiredDetails, handleChange, t, isMarathi 
     }, [searchText]);
 
     const handleLedgerSelect = (ledger) => {
-        handleChange({ target: { name: "interestLedgerNo", value: ledger.glcode } });
-        handleChange({ target: { name: "interestLedgerName", value: ledger.glname } });
+        handleChange({ target: { name: "ledgerNo" || "", value: ledger.glcode } });
+        handleChange({ target: { name: "ledgerName" || "", value: ledger.glname } });
         setShowModal(false);
     };
 
@@ -34,8 +37,8 @@ const GeneralLedgerModal = ({ data, requiredDetails, handleChange, t, isMarathi 
         <div className="input-group" style={{ position: "relative" }}>
             <input
                 type="text"
-                name="interestLedgerNo"
-                value={data.interestLedgerNo || ""}
+                name="ledgerNo"
+                value={ledgerNo ||""}
                 placeholder={t("selectGL")}
                 onFocus={() => setShowModal(true)}
                 // readOnly
@@ -44,8 +47,8 @@ const GeneralLedgerModal = ({ data, requiredDetails, handleChange, t, isMarathi 
 
             <input
                 type="text"
-                name="interestLedgerName"
-                value={data.interestLedgerName || ""}
+                name="ledgerName"
+                value={ledgerName || ""}
                 // readOnly
                 className={`form-input ${isMarathi ? "shivaji-font" : ""}`}
             />
@@ -95,7 +98,7 @@ const GeneralLedgerModal = ({ data, requiredDetails, handleChange, t, isMarathi 
                                     ) : (
                                         <tr>
                                             <td colSpan={3} style={{ textAlign: "center" }}>
-                                                {t("noRecordFound")}
+                                                {t("noRecords")}
                                             </td>
                                         </tr>
                                     )}

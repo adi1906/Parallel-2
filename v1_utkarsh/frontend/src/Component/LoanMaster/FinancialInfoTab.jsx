@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect } from "react";
 import "../../ComponentCss/LoanMaster.css";
 
 const FinancialInfoTab = ({ data, onChange, t }) => {
@@ -7,6 +7,106 @@ const FinancialInfoTab = ({ data, onChange, t }) => {
         onChange({ [name]: value });
     };
 
+    useEffect(() => {
+        const endDate = calculateEndDate(
+            data.startDate,
+            data.termDays,
+            data.termMonths
+        );
+
+        if (!endDate) return;
+
+        if (endDate !== data.endDate) {
+            handleChange({
+                target: {
+                    name: "endDate",
+                    value: endDate || ""
+                }
+            });
+        }
+
+    }, [data.startDate, data.termDays, data.termMonths]);
+
+    const calculateEndDate = (startDate, termDays, termMonths) => {
+        if (!startDate) return "";
+
+        const date = new Date(startDate);
+
+        // 🔹 Day-based term
+        if (termDays && Number(termDays) > 0) {
+            date.setDate(date.getDate() + Number(termDays));
+        }
+        // 🔹 Month-based term
+        else if (termMonths && Number(termMonths) > 0) {
+            const originalDay = date.getDate();
+            const targetMonth = date.getMonth() + Number(termMonths);
+
+            date.setDate(1);
+            date.setMonth(targetMonth);
+
+            const lastDayOfMonth = new Date(
+                date.getFullYear(),
+                date.getMonth() + 1,
+                0
+            ).getDate();
+
+            date.setDate(Math.min(originalDay, lastDayOfMonth));
+        } else {
+            return "";
+        }
+
+        return date.toISOString().split("T")[0];
+    };
+
+    useEffect(()=>{
+        if(data.sanctionedAmount && data.ledgerNo && (data.termDays || data.termMonths)){
+            fetchInterestRate();
+        }
+    },[data.sanctionedAmount, data.ledgerNo, (data.termDays || data.termMonths)])
+
+    const fetchInterestRate = async () => {
+        try {
+            let forTime;
+            let dayOrMonth;
+            if (data.termDays) {
+                forTime = data.termDays;
+                dayOrMonth = "D";
+            } else if (data.termMonths) {
+                forTime = data.termMonths;
+                dayOrMonth = "M"
+            }
+            const params = new URLSearchParams({
+                // depositAmount: data.depositAmount,
+                glCode: data.ledgerNo,
+                forTime: forTime,
+                dayOrMonth: dayOrMonth,
+                amount: data.sanctionedAmount
+            });
+
+            const response = await fetch(
+                `http://localhost:8181/loan/v1/interest?${params}`,
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+            if (!response.ok) {
+                throw new Error("Failed to fetch interest rate");
+            }
+
+            // 🔴 BACKEND RETURNS STRING, NOT JSON
+            const interest = await response.text();;
+
+            handleChange({
+                target: {
+                    name: "loanInterestRate",
+                    value: interest || ""
+                }
+            });
+        } catch (err) {
+            console.error("Error fetching interest rate:", err);
+        }
+    }
     return (
         <div className="tab-panel">
             {/* Row 1: Sanctioned Amount & Previous Info Button */}
@@ -22,6 +122,7 @@ const FinancialInfoTab = ({ data, onChange, t }) => {
                         name="sanctionedAmount"
                         value={data.sanctionedAmount}
                         onChange={handleChange}
+                        min={0}
                         className="form-control amount-input"
                     />
                     {/* <button type="button" className="btn-secondary">{t("previousInformation")}</button> */}
@@ -33,18 +134,20 @@ const FinancialInfoTab = ({ data, onChange, t }) => {
                 <label>{t("kalavadhi")}</label>
                 <div className="duration-input">
                     <input
-                        type="text"
+                        type="number"
                         name="termMonths"
                         value={data.termMonths}
                         onChange={handleChange}
+                        min={0}
                         className="form-control small-input"
                     />
                     <span>{t("mahine")}</span>
                     <input
-                        type="text"
+                        type="number"
                         name="termDays"
                         value={data.termDays}
                         onChange={handleChange}
+                        min={0}
                         className="form-control small-input"
                     />
                     <span>{t("divas")}</span>

@@ -39,4 +39,22 @@ public interface DepositInterestRateDao extends JpaRepository<DepositInterestRat
 	@Nullable
 	BigDecimal getSavingsInterestRate(@Param("glCode") String glCode, @Param("depositAmount") BigDecimal depositAmount);
 
+	@Query(value = """
+		    SELECT nint_rate
+		    FROM deposit_interest_rate
+		    WHERE cgl_code = :glCode
+		      AND cday_month = :dayOrMonth
+		      AND :forTime BETWEEN cfr_month AND cto_month
+		      AND CAST(:amount AS DECIMAL(15,2)) 
+		          BETWEEN nfr_amt AND nto_amt
+		    LIMIT 1
+		""", nativeQuery = true)
+		BigDecimal getLoanInterestRate(
+		        @Param("glCode") String glCode,
+		        @Param("forTime") Integer forTime,
+		        @Param("dayOrMonth") String dayOrMonth,
+		        @Param("amount") String amount
+		);
+
+
 }

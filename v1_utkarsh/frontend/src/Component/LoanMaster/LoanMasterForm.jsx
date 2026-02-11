@@ -51,7 +51,10 @@ const initialFormData = {
     // Other Information Tab
     remarks: "",
     specialInstructions: "",
-
+    depositLedgerName: "",
+    depositLedgerNo: "",
+    // depositAccount:"",
+    // depositAccountName:"",
     // Guarantor Information Tab
     guarantors: [],
 
@@ -63,6 +66,7 @@ const initialFormData = {
 };
 
 const LoanMasterForm = () => {
+    
     const { i18n, t } = useTranslation();
     const isMarathi = i18n.language === "mr";
     const navigate = useNavigate();
@@ -298,7 +302,7 @@ const LoanMasterForm = () => {
     return (
         <div className="loan-master-container">
             <div className="loan-master-header">
-                <h2 className={isMarathi ? "shivaji-font" : ""}>{t("loanMaster")}</h2>
+                <h2 className={isMarathi ? "shivaji-font" : ""}>{t("loanAccount")}</h2>
             </div>
 
             {message && (
@@ -361,7 +365,9 @@ const LoanMasterForm = () => {
                                     {activeTab === 1 && <GoldInfoTab data={formData} onChange={updateSection} t={t} />}
                                     {activeTab === 2 && <DepositInfoTab data={formData} onChange={updateSection} t={t} />}
                                     {activeTab === 3 && <FinancialInfoTab data={formData} onChange={updateSection} t={t} />}
-                                    {activeTab === 4 && <OtherInfoTab data={formData} onChange={updateSection} t={t} />}
+                                    {activeTab === 4 && <OtherInfoTab data={formData} onChange={updateSection} t={t} isLedgerModalOpen={isLedgerModalOpen}
+                                        setIsLedgerModalOpen={setIsLedgerModalOpen}
+                                        onLedgerSelect={handleLedgerSelect} isMarathi={isMarathi} />}
                                     {activeTab === 5 && <GuarantorInfoTab data={formData} onChange={updateSection} t={t} />}
                                     {activeTab === 6 && <InsuranceInfoTab data={formData} onChange={updateSection} t={t} />}
                                     {activeTab === 7 && <SecurityTab data={formData} onChange={updateSection} t={t} />}

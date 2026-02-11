@@ -3,15 +3,32 @@ import CustomerSearchModal from './CustomerSearchModal';
 import "../../ComponentCss/LoanMaster.css";
 const GuarantorInfoTab = ({ data, onChange, t }) => {
     const [isCustomerSearchOpen, setIsCustomerSearchOpen] = useState(false);
+    const [guarantors, setGuarantors] = useState([]);
 
     const handleFillGuarantorInfo = () => {
+        
         setIsCustomerSearchOpen(true);
     };
+    
 
     const handleCustomerSelect = (customer) => {
-        console.log('Guarantor selected:', customer);
-        setIsCustomerSearchOpen(false);
-        // TODO: Add selected customer to guarantor table
+        console.log('Guarantor selected:', data,customer);
+        onChange({
+            ...data,
+            guarantors:[
+                ...(data.guarantors||[]),
+                {...customer}
+            ]
+        });
+        const updatedData = { 
+        ...data,
+        guarantors: [ 
+            ...(data.guarantors || []), 
+            { ...customer } 
+        ] 
+    };
+    setIsCustomerSearchOpen(false);
+        
     };
 
     return (
@@ -33,7 +50,7 @@ const GuarantorInfoTab = ({ data, onChange, t }) => {
                     <table className="data-table guarantor-table">
                         <thead>
                             <tr>
-                                <th></th>
+                                {/* <th></th> */}
                                 <th>{t("guarantorId")}</th>
                                 <th>{t("guarantorName")}</th>
                                 <th>{t("date")}</th>
@@ -43,13 +60,26 @@ const GuarantorInfoTab = ({ data, onChange, t }) => {
                                 <th>{t("policyNo")}</th>
                                 <th>{t("address")}</th>
                                 <th>{t("mobileNo")}</th>
+                                <th>action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {/* Grey empty body as requested */}
-                            <tr className="guarantor-empty-row">
-                                <td colSpan="10"></td>
-                            </tr>
+                            {/* <tr className="guarantor-empty-row"></tr> */}
+                                {data?.guarantors?.map((guarantor, index) => (
+                                    <tr key={index}>
+                                        <td>{guarantor?.customerId}</td>
+                                        <td>{guarantor?.firstName}</td>
+                                        <td>{guarantor?.dateOfBirth}</td>
+                                        <td>{}</td>
+                                        <td>{}</td>
+                                        <td>{}</td>
+                                        <td>{}</td>
+                                        <td>{guarantor?.address}</td>
+                                        <td>{guarantor?.phoneNo}</td>
+                                        <td>action</td>
+                                   </tr>
+                                ))}
+                            
                         </tbody>
                     </table>
                 </div>

@@ -42,7 +42,7 @@ public class UserCrudServiceImpl implements UserCrudService{
 	    if (sameUser != null) return false;
 
 	    int nextEmpNumber = 1;
-
+       System.out.println(user.getCuserStat()+"----------------------");
 	    if (user.getCuserStat() == null || user.getCuserStat().isBlank()) {
 	        user.setCuserStat("L"); // Active
 	    }
@@ -123,6 +123,7 @@ public class UserCrudServiceImpl implements UserCrudService{
 	    if (user == null) {
 	        return null;   
 	    }
+	    System.out.println(user.getCuserStat()+"----------------------");
 	    if(dto.getCpassword()!=null) {
 	    String hashed = passwordEncoder.encode(dto.getCpassword());
 	    user.setCpassword(hashed);}
