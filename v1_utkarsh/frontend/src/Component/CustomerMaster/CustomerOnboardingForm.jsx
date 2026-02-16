@@ -56,18 +56,18 @@ const CustomerOnboardingForm = () => {
   const [searchMode, setSearchMode] = useState("customer");
   const { user } = useSelector((u) => u.auth);
   const firstFieldRef = useRef(null);
- const [personalDetails, setPersonalDetails] = useState({
-  educationList: [],
-  castList: [],
-  religionList: [],
-  countryList: [],
-  stateList: [],
-  districtList: [],
-  cityList: [],
-  talukaList: [],
-  wardList: [],
-  occupationList: []
-});
+  const [personalDetails, setPersonalDetails] = useState({
+    educationList: [],
+    castList: [],
+    religionList: [],
+    countryList: [],
+    stateList: [],
+    districtList: [],
+    cityList: [],
+    talukaList: [],
+    wardList: [],
+    occupationList: []
+  });
 
   const [errors, setErrors] = useState({
     customerMaster: {},
@@ -84,7 +84,7 @@ const CustomerOnboardingForm = () => {
     companyAddress: {}
   });
 
- useEffect(() => {
+  useEffect(() => {
     const fetchAddress = async () => {
       try {
         const response = await fetch(
@@ -176,15 +176,15 @@ const CustomerOnboardingForm = () => {
     }));
   };
 
-  useEffect(()=>{
-    if(!formEnabled) return;
- 
-    if(formData.customerType==="Individual")
-    firstFieldRef.current?.focus();
-  
+  useEffect(() => {
+    if (!formEnabled) return;
 
-   
-  },[]);
+    if (formData.customerType === "Individual")
+      firstFieldRef.current?.focus();
+
+
+
+  }, []);
 
   const hasErrors = (errors) => {
     return Object.values(errors).some(val => {
@@ -528,8 +528,8 @@ const CustomerOnboardingForm = () => {
     setFormEnabled(true);
     setSelectedCustomerId(null);  // ✅ ADD THIS LINE!
     setTimeout(() => {
-    firstFieldRef.current?.focus();
-  }, 0);
+      firstFieldRef.current?.focus();
+    }, 0);
   };
 
   const handleCancel = () => {
@@ -1019,7 +1019,7 @@ const CustomerOnboardingForm = () => {
                 checked={searchMode === "customer"}
                 onChange={() => setSearchMode("customer")}
               />
-               {t("individual")} 
+              {t("individual")}
             </label>
 
             <label style={{ marginLeft: 10 }}>
@@ -1030,7 +1030,7 @@ const CustomerOnboardingForm = () => {
                 checked={searchMode === "company"}
                 onChange={() => setSearchMode("company")}
               />
-               {t("company")} 
+              {t("company")}
             </label>
             <button
               style={{ marginLeft: 10 }}
@@ -1150,24 +1150,25 @@ const CustomerOnboardingForm = () => {
         <div className="bottom-actions">
           {!showSubmitBar ? (
             <>
-              <button type="button" onClick={handleNew} >{t("new")}</button>
+              <button type="button" onClick={handleNew} className="btn-action">{t("new")}</button>
               <button
                 type="button"
+                className="btn-action"
                 onClick={() => setShowSearch(prev => !prev)}
               >
                 {t("search")}
               </button>
-              <button type="button" disabled={!selectedCustomerId} onClick={handleUpdate}>
+              <button type="button" disabled={!selectedCustomerId} onClick={handleUpdate} className="btn-action">
                 {t("update")}
               </button>
-              <button type="button" className="exit-btn" onClick={handleExit}>{t("close")}</button>
+              <button type="button" className="btn-action btn-close" onClick={handleExit}>{t("close")}</button>
             </>
           ) : (
             <>
-              <button type="submit" form="onboarding-form" className="submit-btn" >
+              <button type="submit" form="onboarding-form" className="btn-action" >
                 {t("submit")}
               </button>
-              <button type="button" className="cancel-btn" onClick={handleCancel}>
+              <button type="button" className="btn-action btn-close" onClick={handleCancel}>
                 {t("cancel")}
               </button>
             </>

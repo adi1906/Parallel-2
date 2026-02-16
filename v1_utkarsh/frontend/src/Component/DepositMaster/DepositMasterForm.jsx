@@ -8,7 +8,7 @@ import DepositTab from "./DepositTab";
 import SavingsCurrentTab from "./SavingsCurrentTab";
 import "../../ComponentCss/DepositMasterForm.css";
 import { validateCustomer } from "../../validation/validator";
-import { generalTabSchema , financialInfoTabSchema , savingsCurrentTabSchema } from "../../validation/schemas";
+import { generalTabSchema, financialInfoTabSchema, savingsCurrentTabSchema } from "../../validation/schemas";
 
 const initialFormData = {
     // General Tab
@@ -111,50 +111,50 @@ const DepositMasterForm = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-       // Validate General Tab
-    const generalSchema = generalTabSchema(t);
-    const generalErrors = validateCustomer(formData, generalSchema);
+        // Validate General Tab
+        const generalSchema = generalTabSchema(t);
+        const generalErrors = validateCustomer(formData, generalSchema);
 
-    // Validate Financial Tab (custom validation)
-    const financialErrors = {};
-    
-    // Check period
-    if (!formData.termMonths && !formData.termDays) {
-        financialErrors.termPeriod = t("errors.required", { field: t("kalavadhi") });
-    }
-    
-    // Check deposit amount
-    const depositSchema = financialInfoTabSchema(t);
-    const depositErrors = validateCustomer(formData, depositSchema);
-    Object.assign(financialErrors, depositErrors);
+        // Validate Financial Tab (custom validation)
+        const financialErrors = {};
 
-    // Validate Savings Tab
-    const savingsSchema = savingsCurrentTabSchema(t);
-    const savingsErrors = validateCustomer(formData, savingsSchema);
-
-    // Combine all errors
-    const allErrors = {
-        ...generalErrors,
-        ...financialErrors,
-        ...savingsErrors
-    };
-
-    if (Object.keys(allErrors).length > 0) {
-        console.log("Validation errors:", allErrors);
-        
-        // Determine which tab has errors
-        if (Object.keys(generalErrors).length > 0) {
-            setActiveTab(0);
-            alert(t("errors.pleaseFillRequired") + " (General Tab)");
-        } else if (Object.keys(financialErrors).length > 0) {
-            setActiveTab(2);
-            alert(t("errors.pleaseFillRequired") + " (Financial Tab)");
-        } else if (Object.keys(savingsErrors).length > 0) {
-            setActiveTab(4);
-            alert(t("errors.pleaseFillRequired") + " (Savings Tab)");
+        // Check period
+        if (!formData.termMonths && !formData.termDays) {
+            financialErrors.termPeriod = t("errors.required", { field: t("kalavadhi") });
         }
-        return;
-    }
+
+        // Check deposit amount
+        const depositSchema = financialInfoTabSchema(t);
+        const depositErrors = validateCustomer(formData, depositSchema);
+        Object.assign(financialErrors, depositErrors);
+
+        // Validate Savings Tab
+        const savingsSchema = savingsCurrentTabSchema(t);
+        const savingsErrors = validateCustomer(formData, savingsSchema);
+
+        // Combine all errors
+        const allErrors = {
+            ...generalErrors,
+            ...financialErrors,
+            ...savingsErrors
+        };
+
+        if (Object.keys(allErrors).length > 0) {
+            console.log("Validation errors:", allErrors);
+
+            // Determine which tab has errors
+            if (Object.keys(generalErrors).length > 0) {
+                setActiveTab(0);
+                alert(t("errors.pleaseFillRequired") + " (General Tab)");
+            } else if (Object.keys(financialErrors).length > 0) {
+                setActiveTab(2);
+                alert(t("errors.pleaseFillRequired") + " (Financial Tab)");
+            } else if (Object.keys(savingsErrors).length > 0) {
+                setActiveTab(4);
+                alert(t("errors.pleaseFillRequired") + " (Savings Tab)");
+            }
+            return;
+        }
 
         const jointcustomers = tableCustomers.map(c => ({
             customerId: c.customerId,
@@ -332,6 +332,11 @@ const DepositMasterForm = () => {
     }, []);
     return (
         <div className="deposit-master-container">
+            {/* Header */}
+            <div className="deposit-master-header">
+                <h2 className={isMarathi ? "shivaji-font" : ""}>{t("depositMaster")}</h2>
+            </div>
+
             {/* Message */}
             {message && (
                 <div className={`message ${message.includes("success") || message.includes("यशस्वी") ? "success" : "error"}`}>
@@ -340,7 +345,7 @@ const DepositMasterForm = () => {
             )}
 
             {/* Form wrapper */}
-            <div className="deposit-form-wrapper">
+            <div className="deposit-tabs-wrapper">
                 {showSearch ? (
                     <div style={{ margin: 10 }}>
                         <p>Search Component Here</p>
@@ -380,29 +385,21 @@ const DepositMasterForm = () => {
                                 </div>
                             </fieldset>
                         </form>
+
                     </>
                 )}
             </div>
 
-            {/* Fixed Footer Buttons */}
+            {/* Footer Buttons - Fixed at bottom */}
             {!showSearch && (
                 <div className="form-footer fixed-footer">
                     {!showSubmitBar ? (
-                        <>
-                            {/* <div className="footer-left">
-                                <button type="button" className="btn-secondary" onClick={() => window.open('/customer-master', '_blank')}>
-                                    {t("customerMaster")}
-                                </button>
-                                <button type="button" className="btn-secondary">{t("renewAccount")}</button>
-                            </div> */}
-
-                            <div className="button-group">
-                                <button type="button" onClick={handleNew} className="btn-action">{t("new")}</button>
-                                <button type="button" onClick={handleSearch} className="btn-action">{t("search")}</button>
-                                <button type="button" onClick={handleUpdate} className="btn-action" disabled={!selectedDepositId}>{t("update")}</button>
-                                <button type="button" onClick={handleExit} className="btn-action">{t("close")}</button>
-                            </div>
-                        </>
+                        <div className="button-group">
+                            <button type="button" onClick={handleNew} className="btn-action">{t("new")}</button>
+                            <button type="button" onClick={handleSearch} className="btn-action">{t("search")}</button>
+                            <button type="button" onClick={handleUpdate} className="btn-action" disabled={!selectedDepositId}>{t("update")}</button>
+                            <button type="button" onClick={handleExit} className="btn-action btn-close">{t("close")}</button>
+                        </div>
                     ) : (
                         <div className="button-group">
                             <button type="submit" form="deposit-form" className="btn-action">{t("submit")}</button>

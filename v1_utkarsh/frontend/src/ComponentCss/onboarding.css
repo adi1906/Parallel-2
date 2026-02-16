@@ -28,8 +28,8 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  --shadow-sm: 0 2px 6px rgba(0,0,0,0.05);
-  --shadow-md: 0 6px 16px rgba(0,0,0,0.08);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
 /* =========================================================
@@ -62,7 +62,7 @@
   display: flex;
   justify-content: center;
   gap: 16px;
-  box-shadow: 0 -4px 10px rgba(0,0,0,0.04);
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.04);
   z-index: 100;
 }
 
@@ -96,14 +96,17 @@
 .section {
   background: var(--bg-card);
   padding: 28px;
-  margin: 0 auto 28px; /* center horizontally */
+  margin: 0 auto 28px;
+  /* center horizontally */
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
   box-shadow: var(--shadow-sm);
   transition: box-shadow 0.2s ease;
 
-  max-width: 800px; /* limit horizontal stretch */
-  width: 100%;      /* full width up to max-width */
+  max-width: 800px;
+  /* limit horizontal stretch */
+  width: 100%;
+  /* full width up to max-width */
 }
 
 .section:hover {
@@ -118,6 +121,7 @@
   border-left: 4px solid var(--primary);
   padding-left: 12px;
 }
+
 /* =========================================================
    FORM CONTROLS
 ========================================================= */
@@ -146,7 +150,7 @@
 .section textarea:focus {
   border-color: var(--primary);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
   outline: none;
 }
 
@@ -186,51 +190,47 @@ fieldset:disabled {
 button {
   padding: 12px 26px;
   border-radius: 18px;
-  
+
   border: none;
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.3px;
-  transition: 
+  transition:
     background 0.25s ease,
     box-shadow 0.25s ease,
     transform 0.15s ease;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
 /* Click feedback */
 button:active {
   transform: translateY(1px);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 /* Focus (keyboard accessibility) */
 button:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 4px rgba(0,123,255,0.25);
+  box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.25);
 }
 
 /* =========================================================
    PRIMARY BUTTON (New, Search, Update)
 ========================================================= */
 button[type="button"] {
-  background: linear-gradient(
-    135deg,
-    #007bff,
-    #005edc
-  );
+  background: linear-gradient(135deg,
+      #007bff,
+      #005edc);
   color: #ffffff;
   border-radius: 999px;
   margin-top: 10px;
 }
 
 button[type="button"]:hover {
-  background: linear-gradient(
-    135deg,
-    #006fe6,
-    #004ec4
-  );
+  background: linear-gradient(135deg,
+      #006fe6,
+      #004ec4);
   transform: translateY(-1px);
 }
 
@@ -238,11 +238,9 @@ button[type="button"]:hover {
    SUBMIT BUTTON (Save)
 ========================================================= */
 .submit-btn {
-  background: linear-gradient(
-    135deg,
-    #28a745,
-    #1f8f3a
-  );
+  background: linear-gradient(135deg,
+      #28a745,
+      #1f8f3a);
   color: white;
   min-width: 220px;
   border-radius: 999px;
@@ -250,11 +248,9 @@ button[type="button"]:hover {
 }
 
 .submit-btn:hover {
-  background: linear-gradient(
-    135deg,
-    #23923d,
-    #187c32
-  );
+  background: linear-gradient(135deg,
+      #23923d,
+      #187c32);
   transform: translateY(-1px);
 }
 
@@ -263,22 +259,18 @@ button[type="button"]:hover {
 ========================================================= */
 button.exit-btn,
 button.cancel-btn {
-  background: linear-gradient(
-    135deg,
-    #64748b,
-    #475569
-  );
+  background: linear-gradient(135deg,
+      #64748b,
+      #475569);
   color: #ffffff;
   border-radius: 14px;
 }
 
 button.exit-btn:hover,
 button.cancel-btn:hover {
-  background: linear-gradient(
-    135deg,
-    #556173,
-    #3b4656
-  );
+  background: linear-gradient(135deg,
+      #556173,
+      #3b4656);
 }
 
 /* =========================================================
@@ -418,7 +410,78 @@ table tr:nth-child(even) {
   .section {
     padding: 20px;
   }
+
   .section .row {
-    grid-template-columns: 1fr; /* single column on mobile */
+    grid-template-columns: 1fr;
+    /* single column on mobile */
   }
+}
+
+/* ===============================
+   BUTTON OVERRIDES (Matching Deposit Master)
+   =============================== */
+.btn-action {
+  background: #4a90e2 !important;
+  /* Force override gradient */
+  color: white !important;
+  border: none !important;
+  border-radius: 25px !important;
+  /* Rounded pill */
+  box-shadow: 0 2px 5px rgba(74, 144, 226, 0.3) !important;
+  min-width: 120px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 25px !important;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 0 !important;
+  /* Remove margin-top from previous styles */
+}
+
+.btn-action:hover {
+  background: #357abd !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(74, 144, 226, 0.4) !important;
+}
+
+.btn-action:disabled {
+  background: #a0c4eb !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none !important;
+}
+
+/* Close/Cancel Button - Red Rounded */
+.btn-close {
+  background: #ff4d4d !important;
+  box-shadow: 0 2px 5px rgba(255, 77, 77, 0.3) !important;
+}
+
+.btn-close:hover {
+  background: #e60000 !important;
+  box-shadow: 0 4px 8px rgba(255, 77, 77, 0.4) !important;
+}
+
+/* ==================== BUTTON COLOR UPDATE (Brighter) ==================== */
+.btn-action {
+  background: linear-gradient(135deg, #007bff, #0056b3) !important;
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3) !important;
+}
+
+.btn-action:hover {
+  background: linear-gradient(135deg, #0056b3, #004085) !important;
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4) !important;
+}
+
+/* Ensure Close Button Stays Red */
+.btn-close {
+  background: #ff4d4d !important;
+  box-shadow: 0 2px 5px rgba(255, 77, 77, 0.3) !important;
+}
+
+.btn-close:hover {
+  background: #e60000 !important;
+  box-shadow: 0 4px 8px rgba(255, 77, 77, 0.4) !important;
 }

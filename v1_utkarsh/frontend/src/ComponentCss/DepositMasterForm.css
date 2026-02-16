@@ -1,206 +1,625 @@
-/* ==================== DEPOSIT MASTER CONTAINER ==================== */
+/* ==================== BASE STYLES FROM MainfrontendNew ==================== */
 .deposit-master-container {
-    width: 100%;
-    min-height: 100vh;
-    background-color: #f5f5f5;
-    padding: 20px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.deposit-master-container > * {
-    max-width: 1200px;
-    width: 100%;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: #f5f5f5;
 }
 
 .deposit-master-header {
-    background-color: #2c3e50;
-    color: white;
-    padding: 15px 20px;
-    border-radius: 8px 8px 0 0;
-    margin-bottom: 20px;
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .deposit-master-header h2 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 600;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
 }
 
-/* ==================== MESSAGE ALERTS ==================== */
 .message {
-    padding: 12px 20px;
-    margin-bottom: 20px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-weight: 500;
 }
 
 .message.success {
-    background-color: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
 }
 
 .message.error {
-    background-color: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
 }
 
-/* ==================== FORM WRAPPER ==================== */
-.deposit-form {
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-}
-
-.deposit-form-wrapper {
-    flex: 1;
-    overflow-y: auto;
-    padding-bottom: 90px;
-}
-
-.deposit-form fieldset {
-    border: none;
-    margin: 0;
-    padding: 0;
-}
-
-.deposit-form fieldset:disabled {
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-/* ==================== TAB NAVIGATION ==================== */
 .deposit-tabs-wrapper {
-    width: 100%;
+  background: white;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
 }
 
-.tab-navigation {
-    display: flex;
-    /* background-color: #ecf0f1; */
-    /* border-bottom: 2px solid #3498db; */
-    overflow-x: auto;
-    gap: 5px;
-    margin-bottom: 10px;
+/* Tab Navigation */
+/* Tab Navigation */
+.deposit-master-container .tab-navigation {
+  display: flex;
+  background-color: #e8f0f7;
+  /* Matching MainfrontendNew's light blue-grey */
+  border-bottom: 2px solid #4a90e2;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
 }
 
-.tab-button {
-    flex: 1;
-    min-width: 150px;
-    padding: 6px 12px;
-    background-color: transparent;
-    border: none;
-    border-right: 1px solid #ddd;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    color: #555;
-    transition: all 0.3s ease;
-    white-space: nowrap;
+.deposit-master-container .tab-button {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-right: 1px solid #d0d0d0;
+  white-space: nowrap;
+  margin: 0;
 }
 
-.tab-button:last-child {
-    border-right: none;
+.deposit-master-container .tab-button:last-child {
+  border-right: none;
 }
 
-.tab-button:hover {
-    background-color: #d5dbdb;
+.deposit-master-container .tab-button:hover {
+  background-color: #d4e5f5;
 }
 
-.tab-button.active {
-    background-color: #007bff;
-    color: white;
-    font-weight: 600;
-    border-radius: 4px;
+.deposit-master-container .tab-button.active {
+  background-color: #4a90e2;
+  color: white;
+  font-weight: 600;
 }
 
-.tab-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-}
-
-/* ==================== TAB CONTENT ==================== */
+/* Tab Content */
 .tab-content {
-    padding: 20px 30px;
-    min-height: 450px;
-    background-color: white;
-    display: flex;
-    justify-content: center;
+  padding: 30px;
+  min-height: 500px;
 }
 
 .tab-panel {
-    animation: fadeIn 0.3s ease-in;
-    width: 100%;
-    max-width: 900px;
+  animation: fadeIn 0.3s ease-in;
 }
-/* 
-.ledger-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* General Layout - Single Column Flow but Grid Styled */
+.general-form-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-column-main {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 655px;
+}
+
+/* Personal Info Form - same layout as General tab */
+.personal-info-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 655px;
+}
+
+/* Textarea in form rows */
+.form-textarea {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 14px;
+  background-color: white;
   width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.4);
+  max-width: 400px;
+  resize: vertical;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+}
+
+/* Half-width input (phone etc.) */
+.half-width-input {
+  max-width: 200px !important;
+}
+
+/* Small select (Yes/No dropdowns) */
+.small-select {
+  max-width: 200px !important;
+}
+
+.deposit-master-container .form-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 2px;
+}
+
+.deposit-master-container .form-row label {
+  display: block;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+  text-align: right;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+.deposit-master-container .form-row input,
+.deposit-master-container .form-row select,
+.deposit-master-container .form-row textarea {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 14px;
+  background-color: white;
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.deposit-master-container .form-row input:focus,
+.deposit-master-container .form-row select:focus,
+.deposit-master-container .form-row textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+}
+
+/* Textarea rows: align label to top */
+.deposit-master-container .form-row:has(textarea) {
+  align-items: start;
+}
+
+.deposit-master-container .input-group {
+  display: flex;
+  gap: 10px;
+  max-width: 400px;
+}
+
+.deposit-master-container .input-group select,
+.deposit-master-container .input-group input {
+  max-width: none;
+  width: auto;
+  flex: 1;
+}
+
+.deposit-master-container .input-group .form-select {
+  flex: 1;
+}
+
+.deposit-master-container .extra-input {
+  flex: 0 0 120px !important;
+  width: 120px !important;
+  background-color: #e9ecef !important;
+}
+
+
+/* Input with Button (Grahakachi Mahiti) */
+.deposit-master-container .input-with-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 400px;
+}
+
+.deposit-master-container .input-with-button input {
+  flex: 1;
+  max-width: none;
+  width: auto;
+}
+
+.info-btn {
+  padding: 6px 15px;
+  background-color: #e0e0e0;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.info-btn:hover {
+  background-color: #d0d0d0;
+}
+
+/* Split Row (Director) */
+.deposit-master-container .split-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+  align-items: center;
+}
+
+.deposit-master-container .split-row select,
+.deposit-master-container .split-row input {
+  max-width: none;
+  width: auto;
+  flex: 1;
+}
+
+.deposit-master-container .split-row.three-items {
+  display: grid;
+  grid-template-columns: 140px 180px 1fr;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+}
+
+.deposit-master-container .extra-dropdown {
+  width: 120px !important;
+  max-width: 120px !important;
+  flex-shrink: 0;
+}
+
+
+.amount-field {
+  text-align: right;
+  padding-right: 5px;
+}
+
+.input-with-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Slightly more gap */
+}
+
+.input-with-label span {
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #555;
+}
+
+.director-select {
+  width: 100% !important;
+}
+
+.english-name-input {
+  width: 100% !important;
+}
+
+/* Table Section */
+.table-section {
+  margin-top: 40px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 800px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.data-table thead {
+  background-color: #d0d0d0;
+  border-bottom: 2px solid #999;
+}
+
+.data-table th {
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  border-right: 1px solid #999;
+}
+
+.data-table td {
+  padding: 30px 10px;
+  /* Taller rows to match screenshot */
+  border-bottom: 1px solid #ddd;
+  background-color: #a0a0a0;
+  /* Gray background for empty rows as in screenshot */
+  border-right: 1px solid #999;
+}
+
+/* Shivaji Font */
+.shivaji-font {
+  font-family: 'Noto Sans Devanagari', 'Shivaji', 'Mangal', sans-serif;
+}
+
+/* Button Group & Footer */
+.form-footer {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 9999;
+  padding: 15px 30px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.ledger-modal-content {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  width: 500px;
-  max-height: 70vh;
-  overflow-y: auto;
+.footer-left {
   display: flex;
-  flex-direction: column;
   gap: 10px;
 }
 
-.ledger-search-box {
-  padding: 8px;
-  font-size: 14px;
-  margin-bottom: 10px;
+.button-group {
+  display: flex;
+  gap: 12px;
 }
 
-.ledger-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.ledger-table th, .ledger-table td {
-  border: 1px solid #ccc;
-  padding: 6px;
-  text-align: left;
+.btn-secondary {
+  padding: 8px 15px;
+  background-color: #e9ecef;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  color: #495057;
+  font-weight: 600;
   cursor: pointer;
+  font-size: 14px;
+  min-width: 120px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.ledger-table tr:hover {
+.btn-secondary:hover {
+  background-color: #dee2e6;
+  border-color: #adb5bd;
+}
+
+.btn-action {
+  padding: 8px 30px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
   background-color: #f0f0f0;
+  color: #333;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  height: 42px;
+  /* Enforce uniform height */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.ledger-modal-close {
-  margin-top: 10px;
-  padding: 6px 12px;
-  background-color: #007bff;
+.btn-action:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+.btn-action:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+
+.personal-info-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 800px;
+}
+
+.form-textarea {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 14px;
+  resize: vertical;
+  background-color: white;
+  min-height: 50px;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+}
+
+.half-width-input {
+  width: 50% !important;
+  max-width: 200px !important;
+}
+
+.small-select {
+  width: 80px !important;
+}
+
+.small-input {
+  width: 60px !important;
+  padding: 6px 5px !important;
+  text-align: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.form-row.multi-field-row {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  /* Space between the two groups */
+}
+
+.field-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Gap between label and input */
+}
+
+/* Ensure the first label in the multi-row aligns with the grid of other rows */
+.form-row.multi-field-row .field-group:first-child label {
+  min-width: 240px;
+  /* Match grid column width */
+  text-align: right;
+  margin-right: 5px;
+  /* Adjust for gap diff */
+}
+
+.medium-input {
+  width: 150px !important;
+}
+
+.coming-soon {
+  text-align: center;
+  padding: 50px;
+  color: #999;
+  font-size: 18px;
+  font-style: italic;
+}
+
+/* ==================== PRESERVED STYLES FROM FRONTEND ==================== */
+
+/* Form wrapper for fixed footer functionality */
+.deposit-form-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 90px;
+}
+
+.deposit-form {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.deposit-form fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.deposit-form fieldset:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Fixed footer for frontend functionality */
+/* Fixed Footer Styles */
+.form-footer.fixed-footer {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #f8f9fa;
+  padding: 15px 20px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid #ddd;
+  margin-top: 20px;
+}
+
+.form-footer.fixed-footer .button-group {
+  display: flex;
+  gap: 15px;
+  margin-left: 0;
+  justify-content: center;
+}
+
+/* Button Styles - Brighter Blue */
+.deposit-master-container .btn-action {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  /* Brighter Blue */
   color: white;
   border: none;
-  cursor: pointer;
-  border-radius: 4px;
+  border-radius: 25px;
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3);
+  min-width: 120px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 25px;
+  font-weight: 600;
+  font-size: 14px;
 }
- */
 
- .ledger-modal {
+.deposit-master-container .btn-action:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
+}
+
+.deposit-master-container .btn-action:disabled {
+  background-color: #a0c4eb;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Close Button - Red Rounded, Same Size */
+.deposit-master-container .btn-close {
+  background-color: #ff4d4d;
+  /* Red related to close/exit */
+  color: white;
+  box-shadow: 0 2px 5px rgba(255, 77, 77, 0.3);
+}
+
+.deposit-master-container .btn-close:hover {
+  background-color: #e60000;
+  color: white;
+  box-shadow: 0 4px 8px rgba(255, 77, 77, 0.4);
+}
+
+/* Ensure container has space at bottom for footer if it overlaps content (though sticky pushes content) */
+.deposit-tabs-wrapper {
+  padding-bottom: 90px;
+}
+
+
+/* Ledger Modal Styles */
+.ledger-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -217,12 +636,10 @@
   flex-direction: column;
 }
 
-/* HEADER */
 .ledger-modal-header {
   margin-bottom: 8px;
 }
 
-/* SEARCH */
 .ledger-search-box {
   width: 100%;
   padding: 6px;
@@ -230,10 +647,9 @@
   border: 1px solid #999;
 }
 
-/* TABLE SCROLL */
 .ledger-table-wrapper {
   flex: 1;
-  max-height: 230px;   /* 👈 table smaller */
+  max-height: 230px;
   overflow-y: auto;
   border: 1px solid #ccc;
 }
@@ -257,628 +673,305 @@
   background: #e6f0ff;
 }
 
-/* FOOTER */
 .ledger-modal-footer {
   margin-top: 10px;
   text-align: right;
 }
 
 .ledger-modal-close {
- margin-top: 10px;
+  margin-top: 10px;
   padding: 6px 14px;
 }
 
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Customer Modal Styles */
+.customer-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
 }
 
-/* ==================== FORM ROWS & LAYOUT ==================== */
-.general-form-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.customer-modal-content {
+  background: #fff;
+  width: 520px;
+  padding: 15px;
+  border-radius: 6px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.form-column-main {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 15px 30px;
-    align-items: start;
+.customer-search-box {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+  border: 1px solid #999;
 }
 
-.form-column-main > .form-row {
-    grid-column: span 1;
+.customer-table-wrapper {
+  flex: 1;
+  max-height: 230px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
 }
 
-/* Full width rows in general tab */
-.form-column-main > .form-row:has(.input-with-button),
-.form-column-main > .form-row:has(.split-row.three-items) {
-    grid-column: 1 / -1;
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-.personal-info-form {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-    gap: 12px 25px;
-    align-items: start;
+.customer-table th,
+.customer-table td {
+  border: 1px solid #ccc;
+  padding: 6px;
 }
 
-.personal-info-form > .form-row {
-    grid-column: span 1;
+.customer-table tr {
+  cursor: pointer;
 }
 
-/* Full width rows for textareas and special fields */
-.personal-info-form > .form-row:has(textarea),
-.personal-info-form > .form-row:has(.input-with-button),
-.personal-info-form > .form-row:has(.split-row) {
-    grid-column: 1 / -1;
+.customer-table tr:hover {
+  background: #e6f0ff;
 }
 
-.form-row {
-    display: grid;
-    grid-template-columns: 170px 1fr;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 0;
-    min-height: 42px;
+.modal-close-btn {
+  margin-top: 10px;
+  padding: 6px 14px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
 }
 
-.form-row label {
-    font-size: 14px;
-    font-weight: 500;
-    color: #333;
-    text-align: right;
-    padding-right: 10px;
-    white-space: nowrap;
+/* Extra dropdown for three-items split row */
+.extra-dropdown {
+  width: 100%;
 }
 
-.form-row input,
-.form-row select,
-.form-row textarea {
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-    box-sizing: border-box;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    max-width: 100%;
+/* Form input for consistency */
+.form-input {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 14px;
+  background-color: white;
 }
 
-.form-row input:focus,
-.form-row select:focus,
-.form-row textarea:focus {
-    outline: none;
-    border-color: #3498db;
-    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.15);
-}
+/* Responsive Design */
+@media (max-width: 768px) {
+  .deposit-master-container {
+    padding: 10px;
+  }
 
-.form-row input:disabled,
-.form-row select:disabled,
-.form-row textarea:disabled {
-    background-color: #f5f5f5;
-    cursor: not-allowed;
-}
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
 
-/* ==================== INPUT GROUPS ==================== */
-.input-group {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    width: 100%;
-}
-
-.input-group select {
-    flex: 2;
-    min-width: 180px;
-}
-
-.input-group .extra-input {
-    flex: 1;
-    min-width: 100px;
-    background-color: #f5f5f5;
-}
-
-/* ==================== INPUT WITH BUTTON ==================== */
-.input-with-button {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    width: 100%;
-}
-
-.input-with-button input {
-    flex: 1;
-    min-width: 180px;
-}
-
-.input-with-button select {
-    flex: 0 0 160px;
-}
-
-.input-with-button .extra-dropdown {
-    flex: 0 0 140px;
-}
-
-.info-btn {
-    padding: 8px 16px;
-    background-color: #3498db;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 13px;
-    white-space: nowrap;
-    transition: background-color 0.3s ease;
-    flex-shrink: 0;
-}
-
-.info-btn:hover {
-    background-color: #2980b9;
-}
-
-/* ==================== SPLIT ROWS ==================== */
-.split-row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    width: 100%;
-}
-
-.split-row input,
-.split-row select {
-    flex: 1;
-    min-width: 100px;
-}
-
-.split-row .small-select {
-    flex: 0 0 140px;
-}
-
-.split-row .form-select {
-    flex: 2;
-    min-width: 180px;
-}
-
-.split-row .flex-1 {
-    flex: 1;
-}
-
-.split-row.three-items {
-    display: grid;
-    grid-template-columns: 140px 180px 1fr;
-    gap: 10px;
-    width: 100%;
-    align-items: center;
-}
-
-.split-row.three-items .extra-dropdown {
-    width: 100%;
-}
-
-.split-row.three-items .director-select {
-    width: 100%;
-}
-
-.split-row.three-items .input-with-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-}
-
-/* ==================== INPUT WITH LABEL ==================== */
-.input-with-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: auto;
-}
-
-.input-with-label input {
-    flex: 1;
-    min-width: 80px;
-    max-width: 120px;
-}
-
-.input-with-label span,
-.input-with-label label {
-    font-size: 14px;
-    color: #555;
-    white-space: nowrap;
-    font-weight: 500;
-}
-
-/* ==================== INPUT SIZES ==================== */
-.half-width-input {
-    max-width: 280px;
-}
-
-.small-input {
-    max-width: 100px;
-}
-
-.medium-input {
-    max-width: 220px;
-}
-
-.amount-field {
-    text-align: right;
-}
-
-.small-select {
-    max-width: 140px;
-}
-
-.form-select {
-    width: 100%;
-}
-
-.form-textarea {
-    min-height: 60px;
-    resize: vertical;
-    /* font-family: inherit; */
-    width: 100%;
-}
-
-.english-name-input {
-    flex: 1;
-    min-width: 120px;
-}
-
-/* ==================== MULTI FIELD ROW ==================== */
-.multi-field-row {
-    display: flex;
-    gap: 40px;
-    align-items: center;
-    grid-column: 1 / -1;
-    padding-left: 0;
-    justify-content: flex-start;
-}
-
-.field-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.field-group label {
-    font-size: 14px;
-    font-weight: 500;
-    color: #333;
-    white-space: nowrap;
-}
-
-/* ==================== BUTTONS ==================== */
-.btn-action,
-.btn-secondary {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 5px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    height: 36px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 80px;
-}
-
-.btn-action {
-    background-color: #3498db;
-    color: white;
-}
-
-.btn-action:hover:not(:disabled) {
-    background-color: #2980b9;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
-}
-
-.btn-action:disabled {
-    background-color: #95a5a6;
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
-.btn-secondary {
-    background-color: #95a5a6;
-    color: white;
-}
-
-.btn-secondary:hover {
-    background-color: #7f8c8d;
-}
-
-.submit-btn {
-    background-color: #27ae60;
-}
-
-.submit-btn:hover {
-    background-color: #229954;
-}
-
-.cancel-btn {
-    background-color: #e67e22;
-}
-
-.cancel-btn:hover {
-    background-color: #d35400;
-}
-
-.exit-btn {
-    background-color: #e74c3c;
-}
-
-.exit-btn:hover {
-    background-color: #c0392b;
-}
-
-/* ==================== TABLE SECTION ==================== */
-.table-section {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 20px;
-    max-width: 800px;
-}
-
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    background-color: white;
-}
-
-.data-table th,
-.data-table td {
-    padding: 10px 12px;
-    font-size: 14px;
+  .form-row label {
     text-align: left;
-}
+  }
 
-.data-table thead {
-    background-color: #34495e;
-    color: white;
-}
+  .form-row input,
+  .form-row select,
+  .input-group,
+  .split-row {
+    max-width: 100%;
+  }
 
-.data-table tbody tr:hover {
-    background-color: #f1f4f8;
-}
+  .split-row {
+    flex-direction: column;
+  }
 
-.empty-table-cell {
-    height: 40px;
-    background-color: #fafafa;
-}
+  .director-select {
+    width: 100% !important;
+  }
 
-/* ==================== FOOTER ==================== */
-.form-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 20px;
-    background-color: #ecf0f1;
-    border-top: 2px solid #bdc3c7;
-    gap: 15px;
-    flex-wrap: wrap;
-}
+  .split-row.three-items {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
 
-.form-footer.fixed-footer {
-    position: fixed;
-    bottom: 0;
-    left: center;
+  .tab-button {
+    min-width: 120px;
+    font-size: 13px;
+  }
+
+  .multi-field-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .field-group {
     width: 100%;
-    background-color: #f8f9fa;
-    padding: 12px 20px;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer-left,
+  .button-group {
+    width: 100%;
+  }
+
+  .button-group {
     justify-content: center;
-    align-items: center;
-}
+  }
 
-.form-footer.fixed-footer .button-group {
-    margin-left: 0;
-    justify-content: center;
-}
-
-.footer-left {
-    display: flex;
-    gap: 10px;
-}
-
-.button-group {
-    display: flex;
-    gap: 10px;
-    margin-left: auto;
-}
-
-
-/* ==================== RESPONSIVE DESIGN ==================== */
-@media screen and (max-width: 1024px) {
-    .form-column-main,
-    .personal-info-form {
-        grid-template-columns: 1fr;
-    }
-    
-    .form-row {
-        grid-template-columns: 160px 1fr;
-    }
-    
-    .split-row.three-items {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-    
-    .tab-button {
-        min-width: 120px;
-        font-size: 13px;
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .deposit-master-container {
-        padding: 10px;
-    }
-    
-    .tab-content {
-        padding: 15px;
-    }
-    
-    .tab-panel {
-        max-width: 100%;
-    }
-    
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-    }
-    
-    .form-row label {
-        text-align: left;
-        padding-right: 0;
-        padding-bottom: 5px;
-    }
-    
-    .input-group,
-    .input-with-button,
-    .split-row,
-    .input-with-label {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    
-    .input-with-label {
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-    
-    .multi-field-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-    
-    .field-group {
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .form-footer {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    
-    .footer-left,
-    .button-group {
-        width: 100%;
-    }
-    
-    .button-group {
-        justify-content: center;
-    }
-    
-    .btn-action,
-    .btn-secondary {
-        flex: 1;
-        min-width: 100px;
-    }
+  .btn-action,
+  .btn-secondary {
+    flex: 1;
+    min-width: 100px;
+  }
 }
 
 @media screen and (max-width: 480px) {
-    .deposit-master-container {
-        padding: 8px;
-    }
-    
-    .deposit-master-header h2 {
-        font-size: 18px;
-    }
-    
-    .tab-button {
-        min-width: 90px;
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-    
-    .btn-action,
-    .btn-secondary {
-        padding: 8px 12px;
-        font-size: 13px;
-        min-width: 80px;
-    }
-    
-    .data-table th,
-    .data-table td {
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-    
-    .form-row label {
-        font-size: 13px;
-    }
-    
-    .form-row input,
-    .form-row select,
-    .form-row textarea {
-        font-size: 13px;
-    }
+  .deposit-master-container {
+    padding: 8px;
+  }
+
+  .deposit-master-header h2 {
+    font-size: 18px;
+  }
+
+  .tab-button {
+    min-width: 90px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .btn-action,
+  .btn-secondary {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-width: 80px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .form-row label {
+    font-size: 13px;
+  }
+
+  .form-row input,
+  .form-row select,
+  .form-row textarea {
+    font-size: 13px;
+  }
 }
 
 /* ==================== PRINT STYLES ==================== */
 @media print {
-    .deposit-master-header,
-    .form-footer,
-    .tab-navigation {
-        display: none;
-    }
-    
-    .deposit-master-container {
-        background-color: white;
-        padding: 0;
-    }
-    
-    .deposit-form {
-        box-shadow: none;
-    }
-    
-    .tab-content {
-        padding: 0;
-    }
+
+  .deposit-master-header,
+  .form-footer,
+  .tab-navigation {
+    display: none;
+  }
+
+  .deposit-master-container {
+    background-color: white;
+    padding: 0;
+  }
+
+  .deposit-form {
+    box-shadow: none;
+  }
+
+  .tab-content {
+    padding: 0;
+  }
 }
 
 /* ==================== UTILITIES ==================== */
-.text-right { text-align: right; }
-.text-center { text-align: center; }
-.mb-10 { margin-bottom: 10px; }
-.mb-20 { margin-bottom: 20px; }
-.mt-10 { margin-top: 10px; }
-.mt-20 { margin-top: 20px; }
-
-/* ==================== ACCESSIBILITY ==================== */
-*:focus-visible { 
-    outline: 2px solid #3498db; 
-    outline-offset: 2px; 
+.text-right {
+  text-align: right;
 }
 
-button:focus-visible { 
-    outline: 2px solid #2980b9; 
+.text-center {
+  text-align: center;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+*:focus-visible {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid #2980b9;
 }
 
 /* ==================== TRANSITIONS ==================== */
-* { 
-    transition: background-color 0.2s ease, border-color 0.2s ease; 
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-button, a { 
-    transition: all 0.3s ease; 
+button,
+a {
+  transition: all 0.3s ease;
+}
+
+/* ==================== BUTTON COLOR UPDATE (Brighter) ==================== */
+.deposit-master-container .btn-action {
+  background: linear-gradient(135deg, #007bff, #0056b3) !important;
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3) !important;
+}
+
+.deposit-master-container .btn-action:hover {
+  background: linear-gradient(135deg, #0056b3, #004085) !important;
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4) !important;
+}
+
+/* Ensure Close Button is Red and Correct Size */
+.deposit-master-container .btn-close {
+  background: #ff4d4d !important;
+  color: white !important;
+  box-shadow: 0 2px 5px rgba(255, 77, 77, 0.3) !important;
+  height: 40px !important;
+  min-width: 120px !important;
+  padding: 0 25px !important;
+  border-radius: 25px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  margin-top: 0 !important;
+  /* Override any gradient if present */
+  background-image: none !important;
+}
+
+.deposit-master-container .btn-close:hover {
+  background: #e60000 !important;
+  box-shadow: 0 4px 8px rgba(255, 77, 77, 0.4) !important;
 }

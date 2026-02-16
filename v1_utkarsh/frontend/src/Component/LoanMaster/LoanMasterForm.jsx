@@ -66,7 +66,7 @@ const initialFormData = {
 };
 
 const LoanMasterForm = () => {
-    
+
     const { i18n, t } = useTranslation();
     const isMarathi = i18n.language === "mr";
     const navigate = useNavigate();
@@ -386,12 +386,12 @@ const LoanMasterForm = () => {
                             <button type="button" onClick={handleNew} className="btn-action">{t("new")}</button>
                             <button type="button" onClick={handleSearch} className="btn-action">{t("search")}</button>
                             <button type="button" onClick={handleUpdate} className="btn-action" disabled={!selectedLoanId}>{t("update")}</button>
-                            <button type="button" onClick={handleExit} className="btn-action">{t("close")}</button>
+                            <button type="button" onClick={handleExit} className="btn-action btn-close">{t("close")}</button>
                         </div>
                     ) : (
                         <div className="button-group">
-                            <button type="submit" form="loan-form" className="btn btn-primary">{t("submit")}</button>
-                            <button type="button" className="btn btn-primary" onClick={handleCancel}>{t("cancel")}</button>
+                            <button type="submit" form="loan-form" className="btn-action">{t("submit")}</button>
+                            <button type="button" className="btn-action btn-close" onClick={handleCancel}>{t("cancel")}</button>
                         </div>
                     )}
                 </div>

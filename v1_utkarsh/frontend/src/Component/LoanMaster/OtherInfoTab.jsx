@@ -20,7 +20,7 @@ const OtherInfoTab = ({ data, onChange, t, isLedgerModalOpen, setIsLedgerModalOp
     const [loading, setLoading] = useState(false);
     useEffect(() => {
         if (!showAccountModal || !data.depositLedgerNo) return;
-        
+
         const timer = setTimeout(() => {
             fetchAccounts(searchText);
         }, 200);
@@ -142,7 +142,7 @@ const OtherInfoTab = ({ data, onChange, t, isLedgerModalOpen, setIsLedgerModalOp
                     ))}
                 </select>
 
-                <div className="inline-group">
+                <div className="inline-group" style={{ alignItems: 'center', flex: 1 }}>
                     <label>{t("mortgageAmount")}</label>
                     <input type="text" className="amount-input" defaultValue="0.00" />
                     <label>{t("unsecuredAmount")}</label>
@@ -173,25 +173,22 @@ const OtherInfoTab = ({ data, onChange, t, isLedgerModalOpen, setIsLedgerModalOp
                     ))}
                 </select>
 
-                <div className="inline-group" style={{ alignItems: 'center' }}>
+                <div className="inline-group" style={{ alignItems: 'center', flex: 1 }}>
                     <label>{t("ledgerNo")}</label> {/* Displaying "Deposit GL" */}
-                    <div className="split-row">
-                        <input
-                            type="text"
-                            name="depositLedgerNo"
-                            value={data.depositLedgerNo || ""}
-                            onClick={() => setIsLedgerModalOpen(true)}
-                            className="form-control"
-                            style={{ cursor: 'pointer', backgroundColor: 'white' }}
-                        />
-                        <input
-                            name="depositLedgerName"
-                            value={data.depositLedgerName || ""}
-                            onChange={onChange}
-                            className="form-select"
-                            disabled
-                        />
-                    </div>
+                    <input
+                        type="text"
+                        name="depositLedgerNo"
+                        value={data.depositLedgerNo || ""}
+                        onClick={() => setIsLedgerModalOpen(true)}
+                        style={{ cursor: 'pointer', backgroundColor: 'white', width: '45%' }}
+                    />
+                    <input
+                        name="depositLedgerName"
+                        value={data.depositLedgerName || ""}
+                        onChange={onChange}
+                        disabled
+                        style={{ marginLeft: '1%', flex: 1 }}
+                    />
 
                     {isLedgerModalOpen && (
                         <FindLedgerModal
@@ -202,14 +199,7 @@ const OtherInfoTab = ({ data, onChange, t, isLedgerModalOpen, setIsLedgerModalOp
                             gldetails={otherInfo.gldetails}
                         />
                     )}
-                    <button
-                        type="button"
-                        className="info-btn"
-                        onClick={handleAdd}
-                        style={{ marginLeft: '10px' }}
-                    >
-                        {t("add") || "Add"}
-                    </button>
+
                 </div>
             </div>
 
@@ -222,27 +212,26 @@ const OtherInfoTab = ({ data, onChange, t, isLedgerModalOpen, setIsLedgerModalOp
                     <option>Board</option>
                 </select>
 
-                <div className="inline-group" style={{ alignItems: 'center' }}>
+                <div className="inline-group" style={{ alignItems: 'center', flex: 1 }}>
                     <label>{t("depositAccount")}</label> {/* Displaying "Deposit AC/No" */}
 
                     {/* First Dropdown (Small) - Account Code */}
                     <input
-                        className="small-select"
                         value={data.depositAccount || ""}
                         onChange={(e) => onChange({ depositAccount: e.target.value })}
                         onFocus={() => {
                             setShowAccountModal(true);
                             setSearchText("");
                         }}
+                        style={{ width: '45%' }}
                     />
 
                     {/* Second Dropdown (Medium) - Account Name */}
                     <input
-                        className="medium-select"
                         name="depositAccountName"
                         value={data.depositAccountName || ""}
                         onChange={(e) => onChange({ depositAccountName: e.target.value })}
-                        style={{ marginLeft: '5px' }}
+                        style={{ marginLeft: '1%', flex: 1 }}
                         readOnly
                     />
                     {showAccountModal && (
@@ -322,6 +311,14 @@ const OtherInfoTab = ({ data, onChange, t, isLedgerModalOpen, setIsLedgerModalOp
                     <button
                         type="button"
                         className="info-btn"
+                        onClick={handleAdd}
+                        style={{ marginLeft: '10px' }}
+                    >
+                        {t("add") || "Add"}
+                    </button>
+                    <button
+                        type="button"
+                        className="info-btn-remove"
                         onClick={handleRemove}
                         style={{ marginLeft: '10px' }}
                     >
@@ -340,32 +337,32 @@ const OtherInfoTab = ({ data, onChange, t, isLedgerModalOpen, setIsLedgerModalOp
 
                     <div className="other-row">
                         <label>{t("resolutionDate")}</label>
-                        <input type="date" style={{ width: '130px' }} value={data.startDate}   onChange={(e) => onChange({ resolutionDate: e.target.value })}/>
+                        <input type="date" style={{ width: '130px' }} value={data.startDate} onChange={(e) => onChange({ resolutionDate: e.target.value })} />
                     </div>
 
                     <div className="other-row">
                         <label>{t("nomineeName")}</label>
                         <input type="text" className="large-input" value={data.nomineeName}
-                        onKeyDown={(e) => {
+                            onKeyDown={(e) => {
                                 if (e.key === "Enter") {
                                     e.preventDefault(); // prevent form submission
                                     setShowCustomerModal(true); // open modal
                                 }
-                            }}/>
+                            }} />
                     </div>
                     {showCustomerModal && (
-                            <CustomerSearchModal
-                                onClose={() => setShowCustomerModal(false)}
-                                onSelect={(customer) => {
-                                    
-                                    const fullName = `${customer.firstName} ${customer.middleName || ""} ${customer.lastName || ""}`.trim();
-                                    handleChange({ target: { name: "nomineeName", value: fullName } });
-                                
+                        <CustomerSearchModal
+                            onClose={() => setShowCustomerModal(false)}
+                            onSelect={(customer) => {
 
-                                    setShowCustomerModal(false);
-                                }}
-                            />
-                        )}
+                                const fullName = `${customer.firstName} ${customer.middleName || ""} ${customer.lastName || ""}`.trim();
+                                handleChange({ target: { name: "nomineeName", value: fullName } });
+
+
+                                setShowCustomerModal(false);
+                            }}
+                        />
+                    )}
 
                     <div className="other-row">
                         <label>{t("specialNote")}</label>

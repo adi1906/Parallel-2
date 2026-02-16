@@ -82,7 +82,7 @@ const UserRegister = () => {
     }
   };
 
- 
+
   // Focus the admin password input whenever step becomes "admin"
   useEffect(() => {
     if (step === "admin" && adminInputRef.current) {
@@ -130,7 +130,7 @@ const UserRegister = () => {
           cbranId: user.branchName,
           cuserId: user.userNumber,
           cuserName: user.userName,
-          cuserStat:user.designation,
+          cuserStat: user.designation,
           cuserInit: user.shortName,
           nuserDrC: user.debitLimit,
           ccashier: user.cashier === "Yes" ? "Y" : "N",
@@ -181,7 +181,7 @@ const UserRegister = () => {
           cbranId: user.branchName,
           cuserId: user.userNumber,
           cuserName: user.userName,
-          cuserStat : user.designation, 
+          cuserStat: user.designation,
           cuserInit: user.shortName,
           nuserDrC: user.debitLimit,
           ccashier: user.cashier === "Yes" ? "Y" : "N",
@@ -394,7 +394,7 @@ const UserRegister = () => {
                 {t("shortName")}:
                 <input
                   value={user.shortName}
-                  onKeyDown={(e) => allowTextOnly(e,isMarathi)}
+                  onKeyDown={(e) => allowTextOnly(e, isMarathi)}
                   onChange={(e) => {
                     // Only allow up to 2 characters
                     if (e.target.value.length <= 2) {
@@ -434,7 +434,7 @@ const UserRegister = () => {
                 <input
                   value={user.userName}
                   className={isMarathi ? "shivaji-font" : ""}
-                  onKeyDown={(e) => allowTextOnly(e,isMarathi)}
+                  onKeyDown={(e) => allowTextOnly(e, isMarathi)}
                   onChange={(e) => update("userName", e.target.value)}
                 />
                 {errors.userName && touched.userName && (
@@ -576,35 +576,36 @@ const UserRegister = () => {
                   className="allowExtraTime"
                   onChange={(e) => update("allowExtraTime", e.target.checked)}
                 />
-   
+
               </label>
             </div>
           </>
         )}
 
         <div className="bottom-actions">
-          <button type="button" onClick={handleNew}>
+          <button type="button" onClick={handleNew} className="btn-action">
             {t("new")}
           </button>
-          <button type="button" onClick={() => setShowSearch(true)}>
+          <button type="button" onClick={() => setShowSearch(true)} className="btn-action">
             {t("search")}
           </button>
           <button
             type="submit"
-            className="submit-btn"
+            className="btn-action"
             disabled={step !== "form" || !!selectedUserId}
           >
             {t("submit")}
           </button>
           <button
             type="button"
+            className="btn-action"
             onClick={handleUpdate}
             disabled={!selectedUserId}
           >
             {t("update")}
           </button>
           {/* <button type="button">{t("delete")}</button> */}
-          <button type="button" onClick={handleExit}>
+          <button type="button" onClick={handleExit} className="btn-action btn-close">
             {t("close")}
           </button>
         </div>

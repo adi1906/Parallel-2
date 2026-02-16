@@ -1,16 +1,16 @@
 /* ================== BANK NAVBAR THEME ================== */
 
 /* Main navbar */
+/* Main navbar */
 .navbar {
-  background: linear-gradient(90deg, #1e8549,#a0cdb4) !important;
-  /* background: #a0cdb4; */
-  border-bottom: 2px solid #1e8549;
+  background: linear-gradient(90deg, #357abd, #4a90e2) !important;
+  border-bottom: 2px solid #357abd;
   min-height: 60px;
 }
 
 /* Brand / Left items */
 .navbar .nav-link {
-  color: #eafaf1 !important;
+  color: #ffffff !important;
   font-weight: 500;
   padding: 0.6rem 1rem;
   cursor: pointer;
@@ -19,13 +19,13 @@
 /* Hover effect */
 .navbar .nav-link:hover,
 .navbar .nav-link:focus {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.2);
   border-radius: 4px;
 }
 
 /* Active menu */
 .navbar .nav-link.active {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.3);
   border-radius: 4px;
   font-weight: 600;
 }
@@ -33,13 +33,13 @@
 /* Username */
 .navbar .fw-bold {
   font-size: 0.95rem;
-  color: #eafaf1;
+  color: #ffffff;
 }
 
 /* ================== DROPDOWNS ================== */
 .dropdown-menu {
   border-radius: 6px;
-  border: 1px solid #d1fae5;
+  border: 1px solid #d4e5f5;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
   padding: 0.3rem 0;
 }
@@ -48,14 +48,14 @@
 .dropdown-item {
   font-size: 0.9rem;
   padding: 0.5rem 1rem;
-  color: #064e3b;
+  color: #2c3e50;
   background-color: #ffffff;
 }
 
 /* Dropdown hover */
 .dropdown-item:hover {
-  background-color: #d1fae5;
-  color: #065f46;
+  background-color: #e8f0f7;
+  color: #357abd;
 }
 
 /* ================== SUBMENU ================== */
@@ -63,29 +63,33 @@
   position: relative;
 }
 
-.dropdown-submenu > .dropdown-menu {
+.dropdown-submenu>.dropdown-menu {
   top: 0;
   left: 100%;
   margin-left: 0.1rem;
 }
 
 /* Arrow alignment fix */
-.dropdown-submenu > .dropdown-item::after {
+.dropdown-submenu>.dropdown-item::after {
   content: "▶";
   float: right;
   font-size: 0.7rem;
   margin-top: 4px;
-  color: #065f46;
+  color: #357abd;
+}
+
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
 }
 
 /* ================== LOGOUT ================== */
 .dropdown-item.logout {
-  color: #b91c1c;
+  color: #dc3545;
   font-weight: 600;
 }
 
 .dropdown-item.logout:hover {
-  background-color: #fee2e2;
+  background-color: #ffeaea;
 }
 
 /* ================== MOBILE ================== */

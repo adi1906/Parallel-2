@@ -12,7 +12,7 @@
 }
 
 .loan-master-container .loan-form-wrapper {
-    padding-bottom: 90px; 
+    padding-bottom: 90px;
 }
 
 
@@ -111,28 +111,26 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
-    max-width: 900px;
+    max-width: 100%;
+    /* Allow full width for alignment */
 }
 
 .loan-master-container .form-row {
     display: grid;
-    grid-template-columns: 170px 1fr;
-    align-items: start;
-    gap: 8px;
+    grid-template-columns: 240px 1fr;
+    align-items: center;
+    gap: 15px;
     margin-bottom: 5px;
 }
 
 .loan-master-container .form-row label {
-    display: flex;
+    display: block;
     width: 100%;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-    flex-wrap: nowrap;
     font-weight: 500;
     color: #333;
     font-size: 14px;
     text-align: right;
+    padding-right: 10px;
     white-space: nowrap;
 }
 
@@ -241,35 +239,56 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
+
+/* Button Styles - Blue Rounded (Matching Deposit Master) */
 .loan-master-container .btn-action {
-    padding: 8px 30px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    background-color: #f0f0f0;
-    color: #333;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    background-color: #4a90e2;
+    /* Blue */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    /* Rounded pill shape */
+    box-shadow: 0 2px 5px rgba(74, 144, 226, 0.3);
     min-width: 120px;
-    height: 42px;
+    height: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 0 25px;
+    font-weight: 600;
+    font-size: 14px;
 }
 
 .loan-master-container .btn-action:hover {
-    background-color: #e0e0e0;
-    transform: translateY(-1px);
+    background-color: #357abd;
+    /* Darker blue on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(74, 144, 226, 0.4);
 }
 
+.loan-master-container .btn-action:disabled {
+    background-color: #a0c4eb;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Close Button - Red Rounded, Same Size */
 .loan-master-container .btn-close {
-    color: #dc3545;
-    border-color: #dc3545;
-    background-color: #fff;
-    height: 42px !important;
-    padding: 8px 30px !important;
+    background-color: #ff4d4d;
+    /* Red related to close/exit */
+    color: white;
+    box-shadow: 0 2px 5px rgba(255, 77, 77, 0.3);
+    height: 40px !important;
+    padding: 0 25px !important;
+}
+
+.loan-master-container .btn-close:hover {
+    background-color: #e60000;
+    color: white;
+    box-shadow: 0 4px 8px rgba(255, 77, 77, 0.4);
 }
 
 .loan-master-container .shivaji-font {
@@ -450,7 +469,10 @@
 }
 
 .loan-master-container .inline-group label {
-    width: auto;
+    width: 160px;
+    /* Fixed width for alignment */
+    text-align: right;
+    margin-right: 10px;
     font-size: 15px;
     font-weight: 500;
 }
@@ -504,7 +526,7 @@
 .loan-master-container .modal-content {
     background: #fff;
     border-radius: 4px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
 }
@@ -530,6 +552,7 @@
         opacity: 0;
         transform: translateY(-10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1023,4 +1046,236 @@
     align-items: center;
     gap: 8px;
     width: 100%;
+}
+
+/* ==================== BUTTON COLOR UPDATE (Brighter & Inner Buttons) ==================== */
+.loan-master-container .btn-action,
+.loan-master-container .btn-secondary,
+.loan-master-container .gold-new-btn,
+.loan-master-container .info-btn,
+.guarantor-action .btn-secondary,
+.security-action .btn-secondary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 25px !important;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3) !important;
+    padding: 8px 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    font-weight: 600 !important;
+}
+
+.loan-master-container .btn-action {
+    height: 40px !important;
+    min-width: 120px !important;
+    margin-left: 0 !important;
+}
+
+.loan-master-container .btn-action:hover,
+.loan-master-container .btn-secondary:hover,
+.loan-master-container .gold-new-btn:hover,
+.loan-master-container .info-btn:hover,
+.guarantor-action .btn-secondary:hover,
+.security-action .btn-secondary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4) !important;
+}
+
+/* Red Delete/Remove Buttons */
+.loan-master-container .delete-row-btn,
+.loan-master-container .info-btn-remove {
+    background: #ff4d4d !important;
+    color: white !important;
+    border: none !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.loan-master-container .delete-row-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50% !important;
+    padding: 0 !important;
+}
+
+.loan-master-container .info-btn-remove {
+    padding: 8px 20px !important;
+    border-radius: 25px !important;
+}
+
+.loan-master-container .delete-row-btn:hover,
+.loan-master-container .info-btn-remove:hover {
+    background: #e60000 !important;
+    box-shadow: 0 4px 8px rgba(255, 77, 77, 0.4) !important;
+}
+
+/* ==================== OTHER INFO TAB ALIGNMENT ==================== */
+.loan-master-container .other-info-tab {
+    padding-top: 10px;
+}
+
+.loan-master-container .other-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.loan-master-container .other-row>label {
+    min-width: 140px;
+    text-align: right;
+    font-weight: 500;
+    color: #333;
+}
+
+.loan-master-container .other-row>.form-control,
+.loan-master-container .other-row>select {
+    flex: 1;
+    min-width: 180px;
+    max-width: 400px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Inline Group (e.g. Mortgage Amount, Unsecured Amount) */
+.loan-master-container .inline-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 2;
+    /* Take remaining space */
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.loan-master-container .inline-group label {
+    white-space: nowrap;
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+.loan-master-container .amount-input {
+    width: 100px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: right;
+}
+
+/* Split Row inputs (Deposit Ledger) */
+.loan-master-container .split-row {
+    display: flex;
+    gap: 5px;
+    flex: 1;
+    align-items: center;
+}
+
+.loan-master-container .split-row input {
+    /* Input inside split-row */
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Remove button alignment */
+.loan-master-container .inline-group .info-btn-remove {
+    margin-left: 10px;
+}
+
+
+/* Bottom Split Section */
+.loan-master-container .other-split {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.loan-master-container .other-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.loan-master-container .other-right {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 300px;
+    /* Specific height for table area */
+    display: flex;
+    flex-direction: column;
+}
+
+.loan-master-container .other-left .other-row {
+    /* Inside split, adjust as needed */
+    margin-bottom: 15px;
+}
+
+.loan-master-container .medium-input {
+    width: 150px;
+    padding: 6px;
+}
+
+.loan-master-container .large-input {
+    width: 100%;
+    padding: 6px;
+}
+
+.loan-master-container .xlarge-input {
+    width: 100%;
+    padding: 6px;
+}
+
+/* Table in Other Info */
+.loan-master-container .other-right .table-section {
+    height: 100%;
+    overflow-y: auto;
+    border: none;
+    /* Remove inner border */
+    margin-top: 0;
+}
+
+.loan-master-container .other-right table th {
+    background-color: #e9ecef;
+    position: sticky;
+    top: 0;
+}
+
+/* ==================== FORCE CLOSE BUTTON RED ==================== */
+/* High Specificity override for Close Button in Footer */
+.loan-master-container .form-footer .btn-close,
+.loan-master-container .btn-action.btn-close {
+    background: #ff4d4d !important;
+    background-image: none !important;
+    color: white !important;
+    box-shadow: 0 2px 5px rgba(255, 77, 77, 0.3) !important;
+    /* Ensure consistent size */
+    height: 40px !important;
+    min-width: 120px !important;
+    padding: 0 25px !important;
+    border-radius: 25px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 600 !important;
+}
+
+.loan-master-container .form-footer .btn-close:hover,
+.loan-master-container .btn-action.btn-close:hover {
+    background: #e60000 !important;
+    background-image: none !important;
+    box-shadow: 0 4px 8px rgba(255, 77, 77, 0.4) !important;
 }
